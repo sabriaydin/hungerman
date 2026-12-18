@@ -24,8 +24,10 @@
 
 <header class="ust">
   <a class="ad" href="#bas">HUNGER<span>MAN</span></a>
-  <nav aria-label="Bölümler">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="yollar">Menü</button>
+  <nav id="yollar" aria-label="Bölümler">
     <a href="#dunya">Dünya</a>
+    <a href="#canlilar">Canlılar</a>
     <a href="#bosslar">Bosslar</a>
     <a href="#magaralar">Mağaralar</a>
     <a href="#liman">Liman</a>
@@ -34,7 +36,7 @@
 
 <main>
 <section class="giris" id="bas">
-  <div class="fon"><img src="gorsel/liman-aksam.jpg" srcset="gorsel/liman-aksam-k.jpg 960w, gorsel/liman-aksam.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Gün batımında surlarla çevrili liman kasabası, deniz feneri ve demirli yelkenli" fetchpriority="high"></div>
+  <div class="fon"><img src="gorsel/liman-aksam.jpg" srcset="gorsel/liman-aksam-k.jpg 1280w, gorsel/liman-aksam.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Gün batımında surlarla çevrili liman kasabası, deniz feneri ve demirli yelkenli" fetchpriority="high"></div>
   <canvas id="korlar" aria-hidden="true"></canvas>
   <div class="ic">
     <h1 class="logo" aria-label="HungerMan"><i style="--n:0">H</i><i style="--n:1">U</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">E</i><i style="--n:5">R</i><i class="m" style="--n:6">M</i><i class="m" style="--n:7">A</i><i class="m" style="--n:8">N</i></h1>
@@ -45,11 +47,11 @@
 
 <section class="gun" id="gun" aria-label="Oyunda bir gün">
   <div class="sahne">
-    <img class="kare" src="gorsel/gun-sabah.jpg" srcset="gorsel/gun-sabah-k.jpg 960w, gorsel/gun-sabah.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Dağ eteğindeki köyde sabah">
-    <img class="kare" src="gorsel/gun-ogle.jpg" srcset="gorsel/gun-ogle-k.jpg 960w, gorsel/gun-ogle.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köyde öğle" loading="lazy">
-    <img class="kare" src="gorsel/gun-aksam.jpg" srcset="gorsel/gun-aksam-k.jpg 960w, gorsel/gun-aksam.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köyde gün batımı" loading="lazy">
-    <img class="kare" src="gorsel/gun-gece.jpg" srcset="gorsel/gun-gece-k.jpg 960w, gorsel/gun-gece.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köyde yıldızlı gece" loading="lazy">
-    <img class="kare" src="gorsel/gun-kanli.jpg" srcset="gorsel/gun-kanli-k.jpg 960w, gorsel/gun-kanli.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köy, Kanlı Ay'ın kızıl göğü altında" loading="lazy">
+    <img class="kare" src="gorsel/gun-sabah.jpg" srcset="gorsel/gun-sabah-k.jpg 1280w, gorsel/gun-sabah.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Dağ eteğindeki köyde sabah">
+    <img class="kare" src="gorsel/gun-ogle.jpg" srcset="gorsel/gun-ogle-k.jpg 1280w, gorsel/gun-ogle.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köyde öğle" loading="lazy">
+    <img class="kare" src="gorsel/gun-aksam.jpg" srcset="gorsel/gun-aksam-k.jpg 1280w, gorsel/gun-aksam.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köyde gün batımı" loading="lazy">
+    <img class="kare" src="gorsel/gun-gece.jpg" srcset="gorsel/gun-gece-k.jpg 1280w, gorsel/gun-gece.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köyde yıldızlı gece" loading="lazy">
+    <img class="kare" src="gorsel/gun-kanli.jpg" srcset="gorsel/gun-kanli-k.jpg 1280w, gorsel/gun-kanli.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köy, Kanlı Ay'ın kızıl göğü altında" loading="lazy">
     <div class="perde"></div>
     <div class="saat" aria-hidden="true">06:00</div>
     <div class="anlar">
@@ -74,13 +76,37 @@
     <p>Her yeni dünya baştan üretilir: 39 biyom, köyler, tapınaklar, kuleler ve uzak adalar her seferinde başka bir yerde. Buradaki karelerin tümü oyunun içinden alındı.</p>
   </div>
   <ul class="serit" tabindex="0" aria-label="Dünyadan kareler, yana kaydırılabilir">
-    <li><img src="gorsel/mantar.jpg" alt="Kırmızı şapkalı dev mantarların arasındaki vadi" loading="lazy"><div><h3>Dev Mantar Ormanı</h3><p>Şapkalarının üstünde yürüyebilirsiniz.</p></div></li>
-    <li><img src="gorsel/kule.jpg" alt="Kızıl gökyüzü altında karanlık ormandan yükselen buz kulesi" loading="lazy"><div><h3>Buzul Kulesi</h3><p>Tepesinde Buz Büyücüsü oturur.</p></div></li>
-    <li><img src="gorsel/kiraz.jpg" alt="Deniz kıyısındaki sarp yamaçta pembe kiraz ağaçları" loading="lazy"><div><h3>Kiraz Yaylası</h3><p>Denize bakan uçurumlarda çiçek açar.</p></div></li>
-    <li><img src="gorsel/tapinak.jpg" alt="Kum düzlüğünde mavi ve kırmızı sütunlu tapınak, çevresinde develer" loading="lazy"><div><h3>Çöl Tapınağı</h3><p>Girişi açıktır. Çıkışı Firavun'a bağlıdır.</p></div></li>
-    <li><img src="gorsel/buzul.jpg" alt="Mavi buzların ve karlı çamların arasında donmuş göl" loading="lazy"><div><h3>Buzul</h3><p>Kalın giysisi olmayan uzun kalamaz.</p></div></li>
-    <li><img src="gorsel/kamp.jpg" alt="Gün batımında kazık çitle çevrili haydut kampı" loading="lazy"><div><h3>Haydut Kampı</h3><p>Siz kampı fark ettiğinizde gözcüler sizi çoktan görmüştür.</p></div></li>
+    <li><img src="gorsel/kiraz-k.jpg" srcset="gorsel/kiraz-k.jpg 1280w, gorsel/kiraz.jpg 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/kiraz.jpg" alt="Göl kıyısındaki yamaçta pembe kiraz ağaçları ve taş bir tepe" loading="lazy"><div><h3>Kiraz Yaylası</h3><p>Suya inen yamaçlarda çiçek açar.</p></div></li>
+    <li><img src="gorsel/kule-k.jpg" srcset="gorsel/kule-k.jpg 1280w, gorsel/kule.jpg 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/kule.jpg" alt="Karlı çam ormanının ortasında yükselen mavi buz kulesi, arkada turuncu gökyüzü" loading="lazy"><div><h3>Buzul Kulesi</h3><p>Tepesinde Buz Büyücüsü oturur.</p></div></li>
+    <li><img src="gorsel/mantar-k.jpg" srcset="gorsel/mantar-k.jpg 1280w, gorsel/mantar.jpg 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/mantar.jpg" alt="Kırmızı benekli dev mantarlar, bambu korusu ve kıvrılan nehir" loading="lazy"><div><h3>Dev Mantar Ormanı</h3><p>Şapkalarının üstünde yürüyebilirsiniz.</p></div></li>
+    <li><img src="gorsel/tapinak-k.jpg" srcset="gorsel/tapinak-k.jpg 1280w, gorsel/tapinak.jpg 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/tapinak.jpg" alt="Kum tepelerinin üstünde mavi ve kırmızı sütunlu tapınak" loading="lazy"><div><h3>Çöl Tapınağı</h3><p>Girişi açıktır. Çıkışı Firavun'a bağlıdır.</p></div></li>
+    <li><img src="gorsel/kamp-k.jpg" srcset="gorsel/kamp-k.jpg 1280w, gorsel/kamp.jpg 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/kamp.jpg" alt="Göl kıyısında kazık çitle çevrili, gözcü kuleli haydut kampı" loading="lazy"><div><h3>Haydut Kampı</h3><p>Siz kampı fark ettiğinizde gözcüler sizi çoktan görmüştür.</p></div></li>
+    <li><img src="gorsel/buzul-k.jpg" srcset="gorsel/buzul-k.jpg 1280w, gorsel/buzul.jpg 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/buzul.jpg" alt="Mavi buzlarla kaplı yamaç ve karlı çam ormanı" loading="lazy"><div><h3>Buzul</h3><p>Kalın giysisi olmayan uzun kalamaz.</p></div></li>
+    <li><img src="gorsel/ada-k.jpg" srcset="gorsel/ada-k.jpg 1280w, gorsel/ada.jpg 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/ada.jpg" alt="Gün batımında mor denizin ortasında lavlı, dikenli kara ada" loading="lazy"><div><h3>Lanetli Ada</h3><p>Okyanusun ortasında yalnızdır. Kül Devi ziyaretçi bekler.</p></div></li>
+    <li><img src="gorsel/liman-meydan-k.jpg" srcset="gorsel/liman-meydan-k.jpg 1280w, gorsel/liman-meydan.jpg 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/liman-meydan.jpg" alt="Çeşmeli meydan, saat kulesi ve tepedeki kale" loading="lazy"><div><h3>Liman Meydanı</h3><p>Bankta oturanların hepsinin bir dedikodusu vardır.</p></div></li>
   </ul>
+</section>
+
+<section class="bolum canlilar" id="canlilar">
+  <div class="duzen">
+    <div class="figur"><canvas tabindex="0" role="img" aria-label="Üç boyutlu canlı modeli"></canvas><img alt=""></div>
+  <div class="bas">
+    <h2>Bu dünyada acıkan yalnız siz değilsiniz</h2>
+    <p>Kimi akşam yemeğinizdir, kimi sizi akşam yemeği sanır. Modeller doğrudan oyundan gelir; sürükleyip çevirebilirsiniz.</p>
+  </div>
+  <div class="gruplar" role="group" aria-label="Canlı grubu seçin"></div>
+    <div class="kunye" aria-live="polite">
+      <h3 id="canliAd">Geyik</h3>
+      <p class="yer" id="canliYer">Orman ve tayga</p>
+      <p id="canliYazi">Sizi görünce koşar. Boynuzu ve eti için izini sürmeniz gerekir.</p>
+      <dl class="olcu">
+        <div data-olcu="can"><dt>Can</dt><dd><span><i style="--r:#e0473c"></i></span><b>12</b></dd></div>
+        <div data-olcu="hiz"><dt>Hız</dt><dd><span><i style="--r:#2f7fb8"></i></span><b>5,4</b></dd></div>
+        <div data-olcu="hasar"><dt>Hasar</dt><dd><span><i style="--r:#c9741a"></i></span><b>0</b></dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="izgara" role="group" aria-label="Canlı seçin"></div>
 </section>
 
 <section class="bolum boss" id="bosslar">
@@ -94,8 +120,9 @@
         <p class="yer" id="bossYer">Çöl Tapınağı, 140 can</p>
         <p id="bossYazi">Kumların altındaki tapınakta, kilitli Firavun Sandığı’nın başında bekler.</p>
       </div>
+      <button class="dugme" id="saldir" type="button">Saldırısını görün</button>
     </div>
-    <div class="figur"><img src="gorsel/canli/firavun.png" alt="Firavun"></div>
+    <div class="figur"><canvas tabindex="0" role="img" aria-label="Üç boyutlu boss modeli"></canvas><img alt=""></div>
   </div>
 </section>
 
@@ -119,7 +146,7 @@
 </section>
 
 <section class="liman" id="liman">
-  <div class="fon"><img src="gorsel/liman-gece.jpg" srcset="gorsel/liman-gece-k.jpg 960w, gorsel/liman-gece.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Gece fenerlerle aydınlanan liman meydanı, çeşme, saat kulesi ve dolaşan kasabalılar" loading="lazy"></div>
+  <div class="fon"><img src="gorsel/liman-gece.jpg" srcset="gorsel/liman-gece-k.jpg 1280w, gorsel/liman-gece.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Gece fenerlerle aydınlanan liman meydanı, çeşme, saat kulesi ve dolaşan kasabalılar" loading="lazy"></div>
   <div class="ic">
     <h2 class="gel">Surların içinde gece güvenli</h2>
     <p class="gel">Liman, surlarla çevrili bir ada kasabasıdır. Dükkânları gezin, dedikodu dinleyin, iskeleden olta atın. Muhafızların önünde birine vurmayı aklınızdan geçirmeyin.</p>
@@ -132,19 +159,15 @@
     <p>Dünyanızı arkadaşlarınıza açın, aynı köyü birlikte savunun. HungerMan Windows için geliştiriliyor, Türkçe ve İngilizce oynanıyor.</p>
     <a class="dugme" href="#bas">Güne yeniden başlayın</a>
   </div>
-  <div class="gecit" aria-hidden="true">
-    <img src="gorsel/canli/at.png" alt="" style="--boy:12rem;--sure:34s;--bekle:-2s;--dur:4%">
-    <img src="gorsel/canli/lama.png" alt="" style="--boy:10rem;--sure:34s;--bekle:-8s;--dur:22%">
-    <img src="gorsel/canli/panda.png" alt="" style="--boy:8rem;--sure:34s;--bekle:-14s;--dur:40%">
-    <img src="gorsel/canli/geyik.png" alt="" style="--boy:11.5rem;--sure:34s;--bekle:-20s;--dur:58%">
-    <img src="gorsel/canli/penguen.png" alt="" style="--boy:6rem;--sure:34s;--bekle:-25s;--dur:75%">
-    <img src="gorsel/canli/tilki.png" alt="" style="--boy:5rem;--sure:34s;--bekle:-30s;--dur:88%">
-  </div>
-  <canvas id="zemin" aria-hidden="true"></canvas>
+  <canvas id="gecit" aria-hidden="true"></canvas>
 </section>
 </main>
 
 <footer><p>HungerMan geliştirme aşamasındadır. Görüntüler oyunun güncel sürümünden alınmıştır.</p></footer>
+<dialog class="buyuk" aria-label="Büyütülmüş kare"><img alt=""><p></p><button class="geri" type="button" aria-label="Önceki kare">&#8249;</button><button class="ileri" type="button" aria-label="Sonraki kare">&#8250;</button><button class="kapat" type="button">Kapat</button></dialog>
 <script src="oyun.js"></script>
+<script src="cizici.js"></script>
+<script src="hareket.js"></script>
+<script src="sahneler.js"></script>
 </body>
 </html>

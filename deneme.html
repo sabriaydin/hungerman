@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#46505f"><canvas id="t" style="display:none"></canvas><div id="g" style="display:flex;flex-wrap:wrap"></div>
+<script src="cizici.js"></script><script src="hareket.js"></script><script>
+async function ciz(adlar, W = 300, H = 330, yaw = .55, t = 3, eylem = 0) {
+  const g = document.getElementById('g'); g.innerHTML = '';
+  const s = window.SS ||= new HM.Sahne(document.getElementById('t'), { sakla: true, elBoyut: true }); s.tv.width = W * 2; s.tv.height = H * 2;
+  for (const ad of adlar) {
+    const c = await s.canli(ad); c.no = 0; s.liste = [c]; const [a, b] = c.kutu, h = b[1] - a[1], w = Math.max(b[0] - a[0], b[2] - a[2]);
+    s.hedef = [0, (a[1] + b[1]) / 2, 0]; s.yaw = yaw; s.pitch = .12; s.uzak = Math.max(h * 1.15, w * 1.2) / 2 / Math.tan(s.fov / 2) + .6; s.menzil = Math.max(h, w) * .85;
+    c.parla = ['kuldev', 'muhafiz', 'magarabekci', 'korruhu', 'magmasumuk'].includes(ad) ? 1.6 : 0;
+    if (eylem) c.eylem = t - eylem;
+    HAREKET.canlandir(c, t, .016, 0, -yaw * .6); s.ciz();
+    const i = new Image(); i.src = s.tv.toDataURL(); i.width = W; i.title = ad; g.append(i);
+  }
+  return s.gl.getError();
+}
+</script>

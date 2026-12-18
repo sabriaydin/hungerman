@@ -1,4 +1,4 @@
-// HungerMan web sitesi: gün döngüsü, meşale ışığı, boss seçimi, korlar ve zemin
+// HungerMan web sitesi: gün döngüsü, meşale ışığı, büyütülen kareler, menü ve korlar
 const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 const sinir = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -59,29 +59,21 @@ function mesale(z) {
 }
 if (az) katlar.forEach(k => k.e.style.setProperty('--cap', '60vmax')); else requestAnimationFrame(mesale);
 
-// ---- Bosslar ----
-const BOSSLAR = [
-  { ad: 'Firavun', g: 'firavun', can: 140, yer: 'Çöl Tapınağı', is: '#7a5512', y: 'Kumların altındaki tapınakta, kilitli Firavun Sandığı’nın başında bekler.' },
-  { ad: 'Buz Büyücüsü', g: 'buzbuyucu', can: 150, yer: 'Buzul Kulesi', is: '#1d5577', y: 'Donmuş ormanın ortasındaki kulenin sahibidir. Kuleye varmadan önce soğuğu yenmeniz gerekir.' },
-  { ad: 'Haydut Reisi', g: 'reis', can: 150, yer: 'Haydut Kampı', is: '#7c1f17', y: 'Çitlerle çevrili kampını adamlarıyla birlikte korur. Yalnız gelen yolcuyu sever.' },
-  { ad: 'Taş Muhafız', g: 'muhafiz', can: 180, yer: 'Derin zindan', is: '#12605a', y: 'Yerin çok altında, hareketsiz bir heykel sanılır. Ta ki salona adım atana dek.' },
-  { ad: 'Kül Devi', g: 'kuldev', can: 260, yer: 'Lanetli Ada', is: '#8a3208', y: 'Okyanusun ortasındaki kadim geçidin bekçisidir. Geçidin ardında Yeraltı Diyarı vardır.' },
-];
-const secim = $('.secim'), fig = $('.figur img'), bAd = $('#bossAd'), bYer = $('#bossYer'), bYazi = $('#bossYazi'), bCan = $('.canbar span'), bosB = $('.boss');
-const EN_CAN = Math.max(...BOSSLAR.map(q => q.can));
-function bossSec(n) {
-  const b = BOSSLAR[n];
-  $$('button', secim).forEach((d, i) => d.setAttribute('aria-pressed', i === n));
-  fig.src = `gorsel/canli/${b.g}.png`; fig.alt = b.ad;
-  fig.classList.remove('gir'); void fig.offsetWidth; fig.classList.add('gir');
-  bAd.textContent = b.ad; bYer.textContent = `${b.yer}, ${b.can} can`; bYazi.textContent = b.y;
-  bosB.style.setProperty('--is', b.is);
-  bCan.style.width = '0'; requestAnimationFrame(() => requestAnimationFrame(() => { bCan.style.width = (b.can / EN_CAN * 100) + '%'; }));
+// ---- Dünya kareleri: tıklanınca tam ekran açılır, oklarla gezilir ----
+const buyuk = $('.buyuk'), bResim = $('img', buyuk), kartlar = $$('.serit li'); let kacinci = 0;
+function buyut(n) {
+  kacinci = (n + kartlar.length) % kartlar.length; const k = kartlar[kacinci], i = $('img', k);
+  bResim.src = i.dataset.tam || i.src; bResim.alt = i.alt; $('p', buyuk).textContent = $('h3', k).textContent; if (!buyuk.open) buyuk.showModal();
 }
-BOSSLAR.forEach((b, n) => { const d = document.createElement('button'); d.type = 'button'; d.textContent = b.ad; d.onclick = () => bossSec(n); secim.append(d); });
-bossSec(0);
-if (!az) bosB.addEventListener('pointermove', o => bosB.style.setProperty('--mx', (o.clientX / innerWidth * 2 - 1).toFixed(3)));
+kartlar.forEach((k, n) => { const d = document.createElement('button'); d.type = 'button'; d.className = 'ac'; d.setAttribute('aria-label', $('h3', k).textContent + ' karesini büyüt'); d.onclick = () => buyut(n); k.append(d); });
+$('.geri', buyuk).onclick = () => buyut(kacinci - 1); $('.ileri', buyuk).onclick = () => buyut(kacinci + 1); $('.kapat', buyuk).onclick = () => buyuk.close();
+buyuk.addEventListener('click', o => { if (o.target === buyuk) buyuk.close(); });
+buyuk.addEventListener('keydown', o => { const y = { ArrowLeft: -1, ArrowRight: 1 }[o.key]; if (y) { o.preventDefault(); buyut(kacinci + y); } });
 
+// ---- Dar ekranda açılan menü ----
+const menu = $('.menu'); const menuAc = a => { ust.classList.toggle('acik', a); menu.setAttribute('aria-expanded', a); };
+menu.onclick = () => menuAc(!ust.classList.contains('acik')); $$('.ust nav a').forEach(a => a.addEventListener('click', () => menuAc(false)));
+addEventListener('keydown', o => { if (o.key === 'Escape') menuAc(false); });
 // ---- Girişte yükselen piksel korlar ve fareyle kayan manzara ----
 if (!az) {
   const tv = $('#korlar'), c = tv.getContext('2d'); let w, h, acik = true;
@@ -105,10 +97,3 @@ if (!az) {
   requestAnimationFrame(ciz);
   $('.giris').addEventListener('pointermove', o => { const i = $('img', giris); i.style.transform = `translate(${(.5 - o.clientX / innerWidth) * 26}px, ${(.5 - o.clientY / innerHeight) * 16}px)`; i.style.transition = 'transform .5s ease-out'; });
 }
-
-// ---- Alttaki çimen ve toprak zemin: 16 piksellik bloklar ----
-(function zemin() {
-  const tv = $('#zemin'), c = tv.getContext('2d'), n = Math.ceil(tv.offsetWidth / 4); tv.width = n; tv.height = 24;
-  const CIM = ['#5fa03a', '#4f8f30', '#6cb045', '#457f2a'], TOP = ['#7a5230', '#6b4628', '#855c38', '#5d3c22'];
-  for (let x = 0; x < n; x++) { const s = 5 + (Math.random() * 3 | 0); for (let y = 0; y < 24; y++) { const l = y < s ? CIM : TOP; c.fillStyle = l[Math.random() * 4 | 0]; c.fillRect(x, y, 1, 1); } }
-})();
