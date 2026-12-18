@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HungerMan: bloklardan bir dünyada hayatta kalma oyunu</title>
+<meta name="description" content="HungerMan, bloklardan kurulu açık bir dünyada geçen hayatta kalma oyunudur. Avlanın, inşa edin, mağaralara inin ve Kanlı Ay'dan sağ çıkın.">
+<meta name="theme-color" content="#14110d">
+<link rel="canonical" href="https://sabriaydin.github.io/hungerman/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HungerMan">
+<meta property="og:description" content="Bloklardan kurulu açık bir dünyada hayatta kalma oyunu.">
+<meta property="og:image" content="https://sabriaydin.github.io/hungerman/gorsel/paylasim.jpg">
+<meta property="og:url" content="https://sabriaydin.github.io/hungerman/">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232a251e'/%3E%3Cpath d='M3 3h3v4h4V3h3v10h-3V9H6v4H3z' fill='%23e8a33d'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/ttf" href="yazi/PixelifySans.ttf" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="atla" href="#gun">İçeriğe geç</a>
+
+<header class="ust">
+  <a class="ad" href="#bas">HUNGER<span>MAN</span></a>
+  <nav aria-label="Bölümler">
+    <a href="#dunya">Dünya</a>
+    <a href="#bosslar">Bosslar</a>
+    <a href="#magaralar">Mağaralar</a>
+    <a href="#liman">Liman</a>
+  </nav>
+</header>
+
+<main>
+<section class="giris" id="bas">
+  <div class="fon"><img src="gorsel/liman-aksam.jpg" srcset="gorsel/liman-aksam-k.jpg 960w, gorsel/liman-aksam.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Gün batımında surlarla çevrili liman kasabası, deniz feneri ve demirli yelkenli" fetchpriority="high"></div>
+  <canvas id="korlar" aria-hidden="true"></canvas>
+  <div class="ic">
+    <h1 class="logo" aria-label="HungerMan"><i style="--n:0">H</i><i style="--n:1">U</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">E</i><i style="--n:5">R</i><i class="m" style="--n:6">M</i><i class="m" style="--n:7">A</i><i class="m" style="--n:8">N</i></h1>
+    <p>Karnınız aç, hava kararıyor. Bloklardan kurulu bu dünyada sabaha çıkmanız gerek.</p>
+    <a class="dugme" href="#gun">İlk güne başlayın</a>
+  </div>
+</section>
+
+<section class="gun" id="gun" aria-label="Oyunda bir gün">
+  <div class="sahne">
+    <img class="kare" src="gorsel/gun-sabah.jpg" srcset="gorsel/gun-sabah-k.jpg 960w, gorsel/gun-sabah.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Dağ eteğindeki köyde sabah">
+    <img class="kare" src="gorsel/gun-ogle.jpg" srcset="gorsel/gun-ogle-k.jpg 960w, gorsel/gun-ogle.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köyde öğle" loading="lazy">
+    <img class="kare" src="gorsel/gun-aksam.jpg" srcset="gorsel/gun-aksam-k.jpg 960w, gorsel/gun-aksam.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köyde gün batımı" loading="lazy">
+    <img class="kare" src="gorsel/gun-gece.jpg" srcset="gorsel/gun-gece-k.jpg 960w, gorsel/gun-gece.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köyde yıldızlı gece" loading="lazy">
+    <img class="kare" src="gorsel/gun-kanli.jpg" srcset="gorsel/gun-kanli-k.jpg 960w, gorsel/gun-kanli.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köy, Kanlı Ay'ın kızıl göğü altında" loading="lazy">
+    <div class="perde"></div>
+    <div class="saat" aria-hidden="true">06:00</div>
+    <div class="anlar">
+      <div class="an acik"><h2>Köy uyanıyor</h2><p>Köylülerle takas yapın, görev alın, tarlanızı sürün. Oyundaki bir gün kırk dakika sürer ve hepsi önünüzde.</p></div>
+      <div class="an"><h2>Avlanma vakti</h2><p>Açlık ve susuzluk durmadan işler. Geyik izleyin, balık tutun, kovanızı temiz suyla doldurun. Deniz suyu içilmez.</p></div>
+      <div class="an"><h2>Eve dönüş</h2><p>Güneş alçalınca hava soğur. Duvarı örmek, ateşi yakmak ve kapıyı kapatmak için son dakikalar.</p></div>
+      <div class="an"><h2>Dışarıda sesler var</h2><p>Zombiler, iskeletler ve örümcekler karanlıkla gelir. Dolunayda ormandan Kurt Adam ulur.</p></div>
+      <div class="an"><h2>Kanlı Ay</h2><p>Bazı geceler gök kızarır. O gece duvarlarınızın ne kadar sağlam olduğunu öğrenirsiniz.</p></div>
+    </div>
+    <ul class="halkalar" aria-hidden="true">
+      <li><span class="halka" data-ad="can" style="--r:#e0473c"><b>100</b></span>Can</li>
+      <li><span class="halka" data-ad="aclik" style="--r:#e8a33d"><b>100</b></span>Açlık</li>
+      <li><span class="halka" data-ad="su" style="--r:#4aa3e0"><b>100</b></span>Su</li>
+      <li><span class="halka" data-ad="isi" style="--r:#9be38b"><b>70</b></span>Isı</li>
+    </ul>
+  </div>
+</section>
+
+<section class="bolum" id="dunya">
+  <div class="bas gel">
+    <h2>Ufkun ardında hep başka bir yer var</h2>
+    <p>Her yeni dünya baştan üretilir: 39 biyom, köyler, tapınaklar, kuleler ve uzak adalar her seferinde başka bir yerde. Buradaki karelerin tümü oyunun içinden alındı.</p>
+  </div>
+  <ul class="serit" tabindex="0" aria-label="Dünyadan kareler, yana kaydırılabilir">
+    <li><img src="gorsel/mantar.jpg" alt="Kırmızı şapkalı dev mantarların arasındaki vadi" loading="lazy"><div><h3>Dev Mantar Ormanı</h3><p>Şapkalarının üstünde yürüyebilirsiniz.</p></div></li>
+    <li><img src="gorsel/kule.jpg" alt="Kızıl gökyüzü altında karanlık ormandan yükselen buz kulesi" loading="lazy"><div><h3>Buzul Kulesi</h3><p>Tepesinde Buz Büyücüsü oturur.</p></div></li>
+    <li><img src="gorsel/kiraz.jpg" alt="Deniz kıyısındaki sarp yamaçta pembe kiraz ağaçları" loading="lazy"><div><h3>Kiraz Yaylası</h3><p>Denize bakan uçurumlarda çiçek açar.</p></div></li>
+    <li><img src="gorsel/tapinak.jpg" alt="Kum düzlüğünde mavi ve kırmızı sütunlu tapınak, çevresinde develer" loading="lazy"><div><h3>Çöl Tapınağı</h3><p>Girişi açıktır. Çıkışı Firavun'a bağlıdır.</p></div></li>
+    <li><img src="gorsel/buzul.jpg" alt="Mavi buzların ve karlı çamların arasında donmuş göl" loading="lazy"><div><h3>Buzul</h3><p>Kalın giysisi olmayan uzun kalamaz.</p></div></li>
+    <li><img src="gorsel/kamp.jpg" alt="Gün batımında kazık çitle çevrili haydut kampı" loading="lazy"><div><h3>Haydut Kampı</h3><p>Siz kampı fark ettiğinizde gözcüler sizi çoktan görmüştür.</p></div></li>
+  </ul>
+</section>
+
+<section class="bolum boss" id="bosslar">
+  <div class="duzen">
+    <div>
+      <h2 class="gel">Her sandığın bir sahibi var</h2>
+      <div class="secim" role="group" aria-label="Boss seçin"></div>
+      <div aria-live="polite">
+        <h3 id="bossAd">Firavun</h3>
+        <div class="canbar" aria-hidden="true"><span></span></div>
+        <p class="yer" id="bossYer">Çöl Tapınağı, 140 can</p>
+        <p id="bossYazi">Kumların altındaki tapınakta, kilitli Firavun Sandığı’nın başında bekler.</p>
+      </div>
+    </div>
+    <div class="figur"><img src="gorsel/canli/firavun.png" alt="Firavun"></div>
+  </div>
+</section>
+
+<section class="inis" id="magaralar">
+  <div class="bolum bas gel">
+    <h2>Meşaleniz sönmesin</h2>
+    <p>Mağaralar gündüz de karanlıktır. Işığı gezdirin ve aşağıda ne olduğuna bakın.</p>
+  </div>
+  <div class="kat">
+    <img class="los" src="gorsel/maden.jpg" alt="" loading="lazy"><img class="isikli" src="gorsel/maden.jpg" alt="Örümcek ağlarıyla kaplı terk edilmiş maden, raylar ve ahşap destekler" loading="lazy">
+    <div class="yazi"><p class="derin">Yükseklik 25</p><h3>Terk edilmiş maden</h3><p>Raylar hâlâ yerinde. Ağları örenler de.</p></div>
+  </div>
+  <div class="kat">
+    <img class="los" src="gorsel/kristal.jpg" alt="" loading="lazy"><img class="isikli" src="gorsel/kristal.jpg" alt="Buz ve taşla kaplı mağara odasında mor ametist kristalleri" loading="lazy">
+    <div class="yazi"><p class="derin">Yükseklik 24</p><h3>Kristal cebi</h3><p>Ametist azdır ve karanlıkta hafifçe parlar. Gaz kokusu alırsanız meşaleyi uzak tutun.</p></div>
+  </div>
+  <div class="kat">
+    <img class="los" src="gorsel/zindan.jpg" alt="" loading="lazy"><img class="isikli" src="gorsel/zindan.jpg" alt="Yosunlu taş duvarlı zindan, ortada canavar kafesi ve önde sandık" loading="lazy">
+    <div class="yazi"><p class="derin">Yükseklik 11</p><h3>Zindan</h3><p>Sandık size doğru bakıyor. Kafes de öyle.</p></div>
+  </div>
+</section>
+
+<section class="liman" id="liman">
+  <div class="fon"><img src="gorsel/liman-gece.jpg" srcset="gorsel/liman-gece-k.jpg 960w, gorsel/liman-gece.jpg 1920w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Gece fenerlerle aydınlanan liman meydanı, çeşme, saat kulesi ve dolaşan kasabalılar" loading="lazy"></div>
+  <div class="ic">
+    <h2 class="gel">Surların içinde gece güvenli</h2>
+    <p class="gel">Liman, surlarla çevrili bir ada kasabasıdır. Dükkânları gezin, dedikodu dinleyin, iskeleden olta atın. Muhafızların önünde birine vurmayı aklınızdan geçirmeyin.</p>
+  </div>
+</section>
+
+<section class="son">
+  <div class="gel">
+    <h2>Yalnız ya da dört kişi</h2>
+    <p>Dünyanızı arkadaşlarınıza açın, aynı köyü birlikte savunun. HungerMan Windows için geliştiriliyor, Türkçe ve İngilizce oynanıyor.</p>
+    <a class="dugme" href="#bas">Güne yeniden başlayın</a>
+  </div>
+  <div class="gecit" aria-hidden="true">
+    <img src="gorsel/canli/at.png" alt="" style="--boy:12rem;--sure:34s;--bekle:-2s;--dur:4%">
+    <img src="gorsel/canli/lama.png" alt="" style="--boy:10rem;--sure:34s;--bekle:-8s;--dur:22%">
+    <img src="gorsel/canli/panda.png" alt="" style="--boy:8rem;--sure:34s;--bekle:-14s;--dur:40%">
+    <img src="gorsel/canli/geyik.png" alt="" style="--boy:11.5rem;--sure:34s;--bekle:-20s;--dur:58%">
+    <img src="gorsel/canli/penguen.png" alt="" style="--boy:6rem;--sure:34s;--bekle:-25s;--dur:75%">
+    <img src="gorsel/canli/tilki.png" alt="" style="--boy:5rem;--sure:34s;--bekle:-30s;--dur:88%">
+  </div>
+  <canvas id="zemin" aria-hidden="true"></canvas>
+</section>
+</main>
+
+<footer><p>HungerMan geliştirme aşamasındadır. Görüntüler oyunun güncel sürümünden alınmıştır.</p></footer>
+<script src="oyun.js"></script>
+</body>
+</html>
