@@ -251,6 +251,49 @@ footer p { margin: auto; max-width: none; }
   .ust nav .indir { margin: .6rem 0; padding: .6rem .9rem; align-self: flex-start; }
 }
 
+/* Sürgülü kapı: kapalı ve açık kareler oyundan aynı açıyla alınmıştır; kanat yukarı kalkar */
+.surgu { position: relative; height: 100svh; min-height: 34rem; overflow: hidden; background: #050403; }
+.surgu .oda { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: max(100vw, calc(100svh * 2560 / 1256), calc(34rem * 2560 / 1256)); aspect-ratio: 2560 / 1256; }
+.surgu .oda > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.surgu .bosluk { position: absolute; left: 35.7%; top: 26.8%; width: 28.8%; height: 59%; overflow: hidden; clip-path: polygon(10.6% 0, 100% 0, 100% 100%, 0 100%, 0 25%, 10.6% 25%); }
+.surgu .bosluk img { width: 100%; height: 100%; transition: translate 2.2s cubic-bezier(.5, 0, .3, 1); }
+.surgu.acildi .bosluk img { translate: 0 -101%; }
+.surgu .oda::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 74%, rgb(255 150 60 / .2), transparent 34%); mix-blend-mode: screen; }
+.surgu::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#050403, transparent 14%, transparent 84%, #050403), linear-gradient(90deg, rgb(5 4 3 / .82), transparent 46%); }
+.surgu .yazi { pointer-events: auto; }
+.surgu .yazi .dugme { margin-top: 1.4rem; }
+.surgu.acildi .oda { animation: sars .16s 8 alternate; }
+@keyframes sars { to { translate: calc(-50% + 3px) calc(-50% + 2px); } }
+
+/* Mağara Günlüğü */
+.gunluk { background: #050403; }
+.gunluk .bas { margin: 0 0 2.4rem; }
+.defter { background: #f3ecd2; color: #2a2013; border: 4px solid #000; box-shadow: inset 0 -8px 0 #d3c69f, 0 0 0 10px #4a2f1a, 0 0 0 14px #000; padding: clamp(1rem, 3vw, 2.4rem); display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem clamp(1.2rem, 3vw, 2.8rem); margin: 14px; }
+.sekme { display: grid; gap: .6rem; align-content: start; }
+.sekme button { display: flex; justify-content: space-between; align-items: center; gap: .8rem; font: 600 1.05rem "Rubik", sans-serif; color: #2a2013; background: #e2d6b0; border: 3px solid #000; padding: .6em .8em; cursor: pointer; box-shadow: inset 0 -4px 0 rgb(0 0 0 / .16); }
+.sekme button:hover { background: #fffbe9; }
+.sekme button[aria-pressed="true"] { background: var(--kor); }
+.sekme small { font-variant-numeric: tabular-nums; font-size: .9rem; }
+.gunluk :focus-visible { outline-color: #7a3b10; }
+.sayfa ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 0 2.4rem; min-height: 17rem; align-content: start; }
+.sayfa li { border-bottom: 2px solid #cdbf95; padding: .9rem 0; color: #665638; }
+.sayfa h3 { font-size: 1.5rem; }
+.sayfa li p { font-size: 1.05rem; line-height: 1.4; margin-top: .2rem; }
+.sayfa li.bulundu { color: #2a2013; }
+.sayfa li.bulundu h3 { color: #8a3410; }
+.sayfa li.taze { animation: belir .6s both; }
+.ozet { grid-column: 1 / -1; max-width: none; font-weight: 500; }
+.islendi { position: fixed; z-index: 30; right: var(--kenar); top: 4.6rem; max-width: min(24rem, calc(100vw - 2 * var(--kenar))); background: #f3ecd2; color: #2a2013; border: 3px solid #000; box-shadow: inset 0 -4px 0 #d3c69f; padding: .6rem 1rem .75rem; font-weight: 600; font-size: 1rem; opacity: 0; translate: 0 -1rem; transition: opacity .25s, translate .25s; pointer-events: none; }
+.islendi.acik { opacity: 1; translate: 0; }
+@media (max-width: 760px) {
+  .defter { grid-template-columns: minmax(0, 1fr); margin-inline: 4px; }
+  .sekme { grid-template-columns: 1fr 1fr; }
+  .sekme button { font-size: .95rem; padding: .55em .6em; }
+  .surgu .oda { top: 0; translate: -50% 0; width: calc(66svh * 2560 / 1256); animation: none !important; }
+  .surgu::after { background: linear-gradient(#050403, transparent 14%, transparent 48%, #050403 65%); }
+  .surgu .yazi { bottom: 7vh; right: var(--kenar); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

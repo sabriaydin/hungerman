@@ -21,14 +21,14 @@
     { g: 'izsuren', b: 2.4, yer: m => { const s = sinir(m + 8.5, 378, 428); return [s, zemin(s), 1, sinir((422 - m) / 5)]; } },
     { g: 'diphukumdari', b: 3.9, yer: () => [447, 9, 0] },
   ];
-  // [başladığı yer, başlık, yazı, katman]
+  // [başladığı yer, başlık, yazı, katman, günlüğe geçenler]
   const DURAK = [
-    [0, 'Yol bir mağara ağzında başlar', 'Bu, oyunun ürettiği bir dünyanın gerçek kesiti. Kaydırın, meşaleniz yüzeyden dibe yürüsün.', 0],
-    [74, 'İlk tüneller sakindir', 'Bir Mağara Sıçanı çantanızdaki ekmeği kapana kadar.', 1],
-    [134, 'Geçit çökmüş', 'Aşağı inen yollar kapalıdır. Kazmanızı çıkarın.', 1],
-    [196, 'Her taş taş değildir', 'Kaya Kabuklusu yerde, Sarkıt Avcısı tavanda bekler.', 2],
-    [296, 'Bekçi salonu', 'Arkadaki geçidi bir mühür kapatır. Mühür, bekçi yenilmeden kalkmaz.', 2],
-    [352, 'Işığın kıyısında biri var', 'İz Süren siz yürüdükçe geri çekilir. Meşaleniz sönerse çekilmez.', 3],
+    [0, 'Yol bir mağara ağzında başlar', 'Bu, oyunun ürettiği bir dünyanın gerçek kesiti. Kaydırın, meşaleniz yüzeyden dibe yürüsün.', 0, ['g_agiz']],
+    [74, 'İlk tüneller sakindir', 'Bir Mağara Sıçanı çantanızdaki ekmeği kapana kadar.', 1, ['c_magarasicani']],
+    [134, 'Geçit çökmüş', 'Aşağı inen yollar kapalıdır. Kazmanızı çıkarın.', 1, ['g_moloz']],
+    [196, 'Her taş taş değildir', 'Kaya Kabuklusu yerde, Sarkıt Avcısı tavanda bekler.', 2, ['c_kayakabuklu', 'c_sarkitavcisi']],
+    [296, 'Bekçi salonu', 'Arkadaki geçidi bir mühür kapatır. Bekçi düşerse aşağının da yukarının da yolu açılır.', 2, ['g_muhur']],
+    [352, 'Işığın kıyısında biri var', 'İz Süren siz yürüdükçe geri çekilir. Meşaleniz sönerse çekilmez.', 3, ['c_izsuren']],
     [428, 'Derinlik tahtı', 'Yolun sonu burası. Dip Hükümdarı da öyle düşünüyor.', 3],
   ];
   const bas = $('h2', kutu), yazi = $('.metin', kutu), metin = $('.ic', kutu), katlar = $$('.katman li', kutu);
@@ -46,7 +46,7 @@
     if (!hazir) return; if (tv.clientWidth !== w || tv.clientHeight !== h) boyut();
     const r = kutu.getBoundingClientRect(), p = sinir(-r.top / (r.height - innerHeight)), hedef = 12 + p * (438 - 12);
     m += (hedef - m) * (az || !son ? 1 : 1 - Math.exp(-Math.min(.5, (z - son) / 1000) * 9)); son = z; if (Math.abs(hedef - m) < .01) m = hedef;
-    let n = 0; DURAK.forEach((d, i) => { if (m >= d[0]) n = i; }); durak(n);
+    let n = 0; DURAK.forEach((d, i) => { if (m >= d[0]) n = i; }); durak(n); if (acik && r.top < innerHeight * .3 && DURAK[n][4]) gunlukIsle(...DURAK[n][4]);
     const t = z / 1000, B = Math.max(h / (w < 760 ? 30 : 24), w / 62), dar = w < 760, my = yol(m) + 1.7, en = w / B, boy = h / B;
     // Bakış: meşale ekranın biraz sağında ve altında kalır; yazı üstte boş kayanın üzerine gelir
     const x0 = sinir(m - en * (dar ? .5 : .56), 0, S - en), yUst = sinir(my + boy * (dar ? .6 : .56), ALT + boy, UST);

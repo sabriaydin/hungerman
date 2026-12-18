@@ -53,6 +53,7 @@ const DEDI = [
   'Denizin suyu içilir diyen kaptanı bir daha görmedik.', 'Meşaleni söndürme. Işığın bittiği yerde biri duruyor.', 'Ekmeğim çantamdaydı. Sonra bir tıkırtı duydum.',
   'O koku geldiğinde çakmağını çıkaran arkadaşımın kaşları hâlâ çıkmadı.', 'Gök kızarınca muhafızlar bile susuyor.', 'Çöldeki tapınağın kapısı açıkmış. Kim açmış?',
   'Tavandan toz dökülüyorsa yukarı bakma. Koş.', 'Muhafızın yanında birine vurma. Ben bir kez denedim.',
+  'Kapının sürgüsü içerideymiş. Peki onu kim kapattı?', 'Günlüğümün son sayfası boş. Oraya inenler yazmaya vakit bulamadı.', 'Madende yalnızdım. Araba kendi kendine geldi.',
 ];
 const fis = $('.fisilti'), fisP = $('p', fis); let dNo = 0, yaz = 0;
 $('button', fis).onclick = () => {

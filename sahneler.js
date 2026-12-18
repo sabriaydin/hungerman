@@ -149,7 +149,7 @@
   }
   function grupSec(ad) {
     grup = ad; gD.forEach((d, i) => d.setAttribute('aria-pressed', gruplar[i].ad === ad)); izgara.replaceChildren(); cB.dataset.grup = ad;
-    cD = dugmeler(izgara, CANLILAR[ad], n => canliSec(CANLILAR[ad][n], n), b => { const i = new Image(128, 128); i.src = `gorsel/canli/${b.g}-k.png`; i.alt = ''; i.loading = 'lazy'; const s = document.createElement('span'); s.textContent = b.ad; return [i, s]; });
+    cD = dugmeler(izgara, CANLILAR[ad], n => { canliSec(CANLILAR[ad][n], n); gunlukIsle('c_' + CANLILAR[ad][n].g); }, b => { const i = new Image(128, 128); i.src = `gorsel/canli/${b.g}-k.png`; i.alt = ''; i.loading = 'lazy'; const s = document.createElement('span'); s.textContent = b.ad; return [i, s]; });
     canliSec(CANLILAR[ad][0], 0);
   }
   const gruplar = Object.keys(CANLILAR).map(ad => ({ ad, yeni: CANLILAR[ad].some(q => q.yeni) })), gD = dugmeler($('.gruplar'), gruplar, n => grupSec(gruplar[n].ad));
