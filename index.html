@@ -99,14 +99,9 @@
       <h3 id="canliAd">Geyik</h3>
       <p class="yer" id="canliYer">Orman ve tayga</p>
       <p id="canliYazi">Sizi görünce koşar. Boynuzu ve eti için izini sürmeniz gerekir.</p>
-      <dl class="olcu">
-        <div data-olcu="can"><dt>Can</dt><dd><span><i style="--r:#e0473c"></i></span><b>12</b></dd></div>
-        <div data-olcu="hiz"><dt>Hız</dt><dd><span><i style="--r:#2f7fb8"></i></span><b>5,4</b></dd></div>
-        <div data-olcu="hasar"><dt>Hasar</dt><dd><span><i style="--r:#c9741a"></i></span><b>0</b></dd></div>
-      </dl>
     </div>
+    <div class="izgara" role="group" aria-label="Canlı seçin"></div>
   </div>
-  <div class="izgara" role="group" aria-label="Canlı seçin"></div>
 </section>
 
 <section class="bolum boss" id="bosslar">
@@ -116,8 +111,7 @@
       <div class="secim" role="group" aria-label="Boss seçin"></div>
       <div aria-live="polite">
         <h3 id="bossAd">Firavun</h3>
-        <div class="canbar" aria-hidden="true"><span></span></div>
-        <p class="yer" id="bossYer">Çöl Tapınağı, 140 can</p>
+        <p class="yer" id="bossYer">Çöl Tapınağı</p>
         <p id="bossYazi">Kumların altındaki tapınakta, kilitli Firavun Sandığı’nın başında bekler.</p>
       </div>
       <button class="dugme" id="saldir" type="button">Saldırısını görün</button>
@@ -126,22 +120,30 @@
   </div>
 </section>
 
-<section class="inis" id="magaralar">
+<section class="kesit" id="magaralar">
+  <div class="sahne">
+    <canvas role="img" aria-label="Oyundan alınmış yeraltı kesiti: mağara ağzından bekçi salonuna ve en dipteki tahta inen yol"></canvas>
+    <div class="ic"><h2>Yol bir mağara ağzında başlar</h2><p class="metin">Bu, oyunun ürettiği bir dünyanın gerçek kesiti. Kaydırın, meşaleniz yüzeyden dibe yürüsün.</p></div>
+    <ol class="katman" aria-label="Yeraltının katmanları"><li class="acik">Yüzey</li><li>Sığ mağara</li><li>Orta katman</li><li>Derinlik</li></ol>
+  </div>
+</section>
+
+<section class="inis">
   <div class="bolum bas gel">
     <h2>Meşaleniz sönmesin</h2>
     <p>Mağaralar gündüz de karanlıktır. Işığı gezdirin ve aşağıda ne olduğuna bakın.</p>
   </div>
   <div class="kat">
     <img class="los" src="gorsel/zindan.jpg" srcset="gorsel/zindan-k.jpg 1280w, gorsel/zindan.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/zindan.jpg" srcset="gorsel/zindan-k.jpg 1280w, gorsel/zindan.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Yosunlu taş duvarlı zindan, ortada canavar kafesi ve önde sandık" loading="lazy">
-    <div class="yazi"><p class="derin">Yükseklik 41</p><h3>Zindan</h3><p>Sandık size doğru bakıyor. Kafes de öyle.</p></div>
+    <div class="yazi"><p class="derin">Sığ mağara</p><h3>Zindan</h3><p>Sandık size doğru bakıyor. Kafes de öyle.</p></div>
   </div>
   <div class="kat">
     <img class="los" src="gorsel/maden.jpg" srcset="gorsel/maden-k.jpg 1280w, gorsel/maden.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/maden.jpg" srcset="gorsel/maden-k.jpg 1280w, gorsel/maden.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Örümcek ağlarıyla kaplı terk edilmiş maden, raylar ve ahşap destekler" loading="lazy">
-    <div class="yazi"><p class="derin">Yükseklik 25</p><h3>Terk edilmiş maden</h3><p>Raylar hâlâ yerinde. Ağları örenler de.</p></div>
+    <div class="yazi"><p class="derin">Orta katman</p><h3>Terk edilmiş maden</h3><p>Raylar hâlâ yerinde. Ağları örenler de.</p></div>
   </div>
   <div class="kat">
     <img class="los" src="gorsel/kristal.jpg" srcset="gorsel/kristal-k.jpg 1280w, gorsel/kristal.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/kristal.jpg" srcset="gorsel/kristal-k.jpg 1280w, gorsel/kristal.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Kara kayalı derin mağara odasında mor ve mavi ametist kristalleri, yeşil gaz ve kızgın magma" loading="lazy">
-    <div class="yazi"><p class="derin">Yükseklik 11</p><h3>Kristal cebi</h3><p>Ametist azdır ve karanlıkta hafifçe parlar. Gaz kokusu alırsanız meşaleyi uzak tutun.</p></div>
+    <div class="yazi"><p class="derin">Derinlik</p><h3>Kristal cebi</h3><p>Ametist azdır ve karanlıkta hafifçe parlar. Gaz kokusu alırsanız meşaleyi uzak tutun.</p></div>
   </div>
 </section>
 
@@ -166,6 +168,7 @@
 <footer><p>HungerMan geliştirme aşamasındadır. Görüntüler oyunun güncel sürümünden alınmıştır.</p></footer>
 <dialog class="buyuk" aria-label="Büyütülmüş kare"><img alt=""><p></p><button class="geri" type="button" aria-label="Önceki kare">&#8249;</button><button class="ileri" type="button" aria-label="Sonraki kare">&#8250;</button><button class="kapat" type="button">Kapat</button></dialog>
 <script src="oyun.js"></script>
+<script src="kesit.js"></script>
 <script src="cizici.js"></script>
 <script src="hareket.js"></script>
 <script src="sahneler.js"></script>

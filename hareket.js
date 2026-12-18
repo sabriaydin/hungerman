@@ -13,6 +13,8 @@ const HAREKET = (() => {
     muhafiz: { kol: [.12, .08, .1, .1], egim: -.05, bas: -.06, agir: 1 },
     magarabekci: { kol: [.2, .1, .12, .12], egim: -.07, bas: -.05, agir: 1 },
     kuldev: { kol: [.25, .1, .06, .06], egim: -.08, bas: -.05, agir: 1 },
+    diphukumdari: { kol: [.16, .1, .12, .12], egim: -.05, bas: -.06, agir: 1 },
+    izsuren: { kol: [.12, .2, .05, .05], egim: -.1, bas: .08 },
     zombi: { kol: [1.15, .75, 0, .04], egim: -.08, bas: -.1, yat: .16 },
     donmuszombi: { kol: [.9, 1.2, .02, 0], egim: -.08, bas: -.08, yat: -.14 },
     mumya: { kol: [1.2, .5, 0, .05], egim: -.06, bas: -.06, yat: .1 },
@@ -68,6 +70,7 @@ const HAREKET = (() => {
       if (c.ad === 'yarasa') { const f = S(a * 13) * .75 + .1; k0.r[2] += f * -1; k1.r[2] += f; c.kok.p[1] += .75 + S(a * 2.1) * .1 - S(a * 13) * .04; c.kok.p[0] += S(a * .8) * .06; c.kok.r[0] = -.15; }
       else { const f = c.ad === 'penguen' || c.ad === 'fok' ? .1 + sin01(a * 1.7) * .07 : Math.max(0, S(a * .6) * 14 - 13.2) * (.5 + S(a * 26) * .5); k0.r[2] += yan(k0) * f; k1.r[2] += yan(k1) * f; }
     }
+    if (c.ad === 'gazkesesi') { const z = S(a * 1.8) * .04; c.kok.p[1] += .7 + S(a * 1.2) * .1; if (c.govde) c.govde.s = [1 + z, 1 + z * .7, 1 + z]; }
     if (c.ad === 'korruhu') c.kok.p[1] += .22 + S(a * 1.6) * .08;
     if (c.ad === 'magmasumuk' || c.ad === 'buzsumuk') { const z = S(a * 2.4) * .05; c.kok.s = [1 - z * .6, 1 + z, 1 - z * .6]; }
     if (c.eylem) eylem(c, t);
@@ -83,6 +86,7 @@ const HAREKET = (() => {
     reis: { sure: 1.3, vur: .5, f(c, k, u, v) { const s = 1 - yum((k - .62) / .38); c.kol[1].r[0] = .5 + 1.8 * yum(k / .38) * (1 - v) + .35 * v * s; c.kok.r[1] -= yum(k / .38) * .45 * (1 - v) - v * .5 * s; c.kok.r[0] -= v * .18 * (1 - yum((k - .6) / .4)); } },
     muhafiz: { sure: 1.9, vur: .52, f(c, k, u, v) { const g = yum(k / .42) * (1 - v), s = 1 - yum((k - .68) / .32); c.kol.forEach(e => { e.r[0] += g * 2.6 + v * 1.15 * s; }); c.kok.r[0] += g * .12 - v * .3 * s; c.kok.p[1] += g * .05 - v * .08 * s; } },
     magarabekci: { sure: 1.9, vur: .52, f(c, k, u, v) { const g = yum(k / .42) * (1 - v), s = 1 - yum((k - .68) / .32); c.kol[0].r[0] += g * 2.7 + v * 1.2 * s; c.kol[1].r[0] -= g * .4; c.kok.r[1] += g * .35 - v * .3 * s; c.kok.r[0] += g * .1 - v * .28 * s; } },
+    diphukumdari: { sure: 2.3, vur: .48, f(c, k, u, v) { const g = yum(k / .4) * (1 - v), s = 1 - yum((k - .74) / .26); c.kol.forEach(e => { e.r[0] -= g * .5; e.r[0] += v * .7 * s; e.r[2] += yan(e) * (g * .2 + v * .95 * s); }); c.kafa.r[0] += -g * .3 + v * .5 * s; c.kok.r[0] += -g * .14 + v * .1 * s; c.kok.p[1] -= g * .06; } },
     kuldev: { sure: 2.1, vur: .5, f(c, k, u, v) { const g = yum(k / .42) * (1 - v), s = 1 - yum((k - .7) / .3); c.kol.forEach(e => { e.r[0] += g * 2.7 + v * 1.2 * s; e.r[2] += yan(e) * g * .25; }); c.kafa.r[0] += g * .3; c.kok.p[1] += S(Math.min(1, k / .5) * Math.PI) * .35; c.kok.r[0] -= v * .25 * s; } },
   };
   function eylem(c, t) {
