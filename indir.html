@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HungerMan'i indirin: çok yakında sizlerle!</title>
+<meta name="description" content="HungerMan çok yakında sizlerle! Derinlik tahtının sahibi sizi bekliyor.">
+<meta name="theme-color" content="#050403">
+<link rel="canonical" href="https://sabriaydin.github.io/hungerman/indir.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HungerMan çok yakında sizlerle!">
+<meta property="og:image" content="https://sabriaydin.github.io/hungerman/gorsel/taht-k.jpg">
+<meta property="og:url" content="https://sabriaydin.github.io/hungerman/indir.html">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232a251e'/%3E%3Cpath d='M3 3h3v4h4V3h3v10h-3V9H6v4H3z' fill='%23e8a33d'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/ttf" href="yazi/PixelifySans.ttf" crossorigin>
+<link rel="stylesheet" href="stil.css?v=6">
+</head>
+<body>
+<header class="ust">
+  <a class="ad" href="index.html">HUNGER<span>MAN</span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="yollar">Menü</button>
+  <nav id="yollar" aria-label="Bölümler">
+    <a href="index.html#dunya">Dünya</a>
+    <a href="index.html#canlilar">Canlılar</a>
+    <a href="index.html#bosslar">Bosslar</a>
+    <a href="index.html#magaralar">Mağaralar</a>
+    <a href="index.html#liman">Liman</a>
+    <a class="indir" href="indir.html" aria-current="page">İndir</a>
+  </nav>
+</header>
+<main class="yakinda">
+  <img class="los" src="gorsel/taht.jpg" srcset="gorsel/taht-k.jpg 1280w, gorsel/taht.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="">
+  <img class="isikli" src="gorsel/taht.jpg" srcset="gorsel/taht-k.jpg 1280w, gorsel/taht.jpg 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Dip Hükümdarı, meşalelerle aydınlanan taht salonunda kollarını açmış bekliyor">
+  <canvas aria-hidden="true"></canvas>
+  <div class="ic">
+    <h1><span>Çok</span> <span>yakında</span> <span>sizlerle!</span></h1>
+    <p>O sizi bekliyor. Siz de karnınızı doyurun, meşalenizi hazırlayın.</p>
+    <a class="dugme" href="index.html#magaralar">Ona inen yolu görün</a>
+  </div>
+</main>
+<script src="kor.js?v=6"></script>
+<script>
+  const durgun = matchMedia('(prefers-reduced-motion: reduce)').matches, ust = document.querySelector('.ust'), menu = document.querySelector('.menu');
+  menu.onclick = () => menu.setAttribute('aria-expanded', ust.classList.toggle('acik'));
+  mesaleTut([document.querySelector('.yakinda')], durgun);
+  if (!durgun) korSal(document.querySelector('canvas'), () => ['#ffcf6e', '#e8a33d', '#ff7a3c'], { adet: 60 });
+</script>
+</body>
+</html>

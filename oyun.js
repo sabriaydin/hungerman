@@ -11,6 +11,7 @@ $$('.gel').forEach(e => goz.observe(e));
 const gun = $('.gun'), kareler = $$('.kare', gun), anlar = $$('.an', gun), saat = $('.saat', gun), ust = $('.ust');
 const SAATLER = [6, 12, 18, 20, 24];                  // her karenin saati (son kare: Kanlı Ay)
 const HALKA = { can: [100, 100, 92, 74, 28], aclik: [100, 78, 54, 40, 22], su: [100, 62, 46, 38, 30], isi: [70, 96, 74, 46, 38] };
+let an = 0;   // günün kaçıncı anı
 const halkalar = Object.fromEntries($$('.halka', gun).map(h => [h.dataset.ad, h]));
 const ara = (l, t) => { const i = Math.min(l.length - 2, Math.floor(t)), u = t - i; return l[i] + (l[i + 1] - l[i]) * u; };
 
@@ -23,10 +24,10 @@ function gunCiz() {
   kareler.forEach((k, n) => { k.style.opacity = n <= i ? 1 : n === i + 1 ? yum : 0; });
   const d = Math.round(ara(SAATLER, t) * 60 / 5) * 5;
   saat.textContent = String(Math.floor(d / 60) % 24).padStart(2, '0') + ':' + String(d % 60).padStart(2, '0');
-  const su = Math.round(t);
+  const su = an = Math.round(t);
   anlar.forEach((a, n) => a.classList.toggle('acik', n === su));
   gun.classList.toggle('kanli', su === kareler.length - 1);
-  for (const ad in HALKA) { const v = Math.round(ara(HALKA[ad], t)); halkalar[ad].style.setProperty('--d', v); halkalar[ad].firstElementChild.textContent = v; }
+  for (const ad in HALKA) { const v = Math.round(ara(HALKA[ad], t)); halkalar[ad].style.setProperty('--d', v); halkalar[ad].parentNode.classList.toggle('az', v < 42); }
 }
 
 let bekliyor = false;
@@ -41,23 +42,23 @@ addEventListener('scroll', () => { if (!bekliyor) { bekliyor = true; requestAnim
 addEventListener('resize', kaydi);
 kaydi();
 
-// ---- Meşale: ışık imleci izler, imleç yokken kendiliğinden gezinir ----
-const katlar = $$('.kat').map(e => ({ e, x: .62, y: .48, hx: .62, hy: .48, elle: 0, gorunur: false }));
-katlar.forEach(k => {
-  new IntersectionObserver(l => { k.gorunur = l[0].isIntersecting; }).observe(k.e);
-  k.e.addEventListener('pointermove', o => { const r = k.e.getBoundingClientRect(); k.hx = (o.clientX - r.left) / r.width; k.hy = (o.clientY - r.top) / r.height; k.elle = performance.now(); });
-});
-function mesale(z) {
-  for (const k of katlar) {
-    if (!k.gorunur) continue;
-    if (!k.elle || z - k.elle > 4000) { k.hx = .6 + Math.sin(z / 2300) * .26; k.hy = .47 + Math.sin(z / 1500 + 1) * .16; }
-    k.x += (k.hx - k.x) * .12; k.y += (k.hy - k.y) * .12;
-    const tit = 24 + Math.sin(z / 90) * .5 + Math.sin(z / 37) * .35;   // alevin titremesi
-    k.e.style.setProperty('--x', (k.x * 100).toFixed(2) + '%'); k.e.style.setProperty('--y', (k.y * 100).toFixed(2) + '%'); k.e.style.setProperty('--cap', tit.toFixed(2) + 'vmax');
-  }
-  requestAnimationFrame(mesale);
-}
-if (az) katlar.forEach(k => k.e.style.setProperty('--cap', '60vmax')); else requestAnimationFrame(mesale);
+// ---- Meşale ışığı ve havadaki pikseller (kor.js) ----
+mesaleTut($$('.kat'), az);
+const HAVA = [['#fff3c4', '#f7ecd6'], null, ['#ffcf6e', '#ff9a4c'], ['#d8ff7a', '#a8e860'], ['#ff5a3c', '#8a2a1c', '#ff8a5c']];   // polen, öğle boş, gün batımı, ateşböcekleri, Kanlı Ay külü
+if (!az) { korSal($('#korlar'), () => ['#ffcf6e', '#e8a33d', '#ff7a3c']); korSal($('.hava'), () => HAVA[an], { adet: 46, hiz: .45, yon: () => an === 4 ? -1 : 1 }); }
+
+// ---- Liman dedikoduları: harf harf söylenir ----
+const DEDI = [
+  'Geçen dolunayda ormana giden oduncuyu gören var mı?', 'Mağarada bir kaya gördüm. Döndüğümde yerinde yoktu.', 'Dipte bir taht varmış. Boş değilmiş.',
+  'Denizin suyu içilir diyen kaptanı bir daha görmedik.', 'Meşaleni söndürme. Işığın bittiği yerde biri duruyor.', 'Ekmeğim çantamdaydı. Sonra bir tıkırtı duydum.',
+  'O koku geldiğinde çakmağını çıkaran arkadaşımın kaşları hâlâ çıkmadı.', 'Gök kızarınca muhafızlar bile susuyor.', 'Çöldeki tapınağın kapısı açıkmış. Kim açmış?',
+  'Tavandan toz dökülüyorsa yukarı bakma. Koş.', 'Muhafızın yanında birine vurma. Ben bir kez denedim.',
+];
+const fis = $('.fisilti'), fisP = $('p', fis); let dNo = 0, yaz = 0;
+$('button', fis).onclick = () => {
+  clearInterval(yaz); const s = DEDI[dNo = (dNo + 1) % DEDI.length]; if (az) { fisP.textContent = s; return; }
+  let n = 0; fisP.setAttribute('aria-busy', 'true'); yaz = setInterval(() => { fisP.textContent = s.slice(0, ++n); if (n >= s.length) { clearInterval(yaz); fisP.removeAttribute('aria-busy'); } }, 26);
+};
 
 // ---- Dünya kareleri: tıklanınca tam ekran açılır, oklarla gezilir ----
 const buyuk = $('.buyuk'), bResim = $('img', buyuk), kartlar = $$('.serit li'); let kacinci = 0;
@@ -74,26 +75,5 @@ buyuk.addEventListener('keydown', o => { const y = { ArrowLeft: -1, ArrowRight: 
 const menu = $('.menu'); const menuAc = a => { ust.classList.toggle('acik', a); menu.setAttribute('aria-expanded', a); };
 menu.onclick = () => menuAc(!ust.classList.contains('acik')); $$('.ust nav a').forEach(a => a.addEventListener('click', () => menuAc(false)));
 addEventListener('keydown', o => { if (o.key === 'Escape') menuAc(false); });
-// ---- Girişte yükselen piksel korlar ve fareyle kayan manzara ----
-if (!az) {
-  const tv = $('#korlar'), c = tv.getContext('2d'); let w, h, acik = true;
-  const boy = () => { w = tv.width = innerWidth; h = tv.height = tv.offsetHeight; }; boy(); addEventListener('resize', boy);
-  const R = ['#ffcf6e', '#e8a33d', '#ff7a3c'];
-  const kor = () => ({ x: Math.random() * w, y: h + Math.random() * h * .5, v: 22 + Math.random() * 50, b: 3 + (Math.random() * 3 | 0) * 2, f: Math.random() * 6, r: R[Math.random() * 3 | 0] });
-  const ks = Array.from({ length: Math.min(70, innerWidth / 18 | 0) }, () => { const k = kor(); k.y = Math.random() * h; return k; });
-  new IntersectionObserver(l => { const o = acik; acik = l[0].isIntersecting; if (acik && !o) { son = performance.now(); requestAnimationFrame(ciz); } }).observe(tv);
-  let son = performance.now();
-  function ciz(z) {
-    if (!acik) return;
-    const dt = Math.min(.05, (z - son) / 1000); son = z; c.clearRect(0, 0, w, h);
-    ks.forEach((k, i) => {
-      k.y -= k.v * dt; const x = k.x + Math.sin(z / 900 + k.f) * 16;
-      c.globalAlpha = sinir(k.y / h * 1.3) * (.55 + .45 * Math.sin(z / 160 + k.f)); c.fillStyle = k.r;
-      c.fillRect(Math.round(x / 2) * 2, Math.round(k.y / 2) * 2, k.b, k.b);
-      if (k.y < -10) ks[i] = kor();
-    });
-    requestAnimationFrame(ciz);
-  }
-  requestAnimationFrame(ciz);
-  $('.giris').addEventListener('pointermove', o => { const i = $('img', giris); i.style.transform = `translate(${(.5 - o.clientX / innerWidth) * 26}px, ${(.5 - o.clientY / innerHeight) * 16}px)`; i.style.transition = 'transform .5s ease-out'; });
-}
+// ---- Girişte fareyle kayan manzara ----
+if (!az) $('.giris').addEventListener('pointermove', o => { const i = $('img', giris); i.style.transform = `translate(${(.5 - o.clientX / innerWidth) * 26}px, ${(.5 - o.clientY / innerHeight) * 16}px)`; i.style.transition = 'transform .5s ease-out'; });
