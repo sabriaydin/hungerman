@@ -12,12 +12,33 @@
   const bolumler = $('.bolumler');
   if (bolumler) {
     const dar = matchMedia('(max-width: 1000px)'), ayar = () => { bolumler.open = !dar.matches; }; ayar(); dar.addEventListener('change', ayar);
-    const bag = new Map($$('.bolumler ul a').map(a => [a.hash.slice(1), a])), bas = $$('.govde h2[id]');
+    const bag = new Map($$('.bolumler ul a').map(a => [a.hash.slice(1), a])), bas = $$($('.kitap') ? '.grup h3[id]' : '.govde h2[id]');
     bolumler.addEventListener('click', o => { if (dar.matches && o.target.closest('a')) bolumler.open = false; });
-    try { localStorage.setItem('rehberSon', location.pathname.split('/').pop()); } catch { }
-    const bak = () => { let s = null; for (const h of bas) if (h.getBoundingClientRect().top < innerHeight * .35) s = h; bag.forEach((a, id) => a.classList.toggle('simdi', !!s && id === s.id)); };
+    if (!$('.kitap')) try { localStorage.setItem('rehberSon', location.pathname.split('/').pop()); } catch { }
+    const bak = () => { let s = null; for (const h of bas) if (h.offsetParent && h.getBoundingClientRect().top < innerHeight * .35) s = h; bag.forEach((a, id) => { const su = !!s && id === s.id; if (su !== a.classList.contains('simdi')) a.classList.toggle('simdi', su); }); $$('.bolumler li.cilt').forEach(l => l.classList.toggle('acik', !!l.querySelector('.simdi'))); };
     let bekler = false;
     addEventListener('scroll', () => { if (!bekler) { bekler = true; requestAnimationFrame(() => { bekler = false; bak(); }); } }, { passive: true }); bak();
+  }
+  // Tarif Kitabı: ürün adına ya da malzemesine göre süzme
+  const suz = $('#suz');
+  if (suz) {
+    $('.bolumler').classList.add('js');
+    const sade = s => s.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, h => 'cgiosuaiu'['çğıöşüâîû'.indexOf(h)]);
+    const kayit = $$('.kitap .tarif > li').map(l => ({ l, ad: ' ' + sade(l.querySelector('b').firstChild.textContent.trim()), malzeme: [...l.querySelectorAll('p > *')].map(a => ' ' + sade(a.textContent.replace(/^\d+ /, ''))).join('|') }));
+    const suzgec = () => {
+      const q = sade(suz.value.trim()), yer = $('[name=nerede]:checked').value; let n = 0;
+      for (const k of kayit) { k.l.hidden = q.length > 1 && !k[yer].includes(' ' + q); if (!k.l.hidden) n++; }
+      $$('.grup').forEach(g => { g.hidden = !g.querySelector('li:not([hidden])'); }); $$('section.cilt').forEach(c => { c.hidden = !c.querySelector('.grup:not([hidden])'); });
+      $('.kac').textContent = q.length < 2 ? '' : n ? `${n} ürün bulundu.` : yer === 'ad' ? 'Bu adda bir ürün yok. Malzeme adıysa "Malzemesi" seçin.' : 'Bu malzemeyle yapılan bir şey yok.';
+      dispatchEvent(new Event('scroll'));
+    };
+    const basa = () => { const f = $('.suz'), y = f.parentElement.getBoundingClientRect().top; if (y < 0) scrollTo({ top: scrollY + y - 50, behavior: 'instant' }); };
+    suz.oninput = () => { suzgec(); basa(); }; $$('[name=nerede]').forEach(r => { r.onchange = () => { suzgec(); basa(); }; });
+    $('.suz').onsubmit = o => { o.preventDefault(); suz.blur(); };
+    suz.onkeydown = o => { if (o.key === 'Escape') { suz.value = ''; suzgec(); } };
+    // Süzülmüş listede gizli kalan bir yere gidilirse süzgeç kalkar
+    document.addEventListener('click', o => { const a = o.target.closest('a[href^="#"]'); if (a && suz.value) { suz.value = ''; suzgec(); } });
+    suzgec();
   }
   // Dar ekranda tablo satırları alt alta dizilir: sütun adı hücrenin önüne yazılır
   $$('.govde table').forEach(t => { const ad = [...t.querySelectorAll('th')].map(h => h.textContent.replace('?', '')); t.querySelectorAll('tr').forEach(r => [...r.querySelectorAll('td')].forEach((d, i) => { if (i) d.dataset.b = ad[i]; })); });
