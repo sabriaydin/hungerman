@@ -22,7 +22,8 @@ img { display: block; max-width: 100%; }
 h1, h2, h3 { font-family: var(--piksel); font-weight: 700; line-height: 1.02; text-wrap: balance; }
 h2 { font-size: clamp(2.4rem, 6.2vw, 5.2rem); text-shadow: 0 .07em 0 var(--golge); }
 p { max-width: 34em; text-wrap: pretty; }
-a { color: var(--altin); }
+a { color: var(--altin); text-decoration: none; }
+a:where(:hover) { color: var(--krem); }
 :focus-visible { outline: 3px solid var(--altin); outline-offset: 3px; }
 .atla { position: absolute; left: -999px; }
 .atla:focus { left: 1rem; top: 1rem; z-index: 50; background: var(--altin); color: #000; padding: .6rem 1rem; }
@@ -302,7 +303,7 @@ footer p { margin: auto; max-width: none; }
 .rbas h1 { font-size: clamp(2.8rem, 8.6vw, 8rem); text-shadow: 0 .07em 0 var(--golge); }
 .rbas p { font-size: 1.2rem; color: var(--soluk); }
 .atlama { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-top: .6rem; }
-.atlama a { display: block; padding: .4rem 0; font-weight: 500; text-underline-offset: .3em; }
+.atlama a { display: block; padding: .4rem 0; font-weight: 500; }
 
 .ilkgun { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); padding-right: var(--kenar); }
 .pencere { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #000; }
@@ -447,8 +448,8 @@ body:has(.rehber) .ust.dolu { background: rgb(20 17 13 / .97); }
 .tarif small { font-size: .88rem; color: #6b5a39; }
 .govde .tarif p { display: flex; flex-wrap: wrap; gap: .15rem .9rem; font-size: .98rem; margin-top: .25rem; line-height: 1.3; }
 .tarif p span, .tarif p a { display: inline-flex; align-items: center; gap: .3rem; }
-.tarif p a { color: #2a2013; text-decoration: underline; text-decoration-color: #b39a63; text-underline-offset: .22em; text-decoration-thickness: 2px; }
-.tarif p a:hover { color: #8a3410; text-decoration-color: currentColor; }
+.tarif p a { color: #2a2013; }
+.tarif p a:hover { color: #8a3410; }
 .tarif p a:focus-visible { outline-color: #8a3410; }
 .tarif > li, .malzeme > li { scroll-margin-top: 6rem; }
 .tarif > li:target { background: #ffe29a; box-shadow: 0 0 0 .5rem #ffe29a; }
