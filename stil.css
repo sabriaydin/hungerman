@@ -389,7 +389,8 @@ footer p { margin: auto; max-width: none; }
 }
 
 /* Ana sayfadan rehbere */
-.rehbere { margin-top: 1.4rem; font-weight: 500; }
+.rehbere { margin-top: 1rem; font-weight: 500; }
+.rehbere a, .kacinci a { display: inline-block; padding: .45rem 0; }
 .son .yollar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.4rem; }
 .dugme.sade { background: var(--toprak); color: var(--krem); box-shadow: inset 0 -5px 0 rgb(0 0 0 / .35); }
 
@@ -518,6 +519,7 @@ body:has(.rehber) .ust.dolu { background: rgb(20 17 13 / .97); }
   .bolumler { position: static; max-height: none; background: var(--toprak); border: 3px solid #000; }
   .bolumler summary { display: block; padding: .8rem 1rem; }
   .bolumler nav { padding: 0 .3rem .6rem; }
+  .bolumler a { padding-block: .6rem; }
   .bolumler .ara { margin: 0 .8rem 1rem; max-width: none; }
 }
 @media (max-width: 760px) {
@@ -539,7 +541,7 @@ body:has(.rehber) .ust.dolu { background: rgb(20 17 13 / .97); }
   .govde tr { border-bottom: 2px solid #3a3227; padding: .7rem 0; }
   .govde td { border: 0; padding: .12rem 0; }
   .govde tr:has(.s) td { vertical-align: middle; }
-.govde td:first-child { color: var(--altin); font-size: 1.08rem; }
+  .govde td:first-child { color: var(--altin); font-size: 1.08rem; }
   .govde tr:has(th) { display: none; }
   .govde td[data-b]::before { content: attr(data-b) ": "; color: var(--soluk); }
 }

@@ -51,7 +51,7 @@ if (!az) { korSal($('#korlar'), () => ['#ffcf6e', '#e8a33d', '#ff7a3c']); korSal
 const DEDI = [
   'Geçen dolunayda ormana giden oduncuyu gören var mı?', 'Mağarada bir kaya gördüm. Döndüğümde yerinde yoktu.', 'Dipte bir taht varmış. Boş değilmiş.',
   'Denizin suyu içilir diyen kaptanı bir daha görmedik.', 'Meşaleni söndürme. Işığın bittiği yerde biri duruyor.', 'Ekmeğim çantamdaydı. Sonra bir tıkırtı duydum.',
-  'O koku geldiğinde çakmağını çıkaran arkadaşımın kaşları hâlâ çıkmadı.', 'Gök kızarınca muhafızlar bile susuyor.', 'Çöldeki tapınağın kapısı açıkmış. Kim açmış?',
+  'O koku geldiğinde çakmağını çıkaran arkadaşımın kaşları hâlâ çıkmadı.', 'Ufuk kızarınca hiçbir kaptan demir almıyor.', 'Çöldeki tapınağın kapısı açıkmış. Kim açmış?',
   'Tavandan toz dökülüyorsa yukarı bakma. Koş.', 'Muhafızın yanında birine vurma. Ben bir kez denedim.',
   'Kapının sürgüsü içerideymiş. Peki onu kim kapattı?', 'Günlüğümün son sayfası boş. Oraya inenler yazmaya vakit bulamadı.', 'Madende yalnızdım. Araba kendi kendine geldi.',
 ];

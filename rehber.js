@@ -4,6 +4,7 @@
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const ust = $('.ust'), menu = $('.menu');
   menu.onclick = () => menu.setAttribute('aria-expanded', ust.classList.toggle('acik'));
+  addEventListener('keydown', o => { if (o.key === 'Escape') { ust.classList.remove('acik'); menu.setAttribute('aria-expanded', false); } });
   const katlar = $$('.rmagara .kat');
   if (katlar.length) mesaleTut(katlar, matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -91,5 +92,5 @@
   tuslar.forEach(t => { t.onpointerenter = t.onclick = () => goster(isi[t.dataset.t]); });
   isler.forEach(l => { l.onpointerenter = l.onclick = () => goster(l); });
   // Gerçek tuş: sayfanın kendi davranışı (Boşluk kaydırır, Tab gezinir) bozulmaz
-  addEventListener('keydown', o => { const l = isi[o.code === 'ShiftRight' ? 'ShiftLeft' : o.code]; if (l && !o.ctrlKey && !o.metaKey && !o.altKey) goster(l); });
+  addEventListener('keydown', o => { if (o.target.closest?.('input')) return; const l = isi[o.code === 'ShiftRight' ? 'ShiftLeft' : o.code]; if (l && !o.ctrlKey && !o.metaKey && !o.altKey) goster(l); });
 })();
