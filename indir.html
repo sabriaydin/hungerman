@@ -49,8 +49,7 @@
 <script src="kor.js?v=22"></script>
 <script src="arama.js?v=22"></script>
 <script>
-  const durgun = matchMedia('(prefers-reduced-motion: reduce)').matches, ust = document.querySelector('.ust'), menu = document.querySelector('.menu');
-  menu.onclick = () => menu.setAttribute('aria-expanded', ust.classList.toggle('acik'));
+  const durgun = matchMedia('(prefers-reduced-motion: reduce)').matches;
   mesaleTut([document.querySelector('.yakinda')], durgun);
   if (!durgun) korSal(document.querySelector('canvas'), () => ['#ffcf6e', '#e8a33d', '#ff7a3c'], { adet: 60 });
 </script>

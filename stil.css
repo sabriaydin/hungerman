@@ -18,7 +18,7 @@
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; background: var(--gece); }
 html:has(.kitap) { scroll-behavior: auto; }
-body { font-family: "Rubik", system-ui, sans-serif; color: var(--krem); background: var(--gece); line-height: 1.6; font-size: 1.0625rem; overflow-x: clip; }
+body { font-family: "Rubik", system-ui, sans-serif; color: var(--krem); background: var(--gece); line-height: 1.6; font-size: 1.0625rem; overflow-x: clip; font-variant-ligatures: none; }
 img { display: block; max-width: 100%; }
 h1, h2, h3 { font-family: var(--piksel); font-weight: 700; line-height: 1.02; text-wrap: balance; }
 h2 { font-size: clamp(2.4rem, 6.2vw, 5.2rem); text-shadow: 0 .07em 0 var(--golge); }
@@ -659,7 +659,7 @@ footer p { margin: auto; max-width: none; }
 .okdugme svg { transition: rotate .18s; }
 .okdugme:hover { color: var(--altin); }
 .okdugme[aria-expanded="true"] svg { rotate: 180deg; }
-.rmenu { display: none; position: absolute; top: calc(100% + 4px); left: -10rem; width: 37rem; grid-template-columns: 1.9fr 1fr; background: var(--toprak); border: 4px solid #000; border-top: 0; box-shadow: 0 1rem 2rem rgb(0 0 0 / .5); }
+.rmenu { display: none; position: absolute; top: calc(100% + 4px); left: -10rem; width: 43rem; grid-template-columns: 2.7fr 1fr; background: var(--toprak); border: 4px solid #000; border-top: 0; box-shadow: 0 1rem 2rem rgb(0 0 0 / .5); }
 .rehberli.acik .rmenu { display: grid; }
 .rmenu > div { padding: 1rem .7rem 1.1rem; }
 .rmenu > div + div { background: #201c16; }
@@ -691,7 +691,7 @@ footer p { margin: auto; max-width: none; }
 
 .sorgu { width: min(48rem, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 3rem); margin: .7rem auto auto; padding: 0; background: #f3ecd2; color: #2a2013; border: 4px solid #000; overflow: hidden; }
 .sorgu[open] { display: flex; flex-direction: column; animation: sorguin .16s ease-out; }
-@keyframes sorguin { from { opacity: 0; translate: 0 -.6rem; } }
+@keyframes sorguin { from { translate: 0 -.6rem; } }
 .sorgu::backdrop { background: rgb(5 4 3 / .8); }
 .sorgu form { flex: none; display: flex; align-items: center; gap: .8rem; padding: .7rem .8rem .7rem 1.2rem; background: #fffbe9; border-bottom: 4px solid #000; }
 .sorgu form > svg { width: 1.35rem; height: 1.35rem; color: #8a3410; }
@@ -747,7 +747,7 @@ footer p { margin: auto; max-width: none; }
   .arac::after { content: "Ara"; } .arac svg { width: 1rem; height: 1rem; }
   .ust { gap: .6rem; }
   .ust nav { display: none; position: fixed; inset: var(--boy) 0 0; margin: 0; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: .6rem var(--kenar) 2rem; background: var(--gece); }
-  .ust.acik nav { display: flex; animation: sorguin .16s ease-out; }
+  .ust.acik nav { display: flex; }
   .ust nav > a:not(.indir), .rehberli > a { min-height: 3.5rem; padding: 0 .4rem; font-size: 1.2rem; }
   .ust nav > a:not(.indir) { border-bottom: 2px solid #2f291f; }
   .ust nav > a::after, .rehberli > a::after { inset: .9rem auto .9rem -.6rem; width: 4px; height: auto; scale: 1 0; }
@@ -767,12 +767,15 @@ footer p { margin: auto; max-width: none; }
 }
 @media (min-width: 620px) and (max-width: 960px) { .rmenu ol { columns: 2; } }
 @media (max-width: 619px) { .rmenu ol { columns: 1; } }
+@media (max-width: 480px) { .ust .ad { font-size: 1.4rem; } .ust .arac { width: 2.6rem; padding: 0; } .arac::after { display: none; } .arac svg { width: 1.2rem; height: 1.2rem; } .menu { padding: 0 .8rem; min-width: 6.4rem; justify-content: center; } }
 @media (max-width: 760px) {
-  .sorgu { width: 100vw; max-height: none; height: 100dvh; margin: 0; border-width: 0; }
+  .sorgu { width: 100vw; max-height: none; height: 100dvh; margin: 0; border-width: 0; } .sorgu[open] { animation: none; }
   .sorgu form { padding: .6rem .7rem .6rem 1rem; gap: .6rem; } .sorgu input { font-size: 1.15rem; }
   .sorgu .suzgec, .sorgu .kutu { padding-inline: 1rem; }
   .sorgu .ipucu { display: none; }
 }
+
+@media (max-width: 359px) { .ust { padding-inline: .9rem; gap: .4rem; } .ust .ad { font-size: 1.2rem; } .menu { min-width: 0; padding: 0 .6rem; } }
 
 /* Rehberin bölüm menüsü dar ekranda açılır kutudur */
 .bolumler summary::after { content: ""; float: right; width: 1rem; height: 1rem; margin-top: .35rem; background: var(--kor); clip-path: polygon(12% 30%, 31% 30%, 31% 43%, 44% 43%, 44% 56%, 56% 56%, 56% 43%, 69% 43%, 69% 30%, 88% 30%, 88% 43%, 75% 43%, 75% 56%, 62% 56%, 62% 69%, 38% 69%, 38% 56%, 25% 56%, 25% 43%, 12% 43%); transition: rotate .18s; }

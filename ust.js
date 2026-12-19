@@ -18,7 +18,7 @@
   dar.addEventListener('change', () => menuAc(false));
 
   // Rehber bölümleri: geniş ekranda fareyle üstüne gelince, her ekranda düğmesine basınca açılır
-  let kapan, acildi = 0;
+  let kapan, acildi = -1e9;
   rehber.addEventListener('pointerenter', o => { if (o.pointerType !== 'mouse' || dar.matches) return; clearTimeout(kapan); if (!rehber.classList.contains('acik')) { acildi = performance.now(); rehberAc(true); } });
   rehber.addEventListener('pointerleave', o => { if (o.pointerType === 'mouse' && !dar.matches) kapan = setTimeout(() => rehberAc(false), 220); });
   ok.onclick = () => { if (performance.now() - acildi > 500) rehberAc(!rehber.classList.contains('acik')); };
