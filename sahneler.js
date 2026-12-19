@@ -48,7 +48,7 @@
     }
     async goster(b) {
       const sira = ++this.sira; this.k.classList.add('bekle');
-      if (!this.s) { const i = this.k.querySelector('img'); i.src = `gorsel/canli/${b.g}.png`; i.alt = b.ad; return; }
+      if (!this.s) { const i = this.k.querySelector('img'); i.src = `gorsel/canli/${b.g}.webp`; i.alt = b.ad; return; }
       const c = await this.s.canli(b.g).catch(() => null); if (!c || sira !== this.sira) return;
       const [a, u] = c.kutu, boy = u[1] - a[1], en = Math.max(u[0] - a[0], u[2] - a[2]), s = this.s, olcek = sinir(Math.max(boy, en) / 2, .28, 1), r = sinir(en * .55 + .8 * olcek, 1.95 * olcek, 2.6);
       c.parla = b.parla || 0; c.no = 3.1; this.c = c; this.b = b; s.liste = [c]; s.zeminKur(kaide(b.zemin, r, olcek), b.zemin === 'lav' ? 1.5 : b.zemin === 'derin' ? .7 : 0);
@@ -170,7 +170,7 @@
   }
   function grupSec(ad) {
     grup = ad; gD.forEach((d, i) => d.setAttribute('aria-pressed', gruplar[i].ad === ad)); izgara.replaceChildren(); cB.dataset.grup = ad;
-    cD = dugmeler(izgara, CANLILAR[ad], n => { canliSec(CANLILAR[ad][n], n); gunlukIsle('c_' + CANLILAR[ad][n].g); }, b => { const i = new Image(128, 128); i.src = `gorsel/canli/${b.g}-k.png`; i.alt = ''; i.loading = 'lazy'; const s = document.createElement('span'); s.textContent = b.ad; return [i, s]; });
+    cD = dugmeler(izgara, CANLILAR[ad], n => { canliSec(CANLILAR[ad][n], n); gunlukIsle('c_' + CANLILAR[ad][n].g); }, b => { const i = new Image(128, 128); i.src = `gorsel/canli/${b.g}-k.webp`; i.alt = ''; i.loading = 'lazy'; const s = document.createElement('span'); s.textContent = b.ad; return [i, s]; });
     canliSec(CANLILAR[ad][0], 0);
   }
   const gruplar = Object.keys(CANLILAR).map(ad => ({ ad, yeni: CANLILAR[ad].some(q => q.yeni) })), gD = dugmeler($('.gruplar'), gruplar, n => grupSec(gruplar[n].ad));

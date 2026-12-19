@@ -1,4 +1,4 @@
-// HungerMan web sitesi: yeraltı kesiti. Kareler Editor/SiteKesit.cs ile oyunun dünya üreticisinden alınır (gorsel/kesit/kesit-N.jpg);
+// HungerMan web sitesi: yeraltı kesiti. Kareler Editor/SiteKesit.cs ile oyunun dünya üreticisinden alınır (gorsel/kesit/kesit-N.webp);
 // mağara ağzından derinlik tahtına giden gerçek yürüyüş yolu boyunca açılmıştır. Kaydırdıkça meşale bu yolda ilerler.
 'use strict';
 (() => {
@@ -34,7 +34,7 @@
   const bas = $('h2', kutu), yazi = $('.metin', kutu), metin = $('.ic', kutu), katlar = $$('.katman li', kutu);
   let karo = [], hazir = false, acik = false, su = -1, m = 12, w = 0, h = 0, o = 1, son = 0;
   const resim = y => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => r(i); i.src = 'gorsel/kesit/' + y; });
-  new IntersectionObserver((l, g) => { if (!l[0].isIntersecting) return; g.disconnect(); Promise.all([...[0, 1, 2, 3].map(n => resim(`kesit-${n}.jpg`)), ...CANLI.map(q => resim(q.g + '.png').then(i => { q.i = i; }))]).then(l => { karo = l.slice(0, 4); hazir = true; ciz(performance.now()); }); }, { rootMargin: '150%' }).observe(kutu);
+  new IntersectionObserver((l, g) => { if (!l[0].isIntersecting) return; g.disconnect(); Promise.all([...[0, 1, 2, 3].map(n => resim(`kesit-${n}.webp`)), ...CANLI.map(q => resim(q.g + '.webp').then(i => { q.i = i; }))]).then(l => { karo = l.slice(0, 4); hazir = true; ciz(performance.now()); }); }, { rootMargin: '150%' }).observe(kutu);
 
   function durak(n) {
     if (n === su) return; su = n; const [, a, b, k] = DURAK[n];
