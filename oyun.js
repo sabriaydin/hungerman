@@ -79,9 +79,5 @@ $('.geri', buyuk).onclick = () => buyut(kacinci - 1); $('.ileri', buyuk).onclick
 buyuk.addEventListener('click', o => { if (o.target === buyuk) buyuk.close(); });
 buyuk.addEventListener('keydown', o => { const y = { ArrowLeft: -1, ArrowRight: 1 }[o.key]; if (y) { o.preventDefault(); buyut(kacinci + y); } });
 
-// ---- Dar ekranda açılan menü ----
-const menu = $('.menu'); const menuAc = a => { ust.classList.toggle('acik', a); menu.setAttribute('aria-expanded', a); };
-menu.onclick = () => menuAc(!ust.classList.contains('acik')); $$('.ust nav a').forEach(a => a.addEventListener('click', () => menuAc(false)));
-addEventListener('keydown', o => { if (o.key === 'Escape') menuAc(false); });
 // ---- Girişte fareyle kayan manzara ----
 if (!az) $('.giris').addEventListener('pointermove', o => { const i = $('img', giris); i.style.transform = `translate(${(.5 - o.clientX / innerWidth) * 26}px, ${(.5 - o.clientY / innerHeight) * 16}px)`; i.style.transition = 'transform .5s ease-out'; });

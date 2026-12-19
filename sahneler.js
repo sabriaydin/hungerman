@@ -158,7 +158,7 @@
       { ad: 'Kül Örümceği', g: 'kulorumcek', zemin: 'obsidyen', parla: 1.5, yer: 'Yeraltı Diyarı', y: 'Gözleri kor gibidir. Kor zaten.' },
       { ad: 'Magma Sümüğü', g: 'magmasumuk', zemin: 'lav', parla: 1.6, yer: 'Yeraltı Diyarı', y: 'Soğumuş kabuğun altında lav akar.' },
       { ad: 'Kor Ruhu', g: 'korruhu', zemin: 'lav', parla: 1.8, ucar: .3, yer: 'Yeraltı Diyarı', y: 'Karanlıkta süzülen o ışık size yaklaşıyor.' },
-      { ad: 'Kor Şövalyesi', g: 'korsovalye', zemin: 'lav', yer: 'Yeraltı Diyarı', y: 'Lavın içinden biri yürüyerek geliyor.' },
+      { ad: 'Kor Şövalyesi', g: 'korsovalye', zemin: 'lav', parla: 1.5, yer: 'Yeraltı Diyarı', y: 'Lavın içinden biri yürüyerek geliyor.' },
       { ad: 'Lav Kertenkelesi', g: 'kertenkele', zemin: 'lav', parla: 1, yer: 'Yeraltı Diyarı', y: 'Buranın kimseye zararı olmayan tek sakini.' },
     ],
   };

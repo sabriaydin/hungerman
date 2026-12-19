@@ -16,29 +16,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232a251e'/%3E%3Cpath d='M3 3h3v4h4V3h3v10h-3V9H6v4H3z' fill='%23e8a33d'/%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/ttf" href="yazi/PixelifySans.ttf" crossorigin>
-<link rel="stylesheet" href="stil.css?v=20">
+<link rel="stylesheet" href="stil.css?v=22">
 </head>
 <body>
 <a class="atla" href="#bolumler">İçeriğe geç</a>
 <header class="ust dolu">
-  <a class="ad" href="index.html">HUNGER<span>MAN</span></a>
-  <button class="arac" type="button" aria-label="Sitede ara" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h6v2h2v6h-1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v1H4v-1H2V9H1V4h1V3h2zm0 3v5h5V4z"/></svg><span>Sitede ara</span><kbd>/</kbd></button>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="yollar">Menü</button>
+  <a class="ad" href="index.html" aria-label="HungerMan ana sayfa">HUNGER<span>MAN</span></a>
   <nav id="yollar" aria-label="Site">
     <a href="index.html#dunya">Dünya</a>
     <a href="index.html#canlilar">Canlılar</a>
     <a href="index.html#bosslar">Bosslar</a>
     <a href="index.html#magaralar">Mağaralar</a>
     <a href="index.html#liman">Liman</a>
-    <a href="rehber.html" aria-current="page">Rehber</a>
-    <a class="indir" href="indir.html">İndir</a>
+    <div class="rehberli"><a href="rehber.html" aria-current="page">Rehber</a><button class="okdugme" type="button" aria-expanded="false" aria-controls="rmenu" aria-label="Rehber bölümleri"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h3v2h2v2h2V7h2V5h3v2h-2v2h-2v2H6V9H4V7H2z"/></svg></button>
+      <div class="rmenu" id="rmenu"><div><b>Rehberin bölümleri</b><ol><li><a href="rehber-ilk-gun.html">İlk gün ve ilk gece</a></li><li><a href="rehber-hayatta-kalma.html">Hayatta kalma</a></li><li><a href="rehber-uretim.html">Üretim, maden ve aletler</a></li><li><a href="rehber-barinak.html">Barınak ve yuva</a></li><li><a href="rehber-tarim.html">Tarım ve hayvanlar</a></li><li><a href="rehber-yemek.html">Yemek ve iksir</a></li><li><a href="rehber-savas.html">Savaş ve zırh</a></li><li><a href="rehber-kesif.html">Keşif, hava ve ulaşım</a></li><li><a href="rehber-koyler.html">Köyler ve Liman</a></li><li><a href="rehber-magaralar.html">Mağaralar</a></li><li><a href="rehber-elektrik.html">Mekanik ve elektrik</a></li><li><a href="rehber-bosslar.html">Bosslar ve Yeraltı Diyarı</a></li><li><a href="rehber-birlikte.html">Birlikte oynamak ve tuşlar</a></li></ol></div><div><b>Hızlı bakış</b><ul><li><a href="tarif-kitabi.html">Tarif Kitabı</a></li><li><a href="canlilar.html">Bütün canlılar</a></li><li><a href="rehber-koyler.html#liman-haritasi">Liman haritası</a></li><li><a href="rehber-birlikte.html#tuslar">Tuşlar</a></li></ul></div></div>
+    </div>
+    <a class="indir darda" href="indir.html">İndir</a>
   </nav>
+  <button class="arac" type="button" aria-label="Sitede ara" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h6v2h2v6h-1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v1H4v-1H2V9H1V4h1V3h2zm0 3v5h5V4z"/></svg><span>Sitede ara</span><kbd>/</kbd></button>
+  <a class="indir" href="indir.html">İndir</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="yollar"><svg class="u" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg><svg class="x" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v2h2v2h2V5h2V3h2v2h-2v2h-2v2h2v2h2v2h-2v-2H9V9H7v2H5v2H3v-2h2V9h2V7H5V5H3z"/></svg><span>Menü</span></button>
 </header>
 <main class="rehber">
 <section class="rbas">
   <h1>Hayatta kalma rehberi</h1>
   <p>Oyuna ilk kez girenler baştan başlasın: bölümler, oyundaki ilerleme sırasıyla dizildi. Yolda kalanlar aradığını yazsın.</p>
-  <button class="genisara" type="button" data-ara aria-haspopup="dialog">Yatak, demir, Kanlı Ay...</button>
+  <button class="genisara" type="button" data-ara aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h6v2h2v6h-1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v1H4v-1H2V9H1V4h1V3h2zm0 3v5h5V4z"/></svg> Yatak, demir, Kanlı Ay...</button>
   <p class="kitaba"><a href="tarif-kitabi.html">Tarif Kitabı: oyundaki bütün tarifler</a> <a href="canlilar.html">Canlılar: nerede yaşar, ne bırakır?</a></p>
   <a class="surdur" href="rehber-ilk-gun.html" hidden></a>
 </section>
@@ -52,7 +55,7 @@
     <li><a href="rehber-yemek.html"><img src="gorsel/liman-meydan.webp" srcset="gorsel/liman-meydan-k.webp 1280w, gorsel/liman-meydan.webp 2560w" sizes="(max-width: 760px) 100vw, 22rem" alt="" loading="lazy"><div><h2>Yemek ve iksir</h2><p>Pişirme istasyonları, etki veren yemekler, aşçılık ve iksirler.</p></div></a></li>
     <li><a href="rehber-savas.html"><img src="gorsel/kule.webp" srcset="gorsel/kule-k.webp 1280w, gorsel/kule.webp 2560w" sizes="(max-width: 760px) 100vw, 22rem" alt="" loading="lazy"><div><h2>Savaş ve zırh</h2><p>Silahlar, vuruş yerleri, savunma, zırh ve canavarların huyları.</p></div></a></li>
     <li><a href="rehber-kesif.html"><img src="gorsel/buzul.webp" srcset="gorsel/buzul-k.webp 1280w, gorsel/buzul.webp 2560w" sizes="(max-width: 760px) 100vw, 22rem" alt="" loading="lazy"><div><h2>Keşif, hava ve ulaşım</h2><p>Harita, bölgeler, hava, sandal, ray, balıkçılık ve eski yapılar.</p></div></a></li>
-    <li><a href="rehber-koyler.html"><img src="gorsel/liman-aksam.webp" srcset="gorsel/liman-aksam-k.webp 1280w, gorsel/liman-aksam.webp 2560w" sizes="(max-width: 760px) 100vw, 22rem" alt="" loading="lazy"><div><h2>Köyler ve Liman</h2><p>Takas, itibar, görevler, köy türleri, gezgin tüccar ve Liman.</p></div></a></li>
+    <li><a href="rehber-koyler.html"><img src="gorsel/liman-aksam.webp" srcset="gorsel/liman-aksam-k.webp 1280w, gorsel/liman-aksam.webp 2560w" sizes="(max-width: 760px) 100vw, 22rem" alt="" loading="lazy"><div><h2>Köyler ve Liman</h2><p>Takas, itibar, görevler, köy türleri, gezgin tüccar ve Liman haritası.</p></div></a></li>
     <li><a href="rehber-magaralar.html"><img src="gorsel/kemiklik.webp" srcset="gorsel/kemiklik-k.webp 1280w, gorsel/kemiklik.webp 2560w" sizes="(max-width: 760px) 100vw, 22rem" alt="" loading="lazy"><div><h2>Mağaralar</h2><p>Üç katman, geçitler, gaz ve çökme, yeraltı canlıları, dönüş.</p></div></a></li>
     <li><a href="rehber-elektrik.html"><img src="gorsel/maden.webp" srcset="gorsel/maden-k.webp 1280w, gorsel/maden.webp 2560w" sizes="(max-width: 760px) 100vw, 22rem" alt="" loading="lazy"><div><h2>Mekanik ve elektrik</h2><p>Bakır tel düzenekleri, enerji üretmek, depolamak, makineler.</p></div></a></li>
     <li><a href="rehber-bosslar.html"><img src="gorsel/taht.webp" srcset="gorsel/taht-k.webp 1280w, gorsel/taht.webp 2560w" sizes="(max-width: 760px) 100vw, 22rem" alt="" loading="lazy"><div><h2>Bosslar ve Yeraltı Diyarı</h2><p>Uyandırma, hazırlık, Lanetli Ada, geçit ve Kara Demir.</p></div></a></li>
@@ -61,8 +64,9 @@
 </section>
 </main>
 <footer><p>HungerMan geliştirme aşamasındadır. Tuşlar, tarifler ve kurallar oyunun güncel sürümüne göredir.</p></footer>
-<script src="kor.js?v=20"></script>
-<script src="rehber.js?v=20"></script>
-<script src="arama.js?v=20"></script>
+<script src="ust.js?v=22"></script>
+<script src="kor.js?v=22"></script>
+<script src="rehber.js?v=22"></script>
+<script src="arama.js?v=22"></script>
 </body>
 </html>

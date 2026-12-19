@@ -2,9 +2,6 @@
 'use strict';
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const ust = $('.ust'), menu = $('.menu');
-  menu.onclick = () => menu.setAttribute('aria-expanded', ust.classList.toggle('acik'));
-  addEventListener('keydown', o => { if (o.key === 'Escape') { ust.classList.remove('acik'); menu.setAttribute('aria-expanded', false); } });
   const katlar = $$('.rmagara .kat');
   if (katlar.length) mesaleTut(katlar, matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -18,6 +15,15 @@
     const bak = () => { let s = null; for (const h of bas) if (h.offsetParent && h.getBoundingClientRect().top < innerHeight * .35) s = h; bag.forEach((a, id) => { const su = !!s && id === s.id; if (su !== a.classList.contains('simdi')) a.classList.toggle('simdi', su); }); $$('.bolumler li.cilt').forEach(l => l.classList.toggle('acik', !!l.querySelector('.simdi'))); };
     let bekler = false;
     addEventListener('scroll', () => { if (!bekler) { bekler = true; requestAnimationFrame(() => { bekler = false; bak(); }); } }, { passive: true }); bak();
+  }
+  // Liman haritası: işaret ile listedeki yer birlikte vurgulanır
+  const lh = $('.lharita');
+  if (lh) {
+    const sec = no => lh.querySelectorAll('[data-yer]').forEach(e => e.classList.toggle('secili', e.dataset.yer === no));
+    const no = o => o.target.closest('[data-yer]')?.dataset.yer;
+    lh.addEventListener('pointerover', o => { if (o.pointerType === 'mouse' && no(o)) sec(no(o)); });
+    lh.addEventListener('focusin', o => { if (no(o)) sec(no(o)); });
+    lh.addEventListener('click', o => { if (no(o)) sec(no(o)); });
   }
   // Sondaki k yumuşayabilir: "örümcek" yazan "Mağara Örümceği"ni de bulur
   const uyar = (m, q) => m.includes(q) || (q.endsWith('k') && m.includes(q.slice(0, -1) + 'g'));

@@ -16,23 +16,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232a251e'/%3E%3Cpath d='M3 3h3v4h4V3h3v10h-3V9H6v4H3z' fill='%23e8a33d'/%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/ttf" href="yazi/PixelifySans.ttf" crossorigin>
-<link rel="stylesheet" href="stil.css?v=20">
+<link rel="stylesheet" href="stil.css?v=22">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust dolu">
-  <a class="ad" href="index.html">HUNGER<span>MAN</span></a>
-  <button class="arac" type="button" aria-label="Sitede ara" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h6v2h2v6h-1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v1H4v-1H2V9H1V4h1V3h2zm0 3v5h5V4z"/></svg><span>Sitede ara</span><kbd>/</kbd></button>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="yollar">Menü</button>
+  <a class="ad" href="index.html" aria-label="HungerMan ana sayfa">HUNGER<span>MAN</span></a>
   <nav id="yollar" aria-label="Site">
     <a href="index.html#dunya">Dünya</a>
     <a href="index.html#canlilar">Canlılar</a>
     <a href="index.html#bosslar">Bosslar</a>
     <a href="index.html#magaralar">Mağaralar</a>
     <a href="index.html#liman">Liman</a>
-    <a href="rehber.html" aria-current="true">Rehber</a>
-    <a class="indir" href="indir.html">İndir</a>
+    <div class="rehberli"><a href="rehber.html" aria-current="true">Rehber</a><button class="okdugme" type="button" aria-expanded="false" aria-controls="rmenu" aria-label="Rehber bölümleri"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h3v2h2v2h2V7h2V5h3v2h-2v2h-2v2H6V9H4V7H2z"/></svg></button>
+      <div class="rmenu" id="rmenu"><div><b>Rehberin bölümleri</b><ol><li><a href="rehber-ilk-gun.html">İlk gün ve ilk gece</a></li><li><a href="rehber-hayatta-kalma.html">Hayatta kalma</a></li><li><a href="rehber-uretim.html">Üretim, maden ve aletler</a></li><li><a href="rehber-barinak.html">Barınak ve yuva</a></li><li><a href="rehber-tarim.html">Tarım ve hayvanlar</a></li><li><a href="rehber-yemek.html">Yemek ve iksir</a></li><li><a href="rehber-savas.html">Savaş ve zırh</a></li><li><a href="rehber-kesif.html">Keşif, hava ve ulaşım</a></li><li><a href="rehber-koyler.html">Köyler ve Liman</a></li><li><a href="rehber-magaralar.html">Mağaralar</a></li><li><a href="rehber-elektrik.html">Mekanik ve elektrik</a></li><li><a href="rehber-bosslar.html">Bosslar ve Yeraltı Diyarı</a></li><li><a href="rehber-birlikte.html" aria-current="page">Birlikte oynamak ve tuşlar</a></li></ol></div><div><b>Hızlı bakış</b><ul><li><a href="tarif-kitabi.html">Tarif Kitabı</a></li><li><a href="canlilar.html">Bütün canlılar</a></li><li><a href="rehber-koyler.html#liman-haritasi">Liman haritası</a></li><li><a href="rehber-birlikte.html#tuslar">Tuşlar</a></li></ul></div></div>
+    </div>
+    <a class="indir darda" href="indir.html">İndir</a>
   </nav>
+  <button class="arac" type="button" aria-label="Sitede ara" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h6v2h2v6h-1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v1H4v-1H2V9H1V4h1V3h2zm0 3v5h5V4z"/></svg><span>Sitede ara</span><kbd>/</kbd></button>
+  <a class="indir" href="indir.html">İndir</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="yollar"><svg class="u" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg><svg class="x" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v2h2v2h2V5h2V3h2v2h-2v2h-2v2h2v2h2v2h-2v-2H9V9H7v2H5v2H3v-2h2V9h2V7H5V5H3z"/></svg><span>Menü</span></button>
 </header>
 <main class="rehber">
 <section class="kapak">
@@ -148,8 +151,9 @@
 <nav class="gecis" aria-label="Önceki ve sıradaki bölüm"><a class="once" href="rehber-bosslar.html" rel="prev"><small>Önceki bölüm</small>Bosslar ve Yeraltı Diyarı</a><a class="sonra" href="rehber.html"><small>Rehber bitti</small>İçindekiler</a></nav>
 </main>
 <footer><p>HungerMan geliştirme aşamasındadır. Tuşlar, tarifler ve kurallar oyunun güncel sürümüne göredir.</p></footer>
-<script src="kor.js?v=20"></script>
-<script src="rehber.js?v=20"></script>
-<script src="arama.js?v=20"></script>
+<script src="ust.js?v=22"></script>
+<script src="kor.js?v=22"></script>
+<script src="rehber.js?v=22"></script>
+<script src="arama.js?v=22"></script>
 </body>
 </html>

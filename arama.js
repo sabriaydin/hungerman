@@ -10,23 +10,23 @@
 
   // ---- Pencere ----
   const pencere = yap('dialog', 'sorgu'); pencere.ariaLabel = 'Sitede ara';
-  pencere.innerHTML = '<form role="search"><label for="sorgu">Ne arıyorsunuz?</label><div><input id="sorgu" type="search" placeholder="Tarif, canlı, tuş..." autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="kapa">Kapat</button></div></form><p class="say" role="status"></p><div class="sonuc"></div>';
+  pencere.innerHTML = '<form role="search"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h6v2h2v6h-1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v1H4v-1H2V9H1V4h1V3h2zm0 3v5h5V4z"/></svg><input id="sorgu" type="search" aria-label="Sitede ara" placeholder="Ne arıyorsunuz?" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="kapa">Kapat</button></form><div class="suzgec" role="group" aria-label="Sonuçları süz"></div><div class="kutu"><p class="say" role="status"></p><div class="sonuc"></div></div><p class="ipucu"><span><kbd>↑</kbd><kbd>↓</kbd>gezin</span><span><kbd>Enter</kbd>aç</span><span><kbd>Esc</kbd>kapat</span></p>';
   document.body.append(pencere);
-  const giris = pencere.querySelector('input'), say = pencere.querySelector('.say'), sonuc = pencere.querySelector('.sonuc');
+  const giris = pencere.querySelector('input'), say = pencere.querySelector('.say'), sonuc = pencere.querySelector('.sonuc'), kutu = pencere.querySelector('.kutu'), suzgec = pencere.querySelector('.suzgec');
   let veri, hazir;
   const getir = () => veri ||= new Promise((tamam, olmadi) => { const s = yap('script'); s.src = 'arama-veri.js?' + SURUM; s.onload = () => { hazir = kur(ARAMA); tamam(); }; s.onerror = () => { veri = null; s.remove(); olmadi(); }; document.body.append(s); });
   const ac = () => { if (!pencere.open) pencere.showModal(); giris.focus(); giris.select(); bul(); if (!hazir) getir().then(bul, () => { say.textContent = 'Arama listesi inmedi. Bağlantınızı denetleyip yeniden deneyin.'; }); };
   acan.forEach(b => { b.onclick = ac; b.onpointerenter = b.onfocus = () => { getir().catch(() => { }); }; });
   pencere.querySelector('.kapa').onclick = () => pencere.close();
   pencere.onclick = o => { const r = pencere.getBoundingClientRect(); if (o.target === pencere && (o.clientX < r.left || o.clientX > r.right || o.clientY < r.top || o.clientY > r.bottom)) pencere.close(); };
-  pencere.querySelector('form').onsubmit = o => { o.preventDefault(); sonuc.querySelector('a')?.click(); };
+  pencere.querySelector('form').onsubmit = o => { o.preventDefault(); if (giris.value.trim()) sonuc.querySelector('li a')?.click(); };
   addEventListener('keydown', o => {
     const yazar = /^(INPUT|TEXTAREA|SELECT)$/.test(o.target.tagName);
     if (((o.key === '/' && !yazar && !o.ctrlKey && !o.altKey) || (o.key.toLowerCase() === 'k' && (o.ctrlKey || o.metaKey))) && !document.querySelector('dialog[open]')) { o.preventDefault(); ac(); }
   });
   pencere.onkeydown = o => {
     if (o.key !== 'ArrowDown' && o.key !== 'ArrowUp') return;
-    const l = [giris, ...sonuc.querySelectorAll('a, button')], i = l.indexOf(document.activeElement); if (i < 0) return;
+    const l = [giris, ...sonuc.querySelectorAll('li a, .hepsi')], i = l.indexOf(document.activeElement); if (i < 0) return;
     o.preventDefault(); l[Math.max(0, Math.min(l.length - 1, i + (o.key === 'ArrowDown' ? 1 : -1)))].focus();
   };
 
@@ -71,13 +71,33 @@
 
   const GRUP = { tarif: 'Tarifler', malzeme: 'Malzemeler', canli: 'Canlılar ve bosslar', metin: 'Rehber ve sayfalar', tus: 'Tuşlar', ile: 'Bu malzemeyle yapılanlar' };
   const ONERI = ['Yatak', 'Meşale', 'Demir', 'Su', 'Kanlı Ay', 'Baklava', 'Gaz Ölçer', 'Liman', 'Harita tuşu'];
-  let acik = new Set(), sonSorgu = '';
-  function bul() {
-    const ham = giris.value.trim(); if (ham !== sonSorgu) { acik = new Set(); sonSorgu = ham; pencere.scrollTop = 0; }
-    sonuc.replaceChildren(); say.textContent = '';
-    if (!ham) {
-      const p = yap('p', 'oneri', 'Örnek aramalar'), d = yap('div', 'ornek'); for (const o of ONERI) { const b = yap('button', '', o); b.type = 'button'; b.onclick = () => { giris.value = o; giris.focus(); bul(); }; d.append(b); } sonuc.append(p, d); return;
+  const KISA = [['Tarif Kitabı', 'tarif-kitabi.html'], ['Bütün canlılar', 'canlilar.html'], ['İlk gün', 'rehber-ilk-gun.html'], ['Liman haritası', 'rehber-koyler.html#liman-haritasi'], ['Tuşlar', 'rehber-birlikte.html#tuslar']];
+  const SUZ = { tarif: 'Tarifler', malzeme: 'Malzemeler', canli: 'Canlılar', metin: 'Rehber', tus: 'Tuşlar' };
+  let acik = new Set(), sonSorgu = '', secili = '';
+
+  // Son aramalar yalnız bu tarayıcıda durur
+  const sonlar = () => { try { return JSON.parse(localStorage.getItem('sonArama')) || []; } catch { return []; } };
+  const sonYaz = l => { try { localStorage.setItem('sonArama', JSON.stringify(l)); } catch { } };
+  const sonEkle = s => { if (s.length > 1) sonYaz([s, ...sonlar().filter(x => sade(x) !== sade(s))].slice(0, 6)); };
+  const baslik = yazi => yap('p', 'oneri', yazi);
+  const dugmeler = l => { const d = yap('div', 'ornek'); for (const o of l) { const b = yap('button', '', o); b.type = 'button'; b.onclick = () => { giris.value = o; giris.focus(); bul(); }; d.append(b); } return d; };
+  function bosken() {
+    const l = sonlar();
+    if (l.length) { const p = baslik('Son aramalar'), b = yap('button', '', 'Temizle'); b.type = 'button'; b.onclick = () => { sonYaz([]); giris.focus(); bul(); }; p.append(b); sonuc.append(p, dugmeler(l)); }
+    const k = yap('div', 'ornek'); for (const [ad, yer] of KISA) { const a = yap('a', '', ad); a.href = yer; a.onclick = () => pencere.close(); k.append(a); }
+    sonuc.append(baslik('Örnek aramalar'), dugmeler(ONERI), baslik('Kısa yollar'), k);
+  }
+  function suzgecKur(sayi, n) {
+    suzgec.replaceChildren(); const l = Object.keys(SUZ).filter(g => sayi[g]); if (l.length < 2) return;
+    for (const g of ['', ...l]) {
+      const b = yap('button', '', g ? SUZ[g] : 'Tümü'); b.type = 'button'; b.setAttribute('aria-pressed', g === secili); b.append(yap('small', '', g ? sayi[g] : n));
+      b.onclick = () => { secili = g; kutu.scrollTop = 0; bul(); const y = suzgec.querySelector('[aria-pressed="true"]'); y?.focus(); y?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }; suzgec.append(b);
     }
+  }
+  function bul() {
+    const ham = giris.value.trim(); if (ham !== sonSorgu) { acik = new Set(); sonSorgu = ham; kutu.scrollTop = 0; }
+    sonuc.replaceChildren(); say.textContent = '';
+    if (!ham) { secili = ''; suzgec.replaceChildren(); bosken(); return; }
     if (!hazir) { say.textContent = 'Liste iniyor...'; return; }
     const hepsi = kelimeler(ham); let soz = hepsi.filter(t => !BOS.has(t)); if (!soz.length) soz = hepsi; if (!soz.length) return;
     const yapim = hepsi.some(t => /^(tarif|yapi|yapm)/.test(t)), yerde = hepsi.some(t => /^(ner|bulu|cikar)/.test(t)), tusla = hepsi.some(t => /^tus/.test(t)); if (tusla && soz.length > 1) soz = soz.filter(t => !/^tus/.test(t));
@@ -105,12 +125,14 @@
       for (const [n, p, r] of l) if (n === en) koy(r.g, r, p);
     }
     const sira = Object.entries(grup).map(([g, l]) => [g, l.sort((a, b) => b[0] - a[0] || a[1].ad.length - b[1].ad.length)]).sort((a, b) => b[1][0][0] - a[1][0][0]);
+    const sayi = {}; for (const [g, l] of sira) { const s = g === 'ile' ? 'tarif' : g; sayi[s] = (sayi[s] || 0) + l.length; } if (!sayi[secili]) secili = '';
     const n = sira.reduce((s, [, l]) => s + l.length, 0), duz = q.filter(x => x.duzelt);
-    say.textContent = n ? (duz.length ? `Yazdığınız bulunamadı, "${q.map(x => x.duzelt || sozluk.get(x.t) || x.t).join(' ')}" gösteriliyor. ` : yakin ? 'Sözlerin tümü bir arada geçmiyor, en yakınlar: ' : '') + `${n} sonuç` : `"${ham}" için sonuç yok. Daha kısa ya da başka bir sözle deneyin.`;
+    say.textContent = n ? (duz.length ? `Yazdığınız bulunamadı, "${q.map(x => x.duzelt || sozluk.get(x.t) || x.t).join(' ')}" gösteriliyor. ` : yakin ? 'Sözlerin tümü bir arada geçmiyor, en yakınlar: ' : '') + `${n} sonuç` : `"${ham}" için sonuç yok. Daha kısa ya da başka bir sözle deneyin.`; suzgecKur(sayi, n); if (!n) sonuc.append(baslik('Örnek aramalar'), dugmeler(ONERI));
     for (const [g, l] of sira) {
-      const b = yap('section'), u = yap('ul'), h = yap('h2', '', GRUP[g]); b.append(h, u); const sinir = acik.has(g) ? l.length : g === 'ile' ? 5 : 6;
+      if (secili && (g === 'ile' ? 'tarif' : g) !== secili) continue;
+      const b = yap('section'), u = yap('ul'), h = yap('h2', '', GRUP[g]); b.append(h, u); const sinir = acik.has(g) || secili ? l.length : g === 'ile' ? 5 : 6;
       for (const [, r] of l.slice(0, sinir)) u.append(satir(r, q));
-      if (l.length > sinir) { const d = yap('button', 'hepsi', `${l.length - sinir} sonuç daha göster`); d.type = 'button'; d.onclick = () => { acik.add(g); const y = pencere.scrollTop; bul(); pencere.scrollTop = y; [...sonuc.querySelectorAll('section')].find(s => s.dataset.g === g)?.querySelectorAll('a')[sinir]?.focus({ preventScroll: true }); }; b.append(d); }
+      if (l.length > sinir) { const d = yap('button', 'hepsi', `${l.length - sinir} sonuç daha göster`); d.type = 'button'; d.onclick = () => { acik.add(g); const y = kutu.scrollTop; bul(); kutu.scrollTop = y; [...sonuc.querySelectorAll('section')].find(s => s.dataset.g === g)?.querySelectorAll('a')[sinir]?.focus({ preventScroll: true }); }; b.append(d); }
       b.dataset.g = g; sonuc.append(b);
     }
   }
@@ -135,7 +157,7 @@
     else if (r.resim) { const i = yap('img'); i.src = `gorsel/canli/${r.resim}.webp`; i.alt = ''; i.loading = 'lazy'; a.append(i); }
     else if (r.tus) a.append(yap('kbd', '', r.tus));
     d.append(isaretle(yap('b'), r.ad, q)); if (r.ust) d.append(yap('small', '', r.ust)); if (r.alt) d.append(isaretle(yap('p'), r.g === 'tarif' ? r.alt : kesit(r.alt, q), q));
-    a.append(d); a.onclick = () => pencere.close(); l.append(a); return l;
+    a.append(d); a.onclick = () => { sonEkle(giris.value.trim()); pencere.close(); }; l.append(a); return l;
   }
   giris.oninput = bul;
 })();
