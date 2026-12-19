@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bu yol çıkmaz | HungerMan</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050403">
+<script>
+  // GitHub Pages bu sayfayı her adreste açar: göreli bağlantılar site köküne bağlanır
+  document.write('<base href="' + (location.pathname.startsWith('/hungerman/') ? '/hungerman/' : '/') + '">');
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232a251e'/%3E%3Cpath d='M3 3h3v4h4V3h3v10h-3V9H6v4H3z' fill='%23e8a33d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css?v=10">
+</head>
+<body>
+<header class="ust">
+  <a class="ad" href="index.html">HUNGER<span>MAN</span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="yollar">Menü</button>
+  <nav id="yollar" aria-label="Bölümler">
+    <a href="index.html#dunya">Dünya</a>
+    <a href="index.html#canlilar">Canlılar</a>
+    <a href="index.html#bosslar">Bosslar</a>
+    <a href="index.html#magaralar">Mağaralar</a>
+    <a href="index.html#liman">Liman</a>
+    <a href="rehber.html">Rehber</a>
+    <a class="indir" href="indir.html">İndir</a>
+  </nav>
+</header>
+<main class="kayip">
+  <img class="los" src="gorsel/maden.jpg" alt=""><img class="isikli" src="gorsel/maden.jpg" alt="Örümcek ağlarıyla kaplı terk edilmiş maden">
+  <div class="ic">
+    <h1>Bu yol çıkmaz</h1>
+    <p>Aradığınız sayfa burada değil. Geldiğiniz yoldan dönün ya da rehberden doğru tüneli bulun.</p>
+    <div class="yollar"><a class="dugme" href="index.html">Yüzeye çıkın</a><a class="dugme sade" href="rehber.html">Rehberi açın</a></div>
+  </div>
+</main>
+<script src="kor.js?v=10"></script>
+<script>
+  const ust = document.querySelector('.ust'), menu = document.querySelector('.menu');
+  menu.onclick = () => menu.setAttribute('aria-expanded', ust.classList.toggle('acik'));
+  mesaleTut([document.querySelector('.kayip')], matchMedia('(prefers-reduced-motion: reduce)').matches);
+</script>
+</body>
+</html>

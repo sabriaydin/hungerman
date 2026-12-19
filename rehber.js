@@ -12,7 +12,8 @@
   if (bolumler) {
     const dar = matchMedia('(max-width: 1000px)'), ayar = () => { bolumler.open = !dar.matches; }; ayar(); dar.addEventListener('change', ayar);
     const bag = new Map($$('.bolumler ul a').map(a => [a.hash.slice(1), a])), bas = $$('.govde h2[id]');
-    bag.forEach(a => a.addEventListener('click', () => { if (dar.matches) bolumler.open = false; }));
+    bolumler.addEventListener('click', o => { if (dar.matches && o.target.closest('a')) bolumler.open = false; });
+    try { localStorage.setItem('rehberSon', location.pathname.split('/').pop()); } catch { }
     const bak = () => { let s = null; for (const h of bas) if (h.getBoundingClientRect().top < innerHeight * .35) s = h; bag.forEach((a, id) => a.classList.toggle('simdi', !!s && id === s.id)); };
     let bekler = false;
     addEventListener('scroll', () => { if (!bekler) { bekler = true; requestAnimationFrame(() => { bekler = false; bak(); }); } }, { passive: true }); bak();
@@ -27,16 +28,19 @@
     const hazir = DIZIN.map(d => [sade(d[2]), d]);
     const bul = () => {
       const q = sade(ara.value.trim()); liste.replaceChildren(); if (q.length < 2) return;
-      const s = hazir.filter(([m]) => m.includes(q)).map(([m, d]) => [(m.startsWith(q) ? 0 : (' ' + m).includes(' ' + q) ? 1 : 2) + d[3] * .5, d]).sort((a, b) => a[0] - b[0]).slice(0, 12);
+      const s = hazir.filter(([m]) => m.includes(q)).map(([m, d]) => [(m === q ? -1 : m.startsWith(q) ? 0 : (' ' + m).includes(' ' + q) ? 1 : 2) + (d[3] ? .5 : 0), d]).sort((a, b) => a[0] - b[0]).slice(0, 12);
       if (!s.length) { const l = document.createElement('li'), p = document.createElement('p'); p.textContent = 'Rehberde böyle bir şey yok. Daha kısa yazmayı deneyin.'; l.append(p); liste.append(l); return; }
       for (const [, d] of s) {
         const l = document.createElement('li'), a = document.createElement('a'), k = document.createElement('small');
-        a.href = BOLUM[d[0]][0] + (d[1] ? '#' + d[1] : ''); a.textContent = d[2]; k.textContent = (d[3] ? 'Tarif, ' : '') + BOLUM[d[0]][1]; a.append(k); l.append(a); liste.append(l);
+        a.href = BOLUM[d[0]][0] + (d[1] ? '#' + d[1] : ''); a.textContent = d[2]; k.textContent = ['', 'Tarif, ', 'Malzeme, '][d[3]] + BOLUM[d[0]][1]; a.append(k); a.onclick = () => { if (a.pathname === location.pathname) { ara.value = ''; liste.replaceChildren(); } }; l.append(a); liste.append(l);
       }
     };
     ara.oninput = bul; bul();
     ara.onkeydown = o => { if (o.key === 'Escape') { ara.value = ''; bul(); } else if (o.key === 'Enter') liste.querySelector('a')?.click(); };
   }
+  // İçindekiler: en son okunan bölüme dönüş
+  const surdur = $('.surdur');
+  if (surdur) { let s = null; try { s = localStorage.getItem('rehberSon'); } catch { } const b = BOLUM.find(q => q[0] === s); if (b) { surdur.href = b[0]; surdur.textContent = 'Kaldığınız bölüm: ' + b[1]; surdur.hidden = false; } }
   // İlk gün: okunan adımın saati ve gökyüzü pencerede görünür
   if ($('.ilkgun')) {
   const adimlar = $$('.adimlar li'), kareler = $$('.pencere img'), vakit = $('.vakit');
