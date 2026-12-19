@@ -10,7 +10,9 @@ $$('.gel').forEach(e => goz.observe(e));
 // ---- Gün döngüsü: kaydırma oranı saati, kareleri ve ihtiyaç halkalarını sürer ----
 const gun = $('.gun'), kareler = $$('.kare', gun), anlar = $$('.an', gun), saat = $('.saat', gun), ust = $('.ust');
 const SAATLER = [6, 12, 18, 20, 24];                  // her karenin saati (son kare: Kanlı Ay)
-const HALKA = { can: [100, 100, 92, 74, 28], aclik: [100, 78, 54, 40, 22], su: [100, 62, 46, 38, 30], isi: [70, 96, 74, 46, 38] };
+// Öğlen acıkılır, akşam sofrasında doyulur; Kanlı Ay'da can azalır. Oyundaki gibi can %20, açlık ve su %30 altında yanıp söner
+const HALKA = { can: [100, 100, 96, 88, 18], aclik: [82, 26, 94, 76, 58], su: [90, 44, 88, 70, 52] }, ISI = [36.6, 37.2, 35.7, 36.6, 36.3];
+const derece = $('.derece', gun), dereceYazi = $('b', derece), isiAd = $('.isiad', gun);
 let an = 0;   // günün kaçıncı anı
 const halkalar = Object.fromEntries($$('.halka', gun).map(h => [h.dataset.ad, h]));
 const ara = (l, t) => { const i = Math.min(l.length - 2, Math.floor(t)), u = t - i; return l[i] + (l[i + 1] - l[i]) * u; };
@@ -27,7 +29,12 @@ function gunCiz() {
   const su = an = Math.round(t);
   anlar.forEach((a, n) => a.classList.toggle('acik', n === su));
   gun.classList.toggle('kanli', su === kareler.length - 1);
-  for (const ad in HALKA) { const v = Math.round(ara(HALKA[ad], t)); halkalar[ad].style.setProperty('--d', v); halkalar[ad].parentNode.classList.toggle('az', v < 42); }
+  for (const ad in HALKA) { const v = Math.round(ara(HALKA[ad], t)); halkalar[ad].style.setProperty('--d', v); halkalar[ad].classList.toggle('az', v <= (ad === 'can' ? 20 : 30)); }
+  // Isı oyunda derecedir; 36 altında üşünür, kalp alttan buz tutar
+  const isi = ara(ISI, t), soguk = isi < 36;
+  derece.style.setProperty('--o', sinir((isi - 34.5) / 4)); derece.style.setProperty('--r', soguk ? '#9fd2ff' : isi > 37.9 ? '#ff9a5c' : '#f7ecd6');
+  dereceYazi.textContent = isi.toFixed(1).replace('.', ',') + '°C'; isiAd.textContent = soguk ? 'Isı: üşüme' : 'Isı';
+  halkalar.can.style.setProperty('--buz', isi < 36.2 ? .12 + .88 * sinir((36.2 - isi) / 1.7) : 0);
 }
 
 let bekliyor = false;

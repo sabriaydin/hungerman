@@ -16,12 +16,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232a251e'/%3E%3Cpath d='M3 3h3v4h4V3h3v10h-3V9H6v4H3z' fill='%23e8a33d'/%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/ttf" href="yazi/PixelifySans.ttf" crossorigin>
-<link rel="stylesheet" href="stil.css?v=18">
+<link rel="stylesheet" href="stil.css?v=20">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust dolu">
   <a class="ad" href="index.html">HUNGER<span>MAN</span></a>
+  <button class="arac" type="button" aria-label="Sitede ara" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h6v2h2v6h-1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v1H4v-1H2V9H1V4h1V3h2zm0 3v5h5V4z"/></svg><span>Sitede ara</span><kbd>/</kbd></button>
   <button class="menu" type="button" aria-expanded="false" aria-controls="yollar">Menü</button>
   <nav id="yollar" aria-label="Site">
     <a href="index.html#dunya">Dünya</a>
@@ -46,11 +47,6 @@
 <div class="govde" id="icerik">
   <details class="bolumler" open>
     <summary>Bölümler</summary>
-    <div class="ara" role="search">
-      <label for="ara">Rehberde ara</label>
-      <input id="ara" type="search" placeholder="Yatak, demir..." autocomplete="off" spellcheck="false">
-      <ul class="bulunan" aria-live="polite"></ul>
-    </div>
     <nav aria-label="Rehber bölümleri"><ol><li><a href="rehber-ilk-gun.html">İlk gün ve ilk gece</a></li><li><a href="rehber-hayatta-kalma.html">Hayatta kalma</a></li><li><a href="rehber-uretim.html">Üretim, maden ve aletler</a></li><li><a href="rehber-barinak.html">Barınak ve yuva</a></li><li><a href="rehber-tarim.html">Tarım ve hayvanlar</a></li><li><a href="rehber-yemek.html">Yemek ve iksir</a></li><li><a href="rehber-savas.html">Savaş ve zırh</a></li><li><a href="rehber-kesif.html">Keşif, hava ve ulaşım</a></li><li><a href="rehber-koyler.html">Köyler ve Liman</a></li><li><a href="rehber-magaralar.html">Mağaralar</a></li><li class="burada"><a href="rehber-elektrik.html" aria-current="page">Mekanik ve elektrik</a><ul><li><a href="#iki-ayri-dunya">İki ayrı dünya</a></li><li><a href="#bakir-tel-duzenekleri">Bakır tel düzenekleri</a></li><li><a href="#ilk-elektrik-aginiz">İlk elektrik ağınız</a></li><li><a href="#enerjiyi-nereden-alirim">Enerjiyi nereden alırım?</a></li><li><a href="#depolamak-ve-dagitmak">Depolamak ve dağıtmak</a></li><li><a href="#makineler">Makineler</a></li><li><a href="#evin-keyfi">Evin keyfi</a></li><li><a href="#akilli-ev">Akıllı ev</a></li><li><a href="#kendi-kuralini-yaz">Kendi kuralını yaz</a></li></ul></li><li><a href="rehber-bosslar.html">Bosslar ve Yeraltı Diyarı</a></li><li><a href="rehber-birlikte.html">Birlikte oynamak ve tuşlar</a></li><li class="kitapli"><a href="tarif-kitabi.html">Tarif Kitabı</a></li><li><a href="canlilar.html">Canlılar</a></li></ol></nav>
   </details>
   <article>
@@ -65,7 +61,7 @@
   <li>Basınç Plakası üstüne basılınca çalışır.</li>
   <li>Ters Çevirici sinyali tersine döndürür: gelen varken susar, yokken verir.</li>
 </ul>
-<h3>İlk düzenek: kendiliğinden yanan lamba</h3>
+<h3 id="ilk-duzenek-kendiliginden-yanan-lamba">İlk düzenek: kendiliğinden yanan lamba</h3>
 <ol class="adim">
   <li>Çatıya bir Işık Algılayıcı koyun.</li>
   <li>Yanına Ters Çevirici bağlayın; böylece ışık azalınca sinyal verir.</li>
@@ -93,9 +89,9 @@
   <tr><td><span class="esya"><i class="s k" style="--x:19;--y:19" aria-hidden="true"></i>Rüzgâr Türbini</span></td><td>60 E/sn</td><td>Rüzgâr. Tepeye kurun, yükseldikçe güçlenir.</td></tr>
   <tr><td><span class="esya"><i class="s k" style="--x:0;--y:20" aria-hidden="true"></i>Buhar Jeneratörü</span></td><td>60 E/sn</td><td>Yakıt ve yanında su</td></tr>
 </table></div>
-<h3>Yapım parçaları</h3>
+<h3 id="yapim-parcalari">Yapım parçaları</h3>
 <ul class="tarif"><li id="t-elektrik-motoru"><i class="s" style="--x:10;--y:10" aria-hidden="true"></i><div><b>Elektrik Motoru</b><small>Üretim Masası</small><p><a href="rehber-uretim.html#t-demir-kulce"><i class="s k" style="--x:5;--y:1" aria-hidden="true"></i>2 Demir Külçe</a><a href="#t-bakir-bobin"><i class="s k" style="--x:8;--y:10" aria-hidden="true"></i>2 Bakır Bobin</a><a href="rehber-uretim.html#t-bakir-kulce"><i class="s k" style="--x:0;--y:3" aria-hidden="true"></i>1 Bakır Külçe</a></p></div></li><li id="t-seramik-izolator"><i class="s" style="--x:1;--y:20" aria-hidden="true"></i><div><b>Seramik İzolatör <span>×2</span></b><small>Üretim Masası</small><p><a href="rehber-uretim.html#t-pismis-kil"><i class="s k" style="--x:16;--y:5" aria-hidden="true"></i>2 Pişmiş Kil</a></p></div></li><li id="t-lityum-hucre"><i class="s" style="--x:2;--y:20" aria-hidden="true"></i><div><b>Lityum Hücre <span>×2</span></b><small>Üretim Masası</small><p><a href="rehber-uretim.html#t-bakir-kulce"><i class="s k" style="--x:0;--y:3" aria-hidden="true"></i>2 Bakır Külçe</a><a href="rehber-uretim.html#m-isiltas-tozu"><i class="s k" style="--x:3;--y:3" aria-hidden="true"></i>1 Işıltaş Tozu</a><a href="rehber-hayatta-kalma.html#t-cam"><i class="s k" style="--x:7;--y:1" aria-hidden="true"></i>1 Cam</a></p></div></li><li id="t-ekran-paneli"><i class="s" style="--x:3;--y:20" aria-hidden="true"></i><div><b>Ekran Paneli</b><small>Üretim Masası</small><p><a href="rehber-hayatta-kalma.html#t-cam"><i class="s k" style="--x:7;--y:1" aria-hidden="true"></i>2 Cam</a><a href="#t-devre-karti"><i class="s k" style="--x:5;--y:10" aria-hidden="true"></i>1 Devre Kartı</a><a href="rehber-uretim.html#m-parilti-kristali"><i class="s k" style="--x:7;--y:5" aria-hidden="true"></i>1 Parıltı Kristali</a></p></div></li></ul>
-<h3>Kaynakların tarifleri</h3>
+<h3 id="kaynaklarin-tarifleri">Kaynakların tarifleri</h3>
 <ul class="tarif"><li id="t-su-carki"><i class="s" style="--x:15;--y:19" aria-hidden="true"></i><div><b>Su Çarkı</b><small>Üretim Masası</small><p><a href="rehber-ilk-gun.html#t-mese-kalasi"><i class="s k" style="--x:0;--y:0" aria-hidden="true"></i>12 Herhangi bir kalas</a><a href="#t-bakir-bobin"><i class="s k" style="--x:8;--y:10" aria-hidden="true"></i>3 Bakır Bobin</a><a href="rehber-uretim.html#t-demir-kulce"><i class="s k" style="--x:5;--y:1" aria-hidden="true"></i>2 Demir Külçe</a></p></div></li><li id="t-yakitli-jenerator"><i class="s" style="--x:16;--y:19" aria-hidden="true"></i><div><b>Yakıtlı Jeneratör</b><small>Üretim Masası</small><p><a href="rehber-uretim.html#t-demir-kulce"><i class="s k" style="--x:5;--y:1" aria-hidden="true"></i>8 Demir Külçe</a><a href="#t-bakir-bobin"><i class="s k" style="--x:8;--y:10" aria-hidden="true"></i>3 Bakır Bobin</a><a href="rehber-uretim.html#m-parke-tas"><i class="s k" style="--x:6;--y:0" aria-hidden="true"></i>6 Parke Taş</a></p></div></li><li id="t-gunes-takip-sistemi"><i class="s" style="--x:17;--y:19" aria-hidden="true"></i><div><b>Güneş Takip Sistemi</b><small>Üretim Masası</small><p><a href="#t-gunes-paneli"><i class="s k" style="--x:12;--y:19" aria-hidden="true"></i>1 Güneş Paneli</a><a href="#t-elektrik-motoru"><i class="s k" style="--x:10;--y:10" aria-hidden="true"></i>1 Elektrik Motoru</a><a href="rehber-uretim.html#t-demir-kulce"><i class="s k" style="--x:5;--y:1" aria-hidden="true"></i>4 Demir Külçe</a><a href="#t-devre-karti"><i class="s k" style="--x:5;--y:10" aria-hidden="true"></i>1 Devre Kartı</a></p></div></li><li id="t-jeotermal-jenerator"><i class="s" style="--x:18;--y:19" aria-hidden="true"></i><div><b>Jeotermal Jeneratör</b><small>Üretim Masası</small><p><a href="rehber-uretim.html#t-demir-kulce"><i class="s k" style="--x:5;--y:1" aria-hidden="true"></i>12 Demir Külçe</a><a href="rehber-barinak.html#t-beton"><i class="s k" style="--x:16;--y:9" aria-hidden="true"></i>6 Beton</a><a href="#t-bakir-bobin"><i class="s k" style="--x:8;--y:10" aria-hidden="true"></i>4 Bakır Bobin</a><a href="#t-devre-karti"><i class="s k" style="--x:5;--y:10" aria-hidden="true"></i>2 Devre Kartı</a></p></div></li><li id="t-ruzgar-turbini"><i class="s" style="--x:19;--y:19" aria-hidden="true"></i><div><b>Rüzgâr Türbini</b><small>Üretim Masası</small><p><a href="rehber-uretim.html#t-demir-kulce"><i class="s k" style="--x:5;--y:1" aria-hidden="true"></i>10 Demir Külçe</a><a href="#t-bakir-bobin"><i class="s k" style="--x:8;--y:10" aria-hidden="true"></i>4 Bakır Bobin</a><a href="#t-devre-karti"><i class="s k" style="--x:5;--y:10" aria-hidden="true"></i>2 Devre Kartı</a></p></div></li><li id="t-buhar-jeneratoru"><i class="s" style="--x:0;--y:20" aria-hidden="true"></i><div><b>Buhar Jeneratörü</b><small>Üretim Masası</small><p><a href="rehber-uretim.html#t-demir-kulce"><i class="s k" style="--x:5;--y:1" aria-hidden="true"></i>16 Demir Külçe</a><a href="rehber-uretim.html#m-parke-tas"><i class="s k" style="--x:6;--y:0" aria-hidden="true"></i>12 Parke Taş</a><a href="#t-bakir-bobin"><i class="s k" style="--x:8;--y:10" aria-hidden="true"></i>4 Bakır Bobin</a><a href="#t-devre-karti"><i class="s k" style="--x:5;--y:10" aria-hidden="true"></i>2 Devre Kartı</a></p></div></li><li id="t-paratoner"><i class="s" style="--x:4;--y:20" aria-hidden="true"></i><div><b>Paratoner</b><small>Üretim Masası</small><p><a href="rehber-uretim.html#t-bakir-kulce"><i class="s k" style="--x:0;--y:3" aria-hidden="true"></i>8 Bakır Külçe</a><a href="rehber-uretim.html#t-demir-kulce"><i class="s k" style="--x:5;--y:1" aria-hidden="true"></i>6 Demir Külçe</a><a href="#t-seramik-izolator"><i class="s k" style="--x:1;--y:20" aria-hidden="true"></i>2 Seramik İzolatör</a><a href="#t-devre-karti"><i class="s k" style="--x:5;--y:10" aria-hidden="true"></i>1 Devre Kartı</a></p></div></li></ul>
 <p>Paratoner sürekli bir kaynak değildir: fırtınada yakındaki yıldırımları çeker ve güçlerini depolar.</p>
 
@@ -161,9 +157,9 @@
 
 <nav class="gecis" aria-label="Önceki ve sıradaki bölüm"><a class="once" href="rehber-magaralar.html" rel="prev"><small>Önceki bölüm</small>Mağaralar</a><a class="sonra" href="rehber-bosslar.html" rel="next"><small>Sıradaki bölüm</small>Bosslar ve Yeraltı Diyarı</a></nav>
 </main>
-<script src="rehber-dizin.js?v=18"></script>
 <footer><p>HungerMan geliştirme aşamasındadır. Tuşlar, tarifler ve kurallar oyunun güncel sürümüne göredir.</p></footer>
-<script src="kor.js?v=18"></script>
-<script src="rehber.js?v=18"></script>
+<script src="kor.js?v=20"></script>
+<script src="rehber.js?v=20"></script>
+<script src="arama.js?v=20"></script>
 </body>
 </html>

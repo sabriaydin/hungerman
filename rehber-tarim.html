@@ -16,12 +16,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232a251e'/%3E%3Cpath d='M3 3h3v4h4V3h3v10h-3V9H6v4H3z' fill='%23e8a33d'/%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/ttf" href="yazi/PixelifySans.ttf" crossorigin>
-<link rel="stylesheet" href="stil.css?v=18">
+<link rel="stylesheet" href="stil.css?v=20">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust dolu">
   <a class="ad" href="index.html">HUNGER<span>MAN</span></a>
+  <button class="arac" type="button" aria-label="Sitede ara" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h6v2h2v6h-1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v1H4v-1H2V9H1V4h1V3h2zm0 3v5h5V4z"/></svg><span>Sitede ara</span><kbd>/</kbd></button>
   <button class="menu" type="button" aria-expanded="false" aria-controls="yollar">Menü</button>
   <nav id="yollar" aria-label="Site">
     <a href="index.html#dunya">Dünya</a>
@@ -46,11 +47,6 @@
 <div class="govde" id="icerik">
   <details class="bolumler" open>
     <summary>Bölümler</summary>
-    <div class="ara" role="search">
-      <label for="ara">Rehberde ara</label>
-      <input id="ara" type="search" placeholder="Yatak, demir..." autocomplete="off" spellcheck="false">
-      <ul class="bulunan" aria-live="polite"></ul>
-    </div>
     <nav aria-label="Rehber bölümleri"><ol><li><a href="rehber-ilk-gun.html">İlk gün ve ilk gece</a></li><li><a href="rehber-hayatta-kalma.html">Hayatta kalma</a></li><li><a href="rehber-uretim.html">Üretim, maden ve aletler</a></li><li><a href="rehber-barinak.html">Barınak ve yuva</a></li><li class="burada"><a href="rehber-tarim.html" aria-current="page">Tarım ve hayvanlar</a><ul><li><a href="#ilk-tarla">İlk tarla</a></li><li><a href="#hangi-mevsimde-ne-ekilir">Hangi mevsimde ne ekilir?</a></li><li><a href="#hangi-urun-nereden-baslar">Hangi ürün nereden başlar?</a></li><li><a href="#bir-kez-ek-cok-kez-topla">Bir kez ek, çok kez topla</a></li><li><a href="#gubre">Gübre</a></li><li><a href="#hayvan-beslemek">Hayvan beslemek</a></li><li><a href="#yuk-hayvani-ve-saban">Yük hayvanı ve saban</a></li><li><a href="#at">At</a></li><li><a href="#kopek-ve-kedi">Köpek ve kedi</a></li><li><a href="#arilar">Arılar</a></li></ul></li><li><a href="rehber-yemek.html">Yemek ve iksir</a></li><li><a href="rehber-savas.html">Savaş ve zırh</a></li><li><a href="rehber-kesif.html">Keşif, hava ve ulaşım</a></li><li><a href="rehber-koyler.html">Köyler ve Liman</a></li><li><a href="rehber-magaralar.html">Mağaralar</a></li><li><a href="rehber-elektrik.html">Mekanik ve elektrik</a></li><li><a href="rehber-bosslar.html">Bosslar ve Yeraltı Diyarı</a></li><li><a href="rehber-birlikte.html">Birlikte oynamak ve tuşlar</a></li><li class="kitapli"><a href="tarif-kitabi.html">Tarif Kitabı</a></li><li><a href="canlilar.html">Canlılar</a></li></ol></nav>
   </details>
   <article>
@@ -76,9 +72,9 @@
 
 <h2 id="hangi-urun-nereden-baslar">Hangi ürün nereden başlar?</h2>
 <p>Her tarla bir tohumla başlar. İlkini aşağıdaki yerlerden alın; biçtikçe tohumunuz da çoğalır.</p>
-<h3>Tahıl, sebze ve pamuk</h3>
+<h3 id="tahil-sebze-ve-pamuk">Tahıl, sebze ve pamuk</h3>
 <ul class="malzeme"><li id="m-bugday"><i class="s k" style="--x:1;--y:2" aria-hidden="true"></i><div><b>Buğday</b><p>Tohumu uzun ottan düşer.</p></div></li><li id="m-pirinc"><i class="s k" style="--x:2;--y:11" aria-hidden="true"></i><div><b>Pirinç</b><p>Göl ve bataklık kıyısındaki sazdan düşer. Kendisi tohumdur.</p></div></li><li id="m-misir"><i class="s k" style="--x:3;--y:11" aria-hidden="true"></i><div><b>Mısır</b><p>Tanesi uzun ottan düşer. Tanıştığınız çiftçi de satar.</p></div></li><li id="m-domates"><i class="s k" style="--x:4;--y:11" aria-hidden="true"></i><div><b>Domates</b><p>Tohumu uzun ottan düşer. Çiftçi ve gezgin tüccar da satar.</p></div></li><li id="m-biber"><i class="s k" style="--x:5;--y:11" aria-hidden="true"></i><div><b>Biber</b><p>Tohumu uzun ottan düşer. Tanıştığınız çiftçi de satar.</p></div></li><li id="m-sogan"><i class="s k" style="--x:6;--y:11" aria-hidden="true"></i><div><b>Soğan</b><p>Uzun ottan düşer, çiftçi de satar. Kendisi tohumdur.</p></div></li><li id="m-patlican"><i class="s k" style="--x:7;--y:11" aria-hidden="true"></i><div><b>Patlıcan</b><p>Tohumu uzun ottan ve çalıdan düşer.</p></div></li><li id="m-lahana"><i class="s k" style="--x:8;--y:11" aria-hidden="true"></i><div><b>Lahana</b><p>Tohumu uzun ottan düşer. Köylü ve çiftçi de satar.</p></div></li><li id="m-havuc"><i class="s k" style="--x:9;--y:11" aria-hidden="true"></i><div><b>Havuç</b><p>Köy tarlalarında yetişir, çiftçi de satar. Birini dikince çoğalır.</p></div></li><li id="m-patates"><i class="s k" style="--x:10;--y:11" aria-hidden="true"></i><div><b>Patates</b><p>Köy tarlalarında yetişir. Birini dikince çoğalır.</p></div></li><li id="m-balkabagi"><i class="s k" style="--x:11;--y:11" aria-hidden="true"></i><div><b>Balkabağı</b><p>Çayır ve ormanda kendiliğinden büyür. Makasla oyunca çekirdek verir.</p></div></li><li id="m-aycicegi-cekirdegi"><i class="s k" style="--x:12;--y:11" aria-hidden="true"></i><div><b>Ayçiçeği Çekirdeği</b><p>Uzun ottan düşer. Ekilir, kavrulur ya da yağı çıkarılır.</p></div></li><li id="m-pamuk"><i class="s k" style="--x:9;--y:2" aria-hidden="true"></i><div><b>Pamuk</b><p>Tohumu uzun ottan düşer. Tanıştığınız çiftçi de satar. Kumaş olur.</p></div></li></ul>
-<h3>Meyve, içecek ve tatlı</h3>
+<h3 id="meyve-icecek-ve-tatli">Meyve, içecek ve tatlı</h3>
 <ul class="malzeme"><li id="m-cilek"><i class="s k" style="--x:13;--y:11" aria-hidden="true"></i><div><b>Çilek</b><p>Fidesi tarım köylerinde satılır.</p></div></li><li id="m-karpuz-dilimi"><i class="s k" style="--x:14;--y:11" aria-hidden="true"></i><div><b>Karpuz Dilimi</b><p>Çekirdeği tarım köylerinde satılır.</p></div></li><li id="m-elma"><i class="s k" style="--x:11;--y:1" aria-hidden="true"></i><div><b>Elma</b><p>Meşe ve elma ağacının yaprağından.</p></div></li><li id="m-kiraz"><i class="s k" style="--x:15;--y:11" aria-hidden="true"></i><div><b>Kiraz</b><p>Kiraz ağacının yaprağından. Kiraz Yaylası'nda boldur.</p></div></li><li id="m-portakal"><i class="s k" style="--x:16;--y:11" aria-hidden="true"></i><div><b>Portakal</b><p>Portakal ağacının yaprağından.</p></div></li><li id="m-zeytin"><i class="s k" style="--x:17;--y:11" aria-hidden="true"></i><div><b>Zeytin</b><p>Zeytin ağacının yaprağından.</p></div></li><li id="m-seker-kamisi"><i class="s k" style="--x:18;--y:11" aria-hidden="true"></i><div><b>Şeker Kamışı</b><p>Su kıyısında kendiliğinden büyür.</p></div></li><li id="m-cay-yapragi"><i class="s k" style="--x:19;--y:11" aria-hidden="true"></i><div><b>Çay Yaprağı</b><p>Fidesi orman çalılarından düşer.</p></div></li><li id="m-kahve-cekirdegi"><i class="s k" style="--x:0;--y:12" aria-hidden="true"></i><div><b>Kahve Çekirdeği</b><p>Savan çalısından düşer. Kendisi tohumdur.</p></div></li><li id="m-kakao-cekirdegi"><i class="s k" style="--x:1;--y:12" aria-hidden="true"></i><div><b>Kakao Çekirdeği</b><p>Mangrov yaprağından düşer. Kendisi tohumdur.</p></div></li></ul>
 
 <h2 id="bir-kez-ek-cok-kez-topla">Bir kez ek, çok kez topla</h2>
@@ -109,7 +105,7 @@
 <p>Sütü kovayla sağın, yünü makasla kırkın. İkisi için de hayvanı kesmeniz gerekmez; bir süre sonra yeniden verir.</p>
 <ul class="tarif"><li id="t-makas"><i class="s" style="--x:18;--y:8" aria-hidden="true"></i><div><b>Makas</b><small>Elde üretilir</small><p><a href="rehber-uretim.html#t-demir-kulce"><i class="s k" style="--x:5;--y:1" aria-hidden="true"></i>2 Demir Külçe</a></p></div></li><li id="t-kova"><i class="s" style="--x:4;--y:1" aria-hidden="true"></i><div><b>Kova</b><small>Üretim Masası</small><p><a href="rehber-uretim.html#t-demir-kulce"><i class="s k" style="--x:5;--y:1" aria-hidden="true"></i>3 Demir Külçe</a></p></div></li><li id="t-mese-cit"><i class="s" style="--x:0;--y:10" aria-hidden="true"></i><div><b>Meşe Çit <span>×3</span></b><small>Üretim Masası</small><p><a href="rehber-ilk-gun.html#t-mese-kalasi"><i class="s k" style="--x:0;--y:0" aria-hidden="true"></i>4 Herhangi bir kalas</a><a href="rehber-ilk-gun.html#t-cubuk"><i class="s k" style="--x:2;--y:0" aria-hidden="true"></i>2 Çubuk</a></p></div></li><li id="t-cit-kapisi"><i class="s" style="--x:1;--y:10" aria-hidden="true"></i><div><b>Çit Kapısı</b><small>Üretim Masası</small><p><a href="rehber-ilk-gun.html#t-mese-kalasi"><i class="s k" style="--x:0;--y:0" aria-hidden="true"></i>2 Herhangi bir kalas</a><a href="rehber-ilk-gun.html#t-cubuk"><i class="s k" style="--x:2;--y:0" aria-hidden="true"></i>4 Çubuk</a></p></div></li></ul>
 <p>Yabani ördek ürkünce ya da canı isteyince uçup başka bir suya konar. Beslediğiniz ördek uçmaz, yürür ve yüzer.</p>
-<h3>Bakımlı hayvan</h3>
+<h3 id="bakimli-hayvan">Bakımlı hayvan</h3>
 <p>Hayvanınızı düzenli besler ve üstü kapalı bir ahırda tutarsanız daha sık süt, yün, yumurta ve gübre verir. Ahırın tavanı olsun, dört duvarı şart değildir.</p>
 <p class="hata"><b>Sık yapılan hata</b> Son iki hayvanı kesmek. Her türden en az bir çift bırakın, sürü kendini yeniler.</p>
 
@@ -137,9 +133,9 @@
 
 <nav class="gecis" aria-label="Önceki ve sıradaki bölüm"><a class="once" href="rehber-barinak.html" rel="prev"><small>Önceki bölüm</small>Barınak ve yuva</a><a class="sonra" href="rehber-yemek.html" rel="next"><small>Sıradaki bölüm</small>Yemek ve iksir</a></nav>
 </main>
-<script src="rehber-dizin.js?v=18"></script>
 <footer><p>HungerMan geliştirme aşamasındadır. Tuşlar, tarifler ve kurallar oyunun güncel sürümüne göredir.</p></footer>
-<script src="kor.js?v=18"></script>
-<script src="rehber.js?v=18"></script>
+<script src="kor.js?v=20"></script>
+<script src="rehber.js?v=20"></script>
+<script src="arama.js?v=20"></script>
 </body>
 </html>

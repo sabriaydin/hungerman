@@ -16,12 +16,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232a251e'/%3E%3Cpath d='M3 3h3v4h4V3h3v10h-3V9H6v4H3z' fill='%23e8a33d'/%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/ttf" href="yazi/PixelifySans.ttf" crossorigin>
-<link rel="stylesheet" href="stil.css?v=18">
+<link rel="stylesheet" href="stil.css?v=20">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust dolu">
   <a class="ad" href="index.html">HUNGER<span>MAN</span></a>
+  <button class="arac" type="button" aria-label="Sitede ara" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h6v2h2v6h-1v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v1H4v-1H2V9H1V4h1V3h2zm0 3v5h5V4z"/></svg><span>Sitede ara</span><kbd>/</kbd></button>
   <button class="menu" type="button" aria-expanded="false" aria-controls="yollar">Menü</button>
   <nav id="yollar" aria-label="Site">
     <a href="index.html#dunya">Dünya</a>
@@ -46,11 +47,6 @@
 <div class="govde" id="icerik">
   <details class="bolumler" open>
     <summary>Bölümler</summary>
-    <div class="ara" role="search">
-      <label for="ara">Rehberde ara</label>
-      <input id="ara" type="search" placeholder="Yatak, demir..." autocomplete="off" spellcheck="false">
-      <ul class="bulunan" aria-live="polite"></ul>
-    </div>
     <nav aria-label="Rehber bölümleri"><ol><li><a href="rehber-ilk-gun.html">İlk gün ve ilk gece</a></li><li><a href="rehber-hayatta-kalma.html">Hayatta kalma</a></li><li><a href="rehber-uretim.html">Üretim, maden ve aletler</a></li><li><a href="rehber-barinak.html">Barınak ve yuva</a></li><li><a href="rehber-tarim.html">Tarım ve hayvanlar</a></li><li><a href="rehber-yemek.html">Yemek ve iksir</a></li><li><a href="rehber-savas.html">Savaş ve zırh</a></li><li class="burada"><a href="rehber-kesif.html" aria-current="page">Keşif, hava ve ulaşım</a><ul><li><a href="#yola-cikmadan">Yola çıkmadan</a></li><li><a href="#harita-ve-pusula">Harita ve pusula</a></li><li><a href="#bolgeler-ne-verir">Bölgeler ne verir?</a></li><li><a href="#uzaktan-gorunen-yerler">Uzaktan görünen yerler</a></li><li><a href="#hava">Hava</a></li><li><a href="#su-yollari">Su yolları</a></li><li><a href="#ray-hatti">Ray hattı</a></li><li><a href="#balik-tutmak">Balık tutmak</a></li><li><a href="#fotograf">Fotoğraf</a></li></ul></li><li><a href="rehber-koyler.html">Köyler ve Liman</a></li><li><a href="rehber-magaralar.html">Mağaralar</a></li><li><a href="rehber-elektrik.html">Mekanik ve elektrik</a></li><li><a href="rehber-bosslar.html">Bosslar ve Yeraltı Diyarı</a></li><li><a href="rehber-birlikte.html">Birlikte oynamak ve tuşlar</a></li><li class="kitapli"><a href="tarif-kitabi.html">Tarif Kitabı</a></li><li><a href="canlilar.html">Canlılar</a></li></ol></nav>
   </details>
   <article>
@@ -92,7 +88,8 @@
 <h2 id="uzaktan-gorunen-yerler">Uzaktan görünen yerler</h2>
 <p>Dünyada seyrek bulunan büyük oluşumlar vardır: içinde lav gölü olan bir volkan, gök taşı krateri, dev obruk, dev ağaç, mor kristallerle parlayan bir tepe. Yüksek bir yere çıkıp dürbünle çevreye bakın.</p>
 <p>Harabeler, gözetleme kuleleri, yel değirmenleri, mezarlıklar, avcı kulübeleri ve yıkık deniz fenerleri daha sık karşınıza çıkar. Çoğunda bir sandık bekler ama içinden çubuk, kömür, ip ve ekmek gibi sıradan şeyler çıkar. Değerli ganimet için aşağıdaki eski yapılara ya da yeraltına gidin.</p>
-<h3>Dört eski yapı</h3>
+<p>Deniz kıyısında bağlı bir yelkenli görürseniz orası sefer iskelesidir; <a href="rehber-koyler.html#liman">Liman'a</a> oradan gidilir.</p>
+<h3 id="dort-eski-yapi">Dört eski yapı</h3>
 <p>Her dünyada birer tane bulunur ve içlerinde iyi ganimet saklanır. Köylülerin söylentileri yerlerini haritanıza işaretler.</p>
 <div class="tkap"><table>
   <tr><th>Yapı</th><th>Nerede aranır?</th></tr>
@@ -110,7 +107,8 @@
 <h2 id="su-yollari">Su yolları</h2>
 <p>Sandal nehir ve göl için, yelkenli açık deniz için iyidir. Tekneyi suya sağ tıkla bırakın, sağ tıkla binin, <kbd>C</kbd> ile inin. Sol tıkla kırıp yanınıza alabilirsiniz.</p>
 <ul class="tarif"><li id="t-sandal"><i class="s" style="--x:9;--y:18" aria-hidden="true"></i><div><b>Sandal</b><small>Üretim Masası</small><p><a href="rehber-ilk-gun.html#t-mese-kalasi"><i class="s k" style="--x:0;--y:0" aria-hidden="true"></i>5 Herhangi bir kalas</a><a href="rehber-ilk-gun.html#t-cubuk"><i class="s k" style="--x:2;--y:0" aria-hidden="true"></i>2 Çubuk</a></p></div></li><li id="t-yelkenli"><i class="s" style="--x:10;--y:18" aria-hidden="true"></i><div><b>Yelkenli</b><small>Üretim Masası</small><p><a href="rehber-ilk-gun.html#t-mese-kalasi"><i class="s k" style="--x:0;--y:0" aria-hidden="true"></i>10 Herhangi bir kalas</a><a href="rehber-uretim.html#m-yun"><i class="s k" style="--x:14;--y:0" aria-hidden="true"></i>3 Yün</a><a href="rehber-savas.html#t-ip"><i class="s k" style="--x:8;--y:2" aria-hidden="true"></i>4 İp</a><a href="rehber-ilk-gun.html#t-cubuk"><i class="s k" style="--x:2;--y:0" aria-hidden="true"></i>3 Çubuk</a></p></div></li></ul>
-<h3>Dalış</h3>
+<p>Liman kasabasına kendi teknenizle varılmaz. Oraya yalnız <a href="rehber-koyler.html#liman">sefer iskelesindeki kaptan</a> götürür.</p>
+<h3 id="dalis">Dalış</h3>
 <p>Batık gemilerin sandıkları dolu olur. Dalış Maskesi nefesinizi üç kat uzatır, palet hızlandırır. Su Altında Nefes İksiri üç dakika boyunca bu derdi bütünüyle kaldırır.</p>
 <ul class="tarif"><li id="t-dalis-maskesi"><i class="s" style="--x:19;--y:2" aria-hidden="true"></i><div><b>Dalış Maskesi</b><small>Üretim Masası</small><p><a href="rehber-hayatta-kalma.html#t-cam"><i class="s k" style="--x:7;--y:1" aria-hidden="true"></i>2 Cam</a><a href="rehber-uretim.html#t-bakir-kulce"><i class="s k" style="--x:0;--y:3" aria-hidden="true"></i>2 Bakır Külçe</a><a href="rehber-savas.html#t-ip"><i class="s k" style="--x:8;--y:2" aria-hidden="true"></i>1 İp</a></p></div></li><li id="t-palet"><i class="s" style="--x:1;--y:3" aria-hidden="true"></i><div><b>Palet</b><small>Üretim Masası</small><p><a href="rehber-uretim.html#m-deri"><i class="s k" style="--x:2;--y:1" aria-hidden="true"></i>4 Deri</a><a href="rehber-savas.html#t-ip"><i class="s k" style="--x:8;--y:2" aria-hidden="true"></i>2 İp</a></p></div></li><li id="t-su-altinda-nefes-iksiri"><i class="s" style="--x:19;--y:15" aria-hidden="true"></i><div><b>Su Altında Nefes İksiri</b><small>Simya Masası</small><p><a href="rehber-hayatta-kalma.html#t-cam-sise"><i class="s k" style="--x:13;--y:1" aria-hidden="true"></i>1 Cam Şişe</a><a href="rehber-uretim.html#m-cig-balik"><i class="s k" style="--x:12;--y:7" aria-hidden="true"></i>1 Çiğ Balık</a><a href="rehber-uretim.html#m-inci"><i class="s k" style="--x:16;--y:7" aria-hidden="true"></i>1 İnci</a></p></div></li></ul>
 
@@ -130,9 +128,9 @@
 
 <nav class="gecis" aria-label="Önceki ve sıradaki bölüm"><a class="once" href="rehber-savas.html" rel="prev"><small>Önceki bölüm</small>Savaş ve zırh</a><a class="sonra" href="rehber-koyler.html" rel="next"><small>Sıradaki bölüm</small>Köyler ve Liman</a></nav>
 </main>
-<script src="rehber-dizin.js?v=18"></script>
 <footer><p>HungerMan geliştirme aşamasındadır. Tuşlar, tarifler ve kurallar oyunun güncel sürümüne göredir.</p></footer>
-<script src="kor.js?v=18"></script>
-<script src="rehber.js?v=18"></script>
+<script src="kor.js?v=20"></script>
+<script src="rehber.js?v=20"></script>
+<script src="arama.js?v=20"></script>
 </body>
 </html>
