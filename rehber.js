@@ -12,24 +12,27 @@
   const bolumler = $('.bolumler');
   if (bolumler) {
     const dar = matchMedia('(max-width: 1000px)'), ayar = () => { bolumler.open = !dar.matches; }; ayar(); dar.addEventListener('change', ayar);
-    const bag = new Map($$('.bolumler ul a').map(a => [a.hash.slice(1), a])), bas = $$($('.kitap') ? '.grup h3[id]' : '.govde h2[id]');
+    const bag = new Map($$('.bolumler ul a, .canlilarim .bolumler a[href^="#"]').map(a => [a.hash.slice(1), a])), bas = $$($('.kitap') ? '.grup h3[id], .canlilarim h2[id]' : '.govde h2[id]');
     bolumler.addEventListener('click', o => { if (dar.matches && o.target.closest('a')) bolumler.open = false; });
     if (!$('.kitap')) try { localStorage.setItem('rehberSon', location.pathname.split('/').pop()); } catch { }
     const bak = () => { let s = null; for (const h of bas) if (h.offsetParent && h.getBoundingClientRect().top < innerHeight * .35) s = h; bag.forEach((a, id) => { const su = !!s && id === s.id; if (su !== a.classList.contains('simdi')) a.classList.toggle('simdi', su); }); $$('.bolumler li.cilt').forEach(l => l.classList.toggle('acik', !!l.querySelector('.simdi'))); };
     let bekler = false;
     addEventListener('scroll', () => { if (!bekler) { bekler = true; requestAnimationFrame(() => { bekler = false; bak(); }); } }, { passive: true }); bak();
   }
-  // Tarif Kitabı: ürün adına ya da malzemesine göre süzme
+  // Sondaki k yumuşayabilir: "örümcek" yazan "Mağara Örümceği"ni de bulur
+  const uyar = (m, q) => m.includes(q) || (q.endsWith('k') && m.includes(q.slice(0, -1) + 'g'));
+  // Tarif Kitabı ve Canlılar: ada, malzemeye, yere ya da ganimete göre süzme
   const suz = $('#suz');
   if (suz) {
     $('.bolumler').classList.add('js');
     const sade = s => s.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, h => 'cgiosuaiu'['çğıöşüâîû'.indexOf(h)]);
-    const kayit = $$('.kitap .tarif > li').map(l => ({ l, ad: ' ' + sade(l.querySelector('b').firstChild.textContent.trim()), malzeme: [...l.querySelectorAll('p > *')].map(a => ' ' + sade(a.textContent.replace(/^\d+ /, ''))).join('|') }));
+    const kayit = $$('.kitap .tarif > li').map(l => ({ l, ad: ' ' + sade(l.querySelector('b').firstChild.textContent.trim()), malzeme: [...l.querySelectorAll('p > *')].map(a => ' ' + sade(a.textContent.replace(/^\d+ /, ''))).join('|'), yer: ' ' + sade(l.querySelector('small').textContent), ver: [...l.querySelectorAll('.ver > :not(i)')].map(a => ' ' + sade(a.textContent.replace('bazen ', ''))).join('|') }));
+    const defter = !!$('.canlilarim'), YOK = defter ? { ad: 'Bu adda bir canlı yok. Yer ya da eşya adıysa yanındaki seçeneği değiştirin.', yer: 'Burada yaşayan bir canlı bulunamadı.', ver: 'Bunu bırakan bir canlı yok.' } : { ad: 'Bu adda bir ürün yok. Malzeme adıysa "Malzemesi" seçin.', malzeme: 'Bu malzemeyle yapılan bir şey yok.' };
     const suzgec = () => {
       const q = sade(suz.value.trim()), yer = $('[name=nerede]:checked').value; let n = 0;
-      for (const k of kayit) { k.l.hidden = q.length > 1 && !k[yer].includes(' ' + q); if (!k.l.hidden) n++; }
+      for (const k of kayit) { k.l.hidden = q.length > 1 && !uyar(k[yer], ' ' + q); if (!k.l.hidden) n++; }
       $$('.grup').forEach(g => { g.hidden = !g.querySelector('li:not([hidden])'); }); $$('section.cilt').forEach(c => { c.hidden = !c.querySelector('.grup:not([hidden])'); });
-      $('.kac').textContent = q.length < 2 ? '' : n ? `${n} ürün bulundu.` : yer === 'ad' ? 'Bu adda bir ürün yok. Malzeme adıysa "Malzemesi" seçin.' : 'Bu malzemeyle yapılan bir şey yok.';
+      $('.kac').textContent = q.length < 2 ? '' : n ? `${n} ${defter ? 'canlı' : 'ürün'} bulundu.` : YOK[yer];
       dispatchEvent(new Event('scroll'));
     };
     const basa = () => { const f = $('.suz'), y = f.parentElement.getBoundingClientRect().top; if (y < 0) scrollTo({ top: scrollY + y - 50, behavior: 'instant' }); };
@@ -50,7 +53,7 @@
     const hazir = DIZIN.map(d => [sade(d[2]), d]);
     const bul = () => {
       const q = sade(ara.value.trim()); liste.replaceChildren(); if (q.length < 2) return;
-      const s = hazir.filter(([m]) => m.includes(q)).map(([m, d]) => [(m === q ? -1 : m.startsWith(q) ? 0 : (' ' + m).includes(' ' + q) ? 1 : 2) + (d[3] ? .5 : 0), d]).sort((a, b) => a[0] - b[0]).slice(0, 12);
+      const s = hazir.filter(([m]) => uyar(m, q)).map(([m, d]) => [(m === q ? -1 : m.startsWith(q) ? 0 : (' ' + m).includes(' ' + q) ? 1 : 2) + (d[3] ? .5 : 0), d]).sort((a, b) => a[0] - b[0]).slice(0, 12);
       if (!s.length) { const l = document.createElement('li'), p = document.createElement('p'); p.textContent = 'Rehberde böyle bir şey yok. Daha kısa yazmayı deneyin.'; l.append(p); liste.append(l); return; }
       for (const [, d] of s) {
         const l = document.createElement('li'), a = document.createElement('a'), k = document.createElement('small');

@@ -18,6 +18,8 @@ const HAREKET = (() => {
     zombi: { kol: [1.15, .75, 0, .04], egim: -.08, bas: -.1, yat: .16 },
     donmuszombi: { kol: [.9, 1.2, .02, 0], egim: -.08, bas: -.08, yat: -.14 },
     mumya: { kol: [1.2, .5, 0, .05], egim: -.06, bas: -.06, yat: .1 },
+    bogulmus: { kol: [.95, 1.2, 0, .05], egim: -.08, bas: -.04, yat: .12 }, yosunluzombi: { kol: [1.2, .85, .03, 0], egim: -.08, bas: -.1, yat: -.12 }, kulzombi: { kol: [.7, 1.2, .04, 0], egim: -.1, bas: -.06, yat: .1 },
+    buziskelet: { kol: [.15, .55, .05, .02] }, coliskelet: { kol: [.1, .5, .06, .02] }, kuliskelet: { kol: [.15, .6, .05, .02] },
     kurtadam: { kol: [.45, .3, .16, .16], egim: -.22, bas: .2 },
     haydut: { kol: [.5, .1, .08, .14] }, iskelet: { kol: [.15, .55, .05, .02], bas: -.02 }, korsovalye: { kol: [.45, .12, .08, .1] }, mantaradam: { kol: [.1, .1, .16, .16] },
     koylu_balikci: { kol: [.5, .12, .02, .05] }, koylu_ciftci: { kol: [.3, .08, .03, .05] },
@@ -62,12 +64,13 @@ const HAREKET = (() => {
       c.kafa.r[1] += y; c.kafa.r[0] += x - (o.egim || 0); c.kafa.r[2] += (o.yat || 0) + (c.ad === 'kurt' || c.ad === 'tilki' ? yum(S(a * .33) * 3 - 2) * .22 : 0);
     }
     c.kulak.forEach((e, i) => { const k = Math.max(0, S(a * 1.1 + i * 2.3) * 9 - 8); e.r[2] += k * .35 * yan(e); e.r[0] -= k * .2; });
-    if (c.kuyruk) { c.kuyruk.r[0] += -.12 + S(a * 2.1) * .05; c.kuyruk.r[1] += S(a * 2.6) * (c.ad === 'kurt' || c.ad === 'tilki' || c.ad === 'kedi_0' ? .3 : .12); }
+    if (c.kuyruk) { c.kuyruk.r[0] += -.12 + S(a * 2.1) * .05; c.kuyruk.r[1] += S(a * 2.6) * (c.ad === 'kurt' || c.ad === 'tilki' || c.ad === 'kedi_0' || c.ad === 'kopek' ? .3 : .12); }
     if (c.donen) { c.donen.r[1] += a * 2.6; c.donen.p[1] += S(a * 4) * .05; }
     // Kanatlar: konmuş kuşlar kapalı tutar, yarasa sürekli çırpar
     if (c.kanat.length >= 2) {
       const [k0, k1] = c.kanat;
       if (c.ad === 'yarasa') { const f = S(a * 13) * .75 + .1; k0.r[2] += f * -1; k1.r[2] += f; c.kok.p[1] += .75 + S(a * 2.1) * .1 - S(a * 13) * .04; c.kok.p[0] += S(a * .8) * .06; c.kok.r[0] = -.15; }
+      else if (c.ad === 'ari') { const f = S(a * 46) * .6; k0.r[2] -= f; k1.r[2] += f; c.kok.p[1] += .55 + S(a * 2.4) * .07; c.kok.p[0] += S(a * .9) * .08; }
       else { const f = c.ad === 'penguen' || c.ad === 'fok' ? .1 + sin01(a * 1.7) * .07 : Math.max(0, S(a * .6) * 14 - 13.2) * (.5 + S(a * 26) * .5); k0.r[2] += yan(k0) * f; k1.r[2] += yan(k1) * f; }
     }
     if (c.ad === 'gazkesesi') { const z = S(a * 1.8) * .04; c.kok.p[1] += .7 + S(a * 1.2) * .1; if (c.govde) c.govde.s = [1 + z, 1 + z * .7, 1 + z]; }
@@ -77,7 +80,7 @@ const HAREKET = (() => {
     if (c.esya) c.esya.r[0] = o.dik ? o.dik - K[1].r[0] - c.kok.r[0] : o.bagli;
     if ((c.ad === 'karga') && K.length === 0) c.kanat.forEach(e => { e.r[0] -= 1.2; });
   }
-  const OTCUL = new Set(['geyik', 'koyun', 'keci', 'manda', 'at_0', 'lama', 'deve', 'panda', 'tavuk']);
+  const OTCUL = new Set(['geyik', 'koyun', 'keci', 'manda', 'at_0', 'lama', 'deve', 'panda', 'tavuk', 'inek', 'esek', 'kaz', 'hindi', 'kaplumbaga']);
 
   // ---------- Bossların saldırı gösterileri: her biri oyundaki imza hareketinden ----------
   const EYLEM = {
