@@ -69,8 +69,8 @@ const HAREKET = (() => {
     // Kanatlar: konmuş kuşlar kapalı tutar, yarasa sürekli çırpar
     if (c.kanat.length >= 2) {
       const [k0, k1] = c.kanat;
-      if (c.ad === 'yarasa') { const f = S(a * 13) * .75 + .1; k0.r[2] += f * -1; k1.r[2] += f; c.kok.p[1] += .75 + S(a * 2.1) * .1 - S(a * 13) * .04; c.kok.p[0] += S(a * .8) * .06; c.kok.r[0] = -.15; }
-      else if (c.ad === 'ari') { const f = S(a * 46) * .6; k0.r[2] -= f; k1.r[2] += f; c.kok.p[1] += .55 + S(a * 2.4) * .07; c.kok.p[0] += S(a * .9) * .08; }
+      if (c.ad === 'yarasa') { const f = S(a * 13) * .75 + .1; k0.r[2] += f * -1; k1.r[2] += f; c.kok.p[1] += .75 + S(a * 2.1) * .1 - S(a * 13) * .04; c.kok.r[0] = -.15; }
+      else if (c.ad === 'ari') { const f = S(a * 46) * .6; k0.r[2] -= f; k1.r[2] += f; c.kok.p[1] += .55 + S(a * 2.4) * .07; }
       else { const f = c.ad === 'penguen' || c.ad === 'fok' ? .1 + sin01(a * 1.7) * .07 : Math.max(0, S(a * .6) * 14 - 13.2) * (.5 + S(a * 26) * .5); k0.r[2] += yan(k0) * f; k1.r[2] += yan(k1) * f; }
     }
     if (c.ad === 'gazkesesi') { const z = S(a * 1.8) * .04; c.kok.p[1] += .7 + S(a * 1.2) * .1; if (c.govde) c.govde.s = [1 + z, 1 + z * .7, 1 + z]; }
