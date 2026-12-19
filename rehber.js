@@ -1,12 +1,44 @@
-// HungerMan web sitesi, rehber sayfası: ilk günün saati, mağara meşalesi ve tuş çizimi
+// HungerMan web sitesi, rehber sayfaları: bölüm menüsü, arama, ilk günün saati, mağara meşalesi ve tuş çizimi
 'use strict';
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const ust = $('.ust'), menu = $('.menu');
   menu.onclick = () => menu.setAttribute('aria-expanded', ust.classList.toggle('acik'));
-  mesaleTut($$('.rmagara .kat'), matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const katlar = $$('.rmagara .kat');
+  if (katlar.length) mesaleTut(katlar, matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+  // Bölüm menüsü: dar ekranda kapalı durur, okunan başlık işaretlenir
+  const bolumler = $('.bolumler');
+  if (bolumler) {
+    const dar = matchMedia('(max-width: 1000px)'), ayar = () => { bolumler.open = !dar.matches; }; ayar(); dar.addEventListener('change', ayar);
+    const bag = new Map($$('.bolumler ul a').map(a => [a.hash.slice(1), a])), bas = $$('.govde h2[id]');
+    bag.forEach(a => a.addEventListener('click', () => { if (dar.matches) bolumler.open = false; }));
+    const bak = () => { let s = null; for (const h of bas) if (h.getBoundingClientRect().top < innerHeight * .35) s = h; bag.forEach((a, id) => a.classList.toggle('simdi', !!s && id === s.id)); };
+    let bekler = false;
+    addEventListener('scroll', () => { if (!bekler) { bekler = true; requestAnimationFrame(() => { bekler = false; bak(); }); } }, { passive: true }); bak();
+  }
+  // Dar ekranda tablo satırları alt alta dizilir: sütun adı hücrenin önüne yazılır
+  $$('.govde table').forEach(t => { const ad = [...t.querySelectorAll('th')].map(h => h.textContent.replace('?', '')); t.querySelectorAll('tr').forEach(r => [...r.querySelectorAll('td')].forEach((d, i) => { if (i) d.dataset.b = ad[i]; })); });
+
+  // Arama: başlıklar ve tarifler (rehber-dizin.js)
+  const ara = $('#ara');
+  if (ara && typeof DIZIN !== 'undefined') {
+    const liste = $('.bulunan'), sade = s => s.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, h => 'cgiosuaiu'['çğıöşüâîû'.indexOf(h)]);
+    const hazir = DIZIN.map(d => [sade(d[2]), d]);
+    const bul = () => {
+      const q = sade(ara.value.trim()); liste.replaceChildren(); if (q.length < 2) return;
+      const s = hazir.filter(([m]) => m.includes(q)).map(([m, d]) => [(m.startsWith(q) ? 0 : (' ' + m).includes(' ' + q) ? 1 : 2) + d[3] * .5, d]).sort((a, b) => a[0] - b[0]).slice(0, 12);
+      if (!s.length) { const l = document.createElement('li'), p = document.createElement('p'); p.textContent = 'Rehberde böyle bir şey yok. Daha kısa yazmayı deneyin.'; l.append(p); liste.append(l); return; }
+      for (const [, d] of s) {
+        const l = document.createElement('li'), a = document.createElement('a'), k = document.createElement('small');
+        a.href = BOLUM[d[0]][0] + (d[1] ? '#' + d[1] : ''); a.textContent = d[2]; k.textContent = (d[3] ? 'Tarif, ' : '') + BOLUM[d[0]][1]; a.append(k); l.append(a); liste.append(l);
+      }
+    };
+    ara.oninput = bul; bul();
+    ara.onkeydown = o => { if (o.key === 'Escape') { ara.value = ''; bul(); } else if (o.key === 'Enter') liste.querySelector('a')?.click(); };
+  }
   // İlk gün: okunan adımın saati ve gökyüzü pencerede görünür
+  if ($('.ilkgun')) {
   const adimlar = $$('.adimlar li'), kareler = $$('.pencere img'), vakit = $('.vakit');
   let bekler = false;
   function gunBak() {
@@ -21,7 +53,9 @@
   }
   const iste = () => { if (!bekler) { bekler = true; requestAnimationFrame(gunBak); } };
   addEventListener('scroll', iste, { passive: true }); addEventListener('resize', iste); gunBak();
+  }
 
+  if (!$('.klavye')) return;
   // Klavye: [kod, yazı, genişlik]; oyunda kullanılan tuşlar parlak görünür
   const harf = s => [...s].map(h => ['Key' + h, h]);
   const SIRA = [
