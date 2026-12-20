@@ -77,8 +77,22 @@ const HAREKET = (() => {
     if (c.ad === 'korruhu') c.kok.p[1] += .22 + S(a * 1.6) * .08;
     if (c.ad === 'magmasumuk' || c.ad === 'buzsumuk') { const z = S(a * 2.4) * .05; c.kok.s = [1 - z * .6, 1 + z, 1 - z * .6]; }
     if (c.eylem) eylem(c, t);
+    if (c.kilic && c.onkol.length === 2) sovalye(c, a, sal);
     if (c.esya) c.esya.r[0] = o.dik ? o.dik - K[1].r[0] - c.kok.r[0] : o.bagli;
     if ((c.ad === 'karga') && K.length === 0) c.kanat.forEach(e => { e.r[0] -= 1.2; });
+  }
+  // Kor Şövalyesi (VarliklarSovalye.cs): dirseği bükük nöbetçi duruşu, dizden bükülen ağır adımlar; basan ayak yere değer
+  function sovalye(c, a, sal) {
+    const UST = .36, ALT = .39, g = c.adim, B = c.bacak, K = c.kol; let derin = 0;
+    for (let i = 0; i < 2; i++) {
+      const f = c.faz + i * Math.PI, kalk = Math.max(0, Math.cos(f)) * Math.min(1, g * 4), ust = g * S(f) + kalk * (.1 + g * .3), diz = -(.05 + kalk * (.3 + g * 1.15));
+      B[i].r[0] = ust; B[i].r[2] = 0; c.baldir[i].r[0] = diz; const b = ust + diz, k = Math.cos(b) * ALT, s = S(b);
+      derin = Math.max(derin, Math.cos(ust) * UST + Math.max(k - s * .22, k + s * .1));
+    }
+    c.kok.p[1] += derin - (UST + ALT);
+    const n = S(a * 1.6) * .02;
+    K[0].r[0] = .04 - sal * .75 + n; K[0].r[2] = -.07; c.onkol[0].r[0] = .28 + g * .35 + Math.max(0, -sal) * .5;
+    K[1].r[0] = -.08 + sal * .16 + n; K[1].r[2] = .09; c.onkol[1].r[0] = 1.2; c.kilic.r[0] = 1.22 - 1.12 - sal * .1;
   }
   const OTCUL = new Set(['geyik', 'koyun', 'keci', 'manda', 'at_0', 'lama', 'deve', 'panda', 'tavuk', 'inek', 'esek', 'kaz', 'hindi', 'kaplumbaga']);
 

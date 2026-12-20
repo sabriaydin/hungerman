@@ -44,12 +44,12 @@
     for (const [ad, yer, x, y, n] of V.malzeme) ekle('malzeme', ad, n, yer, '', { x, y });
     for (const [ad, yer, resim, nerede, huy, ver] of V.canli) ekle('canli', ad, huy, yer, ver + ' ' + nerede, { resim, ust: nerede });
     for (const [t, is, yer] of V.tus) ekle('tus', is, '', yer, t, { tus: t });
-    for (const [ad, s, c, metin] of V.metin) { const sy = V.sayfa[s]; ekle('metin', ad, metin, sy[0] + (c ? '#' + c : ''), '', { ust: c ? sy[1] : '' }); }
+    for (const [ad, s, c, metin, soz = ''] of V.metin) { const sy = V.sayfa[s]; ekle('metin', ad, metin, sy[0] + (c ? '#' + c : ''), soz, { ust: c ? sy[1] : '', a: kelimeler(ad + ' ' + soz) }); }
     return k;
   }
 
   // ---- Eşleşme ----
-  const BOS = new Set('nasil yapilir yapilisi yapimi yapmak yapilan nerede nerde nereden nedir ne tarif tarifi tarifleri icin ile mi mu ve bir bulunur bulurum bulunan cikar elde edilir hangi oyunda kullanilir gidilir yarar ise'.split(' '));
+  const BOS = new Set('neden niye nicin nasil yapilir yapilisi yapimi yapmak yapilan nerede nerde nereden nedir ne tarif tarifi tarifleri icin ile mi mu ve bir bulunur bulurum bulunan cikar elde edilir hangi oyunda kullanilir gidilir yarar ise'.split(' '));
   const ES = { craft: 'uretim', crafting: 'uretim', uretmek: 'uretim', multiplayer: 'birlikte', coop: 'birlikte', online: 'birlikte', para: 'sikke', gemi: 'yelkenli', tekne: 'sandal', kayik: 'sandal', migfer: 'kask', koordinat: 'f3', yukseklik: 'f3', enchant: 'buyu', potion: 'iksir', emote: 'hareketi', screenshot: 'goruntusu', download: 'indirme', indir: 'indirme', stamina: 'yorulmak', dayaniklilik: 'yorulmak', ates: 'kamp', gogus: 'gogusluk', dogma: 'yatak', spawn: 'yatak' };
   const EK = /^(l[ae]r)?(i?m|i?n|i?miz|iniz)?([yns]?[iu]|y?[ae]|n[ae]|n?[iu]n|n?[dt][ae]n?|y?l[ae]|l[iu]k?|s[iu]z)?$/;
   // Yazılan kelime sözlükteki kelimenin ekli biçimi mi: "yatağı" -> "yatak", "demirden" -> "demir"
@@ -58,7 +58,7 @@
   function coz(t) {
     const var1 = { t, kok: [] }, dogru = [...sozluk.keys()].some(w => w.startsWith(t));
     for (const w of sozluk.keys()) if ((w.length > 3 || !dogru) && ekli(t, w)) var1.kok.push(w);
-    if (ES[t]) var1.kok.push(ES[t]);
+    if (ES[t]) var1.es = ES[t], var1.kok.push(ES[t]);
     if (t.endsWith('k') && t.length > 3) var1.yumusak = t.slice(0, -1) + 'g';   // "örümcek" -> "örümceği"
     if (dogru || var1.kok.length || t.length < 4) return var1;
     // Sözlükte yalnız başka bir eki varsa ortak kök aranır: "arkadaşlarımla" -> "arkadaşınız"
@@ -67,11 +67,11 @@
     return bulunan ? { t: bulunan, kok: [], duzelt: sozluk.get(bulunan) } : var1;
   }
   // Kelime puanı: tam kelime, başlangıç, kök, içinde geçen
-  const puan = (q, l) => { let s = 0; for (const w of l) { if (w === q.t) return 10; if (s < 7 && w.startsWith(q.t) && (q.t.length > 2 || w.length < 4)) s = 7; else if (s < 7 && q.yumusak && w.startsWith(q.yumusak)) s = 7; else if (s < 6 && q.kok.includes(w)) s = 6; else if (s < 2 && q.t.length > 3 && w.includes(q.t)) s = 2; } return s; };
+  const puan = (q, l) => { let s = 0; for (const w of l) { if (w === q.t) return 10; if (q.es && w.startsWith(q.es)) s = 9; if (s < 7 && w.startsWith(q.t) && (q.t.length > 2 || w.length < 4)) s = 7; else if (s < 7 && q.yumusak && w.startsWith(q.yumusak)) s = 7; else if (s < 6 && q.kok.includes(w)) s = 6; else if (s < 2 && q.t.length > 3 && w.includes(q.t)) s = 2; } return s; };
 
   const GRUP = { tarif: 'Tarifler', malzeme: 'Malzemeler', canli: 'Canlılar ve bosslar', metin: 'Rehber ve sayfalar', tus: 'Tuşlar', ile: 'Bu malzemeyle yapılanlar' };
   const ONERI = ['Yatak', 'Meşale', 'Demir', 'Su', 'Kanlı Ay', 'Baklava', 'Gaz Ölçer', 'Liman', 'Harita tuşu'];
-  const KISA = [['Tarif Kitabı', 'tarif-kitabi.html'], ['Bütün canlılar', 'canlilar.html'], ['İlk gün', 'rehber-ilk-gun.html'], ['Liman haritası', 'rehber-koyler.html#liman-haritasi'], ['Tuşlar', 'rehber-birlikte.html#tuslar']];
+  const KISA = [['Neden olmuyor?', 'sorular.html'], ['Tarif Kitabı', 'tarif-kitabi.html'], ['Bütün canlılar', 'canlilar.html'], ['İlk gün', 'rehber-ilk-gun.html'], ['Liman haritası', 'rehber-koyler.html#liman-haritasi'], ['Tuşlar', 'rehber-birlikte.html#tuslar']];
   const SUZ = { tarif: 'Tarifler', malzeme: 'Malzemeler', canli: 'Canlılar', metin: 'Rehber', tus: 'Tuşlar' };
   let acik = new Set(), sonSorgu = '', secili = '';
 

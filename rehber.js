@@ -9,12 +9,17 @@
   const bolumler = $('.bolumler');
   if (bolumler) {
     const dar = matchMedia('(max-width: 1000px)'), ayar = () => { bolumler.open = !dar.matches; }; ayar(); dar.addEventListener('change', ayar);
-    const bag = new Map($$('.bolumler ul a, .canlilarim .bolumler a[href^="#"]').map(a => [a.hash.slice(1), a])), bas = $$($('.kitap') ? '.grup h3[id], .canlilarim h2[id]' : '.govde h2[id]');
+    const bag = new Map($$('.bolumler ul a, .canlilarim .bolumler a[href^="#"], .sorum .bolumler a[href^="#"]').map(a => [a.hash.slice(1), a])), bas = $$($('.kitap') ? '.grup h3[id], .canlilarim h2[id]' : '.govde h2[id]');
     bolumler.addEventListener('click', o => { if (dar.matches && o.target.closest('a')) bolumler.open = false; });
-    if (!$('.kitap')) try { localStorage.setItem('rehberSon', location.pathname.split('/').pop()); } catch { }
+    if (/\/rehber-/.test(location.pathname)) try { localStorage.setItem('rehberSon', location.pathname.split('/').pop()); } catch { }
     const bak = () => { let s = null; for (const h of bas) if (h.offsetParent && h.getBoundingClientRect().top < innerHeight * .35) s = h; bag.forEach((a, id) => { const su = !!s && id === s.id; if (su !== a.classList.contains('simdi')) a.classList.toggle('simdi', su); }); $$('.bolumler li.cilt').forEach(l => l.classList.toggle('acik', !!l.querySelector('.simdi'))); };
     let bekler = false;
     addEventListener('scroll', () => { if (!bekler) { bekler = true; requestAnimationFrame(() => { bekler = false; bak(); }); } }, { passive: true }); bak();
+  }
+  // Neden olmuyor: bağlantıyla gelinen soru açık durur
+  if ($('.sorum')) {
+    const ac = () => { const s = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (s && s.matches('.sorular details')) { s.open = true; s.scrollIntoView({ behavior: 'instant' }); } };
+    addEventListener('hashchange', ac); ac(); addEventListener('load', ac);
   }
   // Liman haritası: işaret ile listedeki yer birlikte vurgulanır
   const lh = $('.lharita');
@@ -55,6 +60,20 @@
   // İçindekiler: en son okunan bölüme dönüş
   const surdur = $('.surdur');
   if (surdur) { let s = null; try { s = localStorage.getItem('rehberSon'); } catch { } const b = s && $$('.icindekiler a').find(a => a.getAttribute('href') === s); if (b) { surdur.href = s; surdur.textContent = 'Kaldığınız bölüm: ' + b.querySelector('h2').textContent; surdur.hidden = false; } }
+  // Sonuna kadar okunan bölümler: içindekilerde işaretlenir
+  const okunan = () => { try { const o = JSON.parse(localStorage.getItem('rehberOkunan')); return Array.isArray(o) ? o : []; } catch { return []; } };
+  const gecis = $('.gecis'), bu = location.pathname.split('/').pop();
+  if (gecis && /^rehber-/.test(bu)) new IntersectionObserver((e, g) => {
+    if (!e.some(x => x.isIntersecting) || scrollY < innerHeight) return;
+    const o = okunan(); if (!o.includes(bu)) try { localStorage.setItem('rehberOkunan', JSON.stringify([...o, bu])); } catch { }
+    g.disconnect();
+  }).observe(gecis);
+  const ilerleme = $('.ilerleme');
+  if (ilerleme) {
+    const o = okunan(), hep = $$('.icindekiler a'), bit = hep.filter(a => o.includes(a.getAttribute('href')));
+    bit.forEach(a => { a.classList.add('okundu'); const s = document.createElement('span'); s.className = 'okundu'; s.textContent = 'Okundu'; a.querySelector('h2').after(s); });
+    if (bit.length) { ilerleme.textContent = bit.length === hep.length ? 'Rehberin tamamını okudunuz.' : `${hep.length} bölümün ${bit.length} tanesini okudunuz.`; ilerleme.hidden = false; }
+  }
   // İlk gün: okunan adımın saati ve gökyüzü pencerede görünür
   if ($('.ilkgun')) {
   const adimlar = $$('.adimlar li'), kareler = $$('.pencere img'), vakit = $('.vakit');

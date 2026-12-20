@@ -105,7 +105,7 @@ const HM = (() => {
       this.e.forEach(q => { q.p = [...q.p0]; q.r = [...q.r0]; q.s = [...q.s0]; });
       const al = k => this.e.find(q => q.ad === k), dizi = k => { const l = []; for (let i = 0; al(k + i); i++) l.push(al(k + i)); return l; };
       this.kok = this.e[0]; for (const k of ['govde', 'kafa', 'kuyruk', 'donen', 'esya']) this[k] = al(k);
-      this.bacak = dizi('bacak'); this.kol = dizi('kol'); this.kanat = dizi('kanat'); this.kulak = dizi('kulak');
+      this.bacak = dizi('bacak'); this.baldir = dizi('baldir'); this.onkol = dizi('onkol'); this.kilic = al('kilic'); this.kol = dizi('kol'); this.kanat = dizi('kanat'); this.kulak = dizi('kulak');
       this.faz = this.no; this.adim = 0; this.K = this.e.map(() => BIRIM); this.vur = 0;
       this.v16 = new Int16Array(veri.vb);
     }
