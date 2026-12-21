@@ -74,14 +74,15 @@
   const SICAK = { gunes: [2.7, 2.2, 1.6], ust: [.5, .56, .74], alt: [.42, .32, .24] };
 
   // ---------- Bosslar ----------
+  // Kolaydan zora sıralıdır
   const BOSSLAR = [
     { ad: 'Firavun', g: 'firavun', yaw: -.5, yer: 'Çöl Tapınağı', is: '#7a5512', zemin: 'kum', y: 'Kumların altındaki tapınakta, kilitli Firavun Sandığı’nın başında bekler.' },
     { ad: 'Buz Büyücüsü', g: 'buzbuyucu', yaw: -.5, yer: 'Buzul Kulesi', is: '#1d5577', zemin: 'kar', y: 'Donmuş ormanın ortasındaki kulenin sahibidir. Kuleye varmadan önce soğuğu yenmeniz gerekir.' },
     { ad: 'Haydut Reisi', g: 'reis', yaw: -.45, yer: 'Haydut Kampı', is: '#7c1f17', zemin: 'toprak', y: 'Çitlerle çevrili kampını adamlarıyla birlikte korur. Yalnız gelen yolcuyu sever.' },
     { ad: 'Taş Muhafız', g: 'muhafiz', yer: 'Bekçi salonu', is: '#12605a', zemin: 'tas', parla: 1.8, y: 'Sütunlu bir salonda hareketsiz bir heykel sanılır. Ta ki arkasındaki mühürlü geçide yürüyene dek.' },
+    { ad: 'Kül Devi', g: 'kuldev', yer: 'Lanetli Ada', is: '#8a3208', zemin: 'lav', parla: 1.8, y: 'Okyanusun ortasındaki kadim geçidin bekçisidir. Geçidin ardında Yeraltı Diyarı vardır.' },
     { ad: 'Mağara Bekçisi', g: 'magarabekci', yer: 'Bekçi salonu', is: '#4a2478', zemin: 'derin', parla: 1.6, y: 'Derinliğe inen yolu tutar. Göğsünde bir şey atıyor. Onu alan geçer.' },
     { ad: 'Dip Hükümdarı', g: 'diphukumdari', yeni: 1, yaw: -.45, yer: 'Derinlik tahtı', is: '#1d3f4a', zemin: 'obsidyen', parla: 1.4, y: 'En dipteki tahtın sahibidir. Gölgeye karışır, yanınızda belirir ve çığlığıyla tavanı başınıza indirir.' },
-    { ad: 'Kül Devi', g: 'kuldev', yer: 'Lanetli Ada', is: '#8a3208', zemin: 'lav', parla: 1.8, y: 'Okyanusun ortasındaki kadim geçidin bekçisidir. Geçidin ardında Yeraltı Diyarı vardır.' },
   ];
   const bosB = $('.boss'), bV = new Vitrin($('.boss .figur'), { pay: .55, yaw: .5, isik: { ...SICAK, fov: .38 } });
   function bossSec(n) {
@@ -91,75 +92,76 @@
   const bD = dugmeler($('.secim'), BOSSLAR, bossSec), vur = $('#saldir'); vur.onclick = () => bV.saldir(); if (az || !bV.s) vur.hidden = true;
 
   // ---------- Canlılar ----------
+  // Gruplar ve içindekiler kolaydan zora / tehlikeliye doğru sıralıdır
   const CANLILAR = {
-    Mağara: [
-      { ad: 'Yarasa', g: 'yarasa', zemin: 'tas', ucar: .9, yer: 'Mağaralar', y: 'Tek başına önemsizdir. Tek başına gezmez.' },
-      { ad: 'Mağara Sıçanı', g: 'magarasicani', yeni: 1, zemin: 'tas', yer: 'Sığ mağaralar', y: 'Sizinle işi yok, çantanızdaki ekmekle var. Kapar ve kaçar.' },
-      { ad: 'Kaya Kabuklusu', g: 'kayakabuklu', yeni: 1, zemin: 'tas', yer: 'Mağara tabanı', y: 'Kapalıyken sıradan bir kayadır. Yanından geçene kadar.' },
-      { ad: 'Sarkıt Avcısı', g: 'sarkitavcisi', yeni: 1, zemin: 'tas', yer: 'Sarkıtlı tavanlar', y: 'Tavanda asılı bekler. Dökülen ince tozu fark ederseniz altından geçmezsiniz.' },
-      { ad: 'Kör Sürüngen', g: 'korsurungen', zemin: 'derin', yer: 'Derin mağara', y: 'Görmez ama duyar. Yanından geçerken yavaş yürüyün.' },
-      { ad: 'Mantar Adam', g: 'mantaradam', zemin: 'derin', yer: 'Mantar odaları', y: 'Kendi hâlinde yaşar. Vurmadığınız sürece öyle kalır.' },
-      { ad: 'Kristal Böceği', g: 'kristalbocek', zemin: 'derin', parla: .25, yer: 'Kristal cepleri', y: 'Sırtında ametist taşır ve bunu bildiğinden hep kaçar.' },
-      { ad: 'Buz Balçığı', g: 'buzsumuk', zemin: 'buz', yer: 'Buz mağaraları', y: 'Tatlı bir yüzü var. Zıplayıp üstünüze düşene kadar.' },
-      { ad: 'İz Süren', g: 'izsuren', yeni: 1, zemin: 'derin', yer: 'Derinlik', y: 'Işığınızın kıyısında durur ve sizi izler. Meşaleniz sönerse izlemeyi bırakır.' },
-      { ad: 'Gaz Kesesi', g: 'gazkesesi', yeni: 1, zemin: 'derin', parla: .4, ucar: .7, yer: 'Gazlı odalar', y: 'Ağır ağır süzülür ve yanınıza gelince patlar. Elinizde meşale varsa beklemez.' },
-      { ad: 'Magma Semenderi', g: 'magmasemender', yeni: 1, zemin: 'lav', parla: 1.6, yer: 'Lav gölleri', y: 'Lavda yüzer, kıyıda sizi bekler.' },
-    ],
-    Yaban: [
-      { ad: 'Tavşan', g: 'tavsan', zemin: 'cimen', yer: 'Çayır, orman ve çöl', y: 'Küçük, hızlı ve hep tetikte. İlk gününüzün olası akşam yemeği.' },
-      { ad: 'Geyik', g: 'geyik', zemin: 'cimen', yer: 'Orman ve tayga', y: 'Bir dal çıtırtısı yeter. Sonrası iz sürmek.' },
-      { ad: 'Tilki', g: 'tilki', zemin: 'sonbahar', yer: 'Sonbahar ormanı', y: 'Elinizdeki tavuğun kokusunu aldı bile.' },
-      { ad: 'Kurt', g: 'kurt', zemin: 'tayga', yer: 'Tayga ve tundra', y: 'Birini gördüyseniz diğerleri sizi çoktan görmüştür.' },
-      { ad: 'Yaban Domuzu', g: 'yaban', zemin: 'sonbahar', yer: 'Orman ve sık orman', y: 'Evdekine benzer, dişleri hariç.' },
-      { ad: 'Boz Ayı', g: 'ayi', zemin: 'tayga', yer: 'Tayga ve sık orman', y: 'Siz ona dokunmazsanız o da size dokunmaz. Genellikle.' },
-      { ad: 'Kutup Ayısı', g: 'kutupayisi', zemin: 'kar', yer: 'Buzul ve karlı ova', y: 'Kar yığını kıpırdadıysa kar yığını değildir.' },
-      { ad: 'Penguen', g: 'penguen', zemin: 'buz', yer: 'Buzul kıyıları', y: 'Yalpalayan bir kalabalık. Balığınızı saklayın.' },
-      { ad: 'Fok', g: 'fok', zemin: 'buz', yer: 'Karlı kıyılar', y: 'Karada ağırdır. Balık uzatırsanız yanınızdan ayrılmaz.' },
-      { ad: 'Panda', g: 'panda', zemin: 'bambu', yer: 'Bambu ormanı', y: 'Günü bambu yiyerek geçer. Kızdırmayın.' },
-      { ad: 'Papağan', g: 'papagan', zemin: 'bambu', yer: 'Yağmur ve bambu ormanı', y: 'Tohum verirseniz peşinizden gelir.' },
-      { ad: 'Kaplumbağa', g: 'kaplumbaga', zemin: 'kum', yer: 'Kumsal ve mangrov', y: 'Hiçbir yere yetişmeye çalışmıyor.' },
-      { ad: 'Baykuş', g: 'baykus', zemin: 'tayga', yer: 'Geceleri ormanlar', y: 'Geceleri sesini duyarsınız. Onun sizi gördüğü kesindir.' },
-      { ad: 'Karga', g: 'karga', zemin: 'mezar', yer: 'Orman, kıyı ve mezarlık', y: 'Mezarlıktaki ağacın dalından sizi sayar.' },
-    ],
     Çiftlik: [
-      { ad: 'İnek', g: 'inek', zemin: 'cimen', yer: 'Çayır ve ormanlar', y: 'Süt, kaymak, peynir. Mutfağın yarısı ondan çıkar.' },
-      { ad: 'Koyun', g: 'koyun', zemin: 'cimen', yer: 'Çayır ve ormanlar', y: 'Yünü olmadan yatak da olmaz.' },
-      { ad: 'Domuz', g: 'domuz', zemin: 'toprak', yer: 'Çayır ve orman', y: 'Tarladan ne artarsa yer.' },
       { ad: 'Tavuk', g: 'tavuk', zemin: 'cimen', yer: 'Çayır ve ormanlar', y: 'Yüksekten düşse de kanat çırparak yumuşak iner.' },
-      { ad: 'Ördek', g: 'ordek_0', zemin: 'cimen', yer: 'Nehir, göl ve bataklık', y: 'Ürkerse uçar gider. Beslerseniz kalır.' },
-      { ad: 'Kaz', g: 'kaz', zemin: 'cimen', yer: 'Göl kıyıları', y: 'Yumurtası da tüyü de işe yarar.' },
       { ad: 'Hindi', g: 'hindi', zemin: 'sonbahar', yer: 'Çayır ve orman', y: 'Kalabalık sofraların tek başına çözümü.' },
+      { ad: 'Kaz', g: 'kaz', zemin: 'cimen', yer: 'Göl kıyıları', y: 'Yumurtası da tüyü de işe yarar.' },
+      { ad: 'Ördek', g: 'ordek_0', zemin: 'cimen', yer: 'Nehir, göl ve bataklık', y: 'Ürkerse uçar gider. Beslerseniz kalır.' },
+      { ad: 'Koyun', g: 'koyun', zemin: 'cimen', yer: 'Çayır ve ormanlar', y: 'Yünü olmadan yatak da olmaz.' },
+      { ad: 'İnek', g: 'inek', zemin: 'cimen', yer: 'Çayır ve ormanlar', y: 'Süt, kaymak, peynir. Mutfağın yarısı ondan çıkar.' },
+      { ad: 'Domuz', g: 'domuz', zemin: 'toprak', yer: 'Çayır ve orman', y: 'Tarladan ne artarsa yer.' },
       { ad: 'Keçi', g: 'keci', zemin: 'tas', yer: 'Dağlar ve yalıyarlar', y: 'Sizin çıkamadığınız kayaya o çoktan çıkmıştır.' },
       { ad: 'Manda', g: 'manda', zemin: 'cimen', yer: 'Bataklık', y: 'Bataklıkta acele etmeyen tek canlı.' },
-      { ad: 'At', g: 'at_0', zemin: 'cimen', yer: 'Çayır ve bozkır', y: 'Birkaç kez yere yapışacaksınız. Buna değer.' },
+      { ad: 'Deve', g: 'deve', zemin: 'kum', yer: 'Çöl', y: 'Çölün sıcağından etkilenmeyen tek yolcu.' },
       { ad: 'Eşek', g: 'esek', zemin: 'cimen', yer: 'Savan ve bozkır', y: 'Heybeyi takın, yükün yarısını ona bırakın.' },
       { ad: 'Lama', g: 'lama', zemin: 'tas', yer: 'Dağlar ve alp çayırı', y: 'Sırtında desenli örtüsüyle gezer. Canını sıkarsanız tükürür.' },
-      { ad: 'Deve', g: 'deve', zemin: 'kum', yer: 'Çöl', y: 'Çölün sıcağından etkilenmeyen tek yolcu.' },
-      { ad: 'Köpek', g: 'kopek', zemin: 'cimen', yer: 'Evcilleşen kurt', y: 'Dün sürünüzün peşindeydi. Bugün başında bekliyor.' },
       { ad: 'Kedi', g: 'kedi_0', zemin: 'cimen', yer: 'Çayır ve ormanlar', y: 'Balıkla dost olur, ondan sonra sizi izler.' },
+      { ad: 'At', g: 'at_0', zemin: 'cimen', yer: 'Çayır ve bozkır', y: 'Birkaç kez yere yapışacaksınız. Buna değer.' },
       { ad: 'Arı', g: 'ari', zemin: 'cimen', ucar: .6, yer: 'Kovanların çevresi', y: 'Balını almadan önce kovanın altına bir ateş yakın.' },
+      { ad: 'Köpek', g: 'kopek', zemin: 'cimen', yer: 'Evcilleşen kurt', y: 'Dün sürünüzün peşindeydi. Bugün başında bekliyor.' },
+    ],
+    Yaban: [
+      { ad: 'Kaplumbağa', g: 'kaplumbaga', zemin: 'kum', yer: 'Kumsal ve mangrov', y: 'Hiçbir yere yetişmeye çalışmıyor.' },
+      { ad: 'Penguen', g: 'penguen', zemin: 'buz', yer: 'Buzul kıyıları', y: 'Yalpalayan bir kalabalık. Balığınızı saklayın.' },
+      { ad: 'Fok', g: 'fok', zemin: 'buz', yer: 'Karlı kıyılar', y: 'Karada ağırdır. Balık uzatırsanız yanınızdan ayrılmaz.' },
+      { ad: 'Tavşan', g: 'tavsan', zemin: 'cimen', yer: 'Çayır, orman ve çöl', y: 'Küçük, hızlı ve hep tetikte. İlk gününüzün olası akşam yemeği.' },
+      { ad: 'Papağan', g: 'papagan', zemin: 'bambu', yer: 'Yağmur ve bambu ormanı', y: 'Tohum verirseniz peşinizden gelir.' },
+      { ad: 'Karga', g: 'karga', zemin: 'mezar', yer: 'Orman, kıyı ve mezarlık', y: 'Mezarlıktaki ağacın dalından sizi sayar.' },
+      { ad: 'Baykuş', g: 'baykus', zemin: 'tayga', yer: 'Geceleri ormanlar', y: 'Geceleri sesini duyarsınız. Onun sizi gördüğü kesindir.' },
+      { ad: 'Tilki', g: 'tilki', zemin: 'sonbahar', yer: 'Sonbahar ormanı', y: 'Elinizdeki tavuğun kokusunu aldı bile.' },
+      { ad: 'Geyik', g: 'geyik', zemin: 'cimen', yer: 'Orman ve tayga', y: 'Bir dal çıtırtısı yeter. Sonrası iz sürmek.' },
+      { ad: 'Panda', g: 'panda', zemin: 'bambu', yer: 'Bambu ormanı', y: 'Günü bambu yiyerek geçer. Kızdırmayın.' },
+      { ad: 'Yaban Domuzu', g: 'yaban', zemin: 'sonbahar', yer: 'Orman ve sık orman', y: 'Evdekine benzer, dişleri hariç.' },
+      { ad: 'Kurt', g: 'kurt', zemin: 'tayga', yer: 'Tayga ve tundra', y: 'Birini gördüyseniz diğerleri sizi çoktan görmüştür.' },
+      { ad: 'Boz Ayı', g: 'ayi', zemin: 'tayga', yer: 'Tayga ve sık orman', y: 'Siz ona dokunmazsanız o da size dokunmaz. Genellikle.' },
+      { ad: 'Kutup Ayısı', g: 'kutupayisi', zemin: 'kar', yer: 'Buzul ve karlı ova', y: 'Kar yığını kıpırdadıysa kar yığını değildir.' },
     ],
     Gece: [
       { ad: 'Zombi', g: 'zombi', zemin: 'mezar', yer: 'Karanlık çöken her yer', y: 'Yavaştır ama vazgeçmez. Güneşe kadar dayanın.' },
-      { ad: 'Donmuş Zombi', g: 'donmuszombi', zemin: 'kar', yer: 'Karlı bölgeler', y: 'Dokunduğunda bacaklarınız size ait olmaktan çıkar.' },
-      { ad: 'Yosunlu Zombi', g: 'yosunluzombi', zemin: 'bambu', yer: 'Orman ve yağmur ormanı', y: 'Çalı kıpırdadı. Çalıların kolu olmaz.' },
       { ad: 'Boğulmuş Zombi', g: 'bogulmus', zemin: 'kum', yer: 'Derin sular ve bataklık', y: 'Suyun dibinde nefes almaya gerek duymaz.' },
       { ad: 'Mumya', g: 'mumya', zemin: 'kum', yer: 'Çöl', y: 'Kum kıpırdıyor ve karnınız birden acıktı.' },
-      { ad: 'İskelet', g: 'iskelet', zemin: 'mezar', yer: 'Karanlık çöken her yer', y: 'Kemik tıkırtısını duyduysanız ok çoktan yolda.' },
-      { ad: 'Buz İskeleti', g: 'buziskelet', zemin: 'buz', yer: 'Karlı bölgeler', y: 'Oku değdiğinde üşümeniz yeni başlar.' },
-      { ad: 'Çöl İskeleti', g: 'coliskelet', zemin: 'kum', yer: 'Çöl, savan ve bozkır', y: 'Güneş doğdu diye rahatlamayın.' },
-      { ad: 'Kurt Adam', g: 'kurtadam', zemin: 'tayga', yer: 'Dolunayda orman', y: 'Bu gece aya baktınız mı?' },
-      { ad: 'Haydut', g: 'haydut', zemin: 'toprak', yer: 'Haydut kampları', y: 'Selam verirse arkanıza bakın.' },
+      { ad: 'Yosunlu Zombi', g: 'yosunluzombi', zemin: 'bambu', yer: 'Orman ve yağmur ormanı', y: 'Çalı kıpırdadı. Çalıların kolu olmaz.' },
+      { ad: 'Donmuş Zombi', g: 'donmuszombi', zemin: 'kar', yer: 'Karlı bölgeler', y: 'Dokunduğunda bacaklarınız size ait olmaktan çıkar.' },
       { ad: 'Mağara Örümceği', g: 'orumcek', zemin: 'tas', yer: 'Karanlık ve mağaralar', y: 'Duvarınız onu durdurmaz. Çatınız var mı?' },
+      { ad: 'İskelet', g: 'iskelet', zemin: 'mezar', yer: 'Karanlık çöken her yer', y: 'Kemik tıkırtısını duyduysanız ok çoktan yolda.' },
+      { ad: 'Çöl İskeleti', g: 'coliskelet', zemin: 'kum', yer: 'Çöl, savan ve bozkır', y: 'Güneş doğdu diye rahatlamayın.' },
+      { ad: 'Buz İskeleti', g: 'buziskelet', zemin: 'buz', yer: 'Karlı bölgeler', y: 'Oku değdiğinde üşümeniz yeni başlar.' },
+      { ad: 'Haydut', g: 'haydut', zemin: 'toprak', yer: 'Haydut kampları', y: 'Selam verirse arkanıza bakın.' },
+      { ad: 'Kurt Adam', g: 'kurtadam', zemin: 'tayga', yer: 'Dolunayda orman', y: 'Bu gece aya baktınız mı?' },
+    ],
+    Mağara: [
+      { ad: 'Kristal Böceği', g: 'kristalbocek', zemin: 'derin', parla: .25, yer: 'Kristal cepleri', y: 'Sırtında ametist taşır ve bunu bildiğinden hep kaçar.' },
+      { ad: 'Mağara Sıçanı', g: 'magarasicani', yeni: 1, zemin: 'tas', yer: 'Sığ mağaralar', y: 'Sizinle işi yok, çantanızdaki ekmekle var. Kapar ve kaçar.' },
+      { ad: 'Yarasa', g: 'yarasa', zemin: 'tas', ucar: .9, yer: 'Mağaralar', y: 'Tek başına önemsizdir. Tek başına gezmez.' },
+      { ad: 'Mantar Adam', g: 'mantaradam', zemin: 'derin', yer: 'Mantar odaları', y: 'Kendi hâlinde yaşar. Vurmadığınız sürece öyle kalır.' },
+      { ad: 'Buz Balçığı', g: 'buzsumuk', zemin: 'buz', yer: 'Buz mağaraları', y: 'Tatlı bir yüzü var. Zıplayıp üstünüze düşene kadar.' },
+      { ad: 'Gaz Kesesi', g: 'gazkesesi', yeni: 1, zemin: 'derin', parla: .4, ucar: .7, yer: 'Gazlı odalar', y: 'Ağır ağır süzülür ve yanınıza gelince patlar. Elinizde meşale varsa beklemez.' },
+      { ad: 'Sarkıt Avcısı', g: 'sarkitavcisi', yeni: 1, zemin: 'tas', yer: 'Sarkıtlı tavanlar', y: 'Tavanda asılı bekler. Dökülen ince tozu fark ederseniz altından geçmezsiniz.' },
+      { ad: 'Kör Sürüngen', g: 'korsurungen', zemin: 'derin', yer: 'Derin mağara', y: 'Görmez ama duyar. Yanından geçerken yavaş yürüyün.' },
+      { ad: 'Kaya Kabuklusu', g: 'kayakabuklu', yeni: 1, zemin: 'tas', yer: 'Mağara tabanı', y: 'Kapalıyken sıradan bir kayadır. Yanından geçene kadar.' },
+      { ad: 'Magma Semenderi', g: 'magmasemender', yeni: 1, zemin: 'lav', parla: 1.6, yer: 'Lav gölleri', y: 'Lavda yüzer, kıyıda sizi bekler.' },
+      { ad: 'İz Süren', g: 'izsuren', yeni: 1, zemin: 'derin', yer: 'Derinlik', y: 'Işığınızın kıyısında durur ve sizi izler. Meşaleniz sönerse izlemeyi bırakır.' },
     ],
     Diyar: [
-      { ad: 'Kül Zombisi', g: 'kulzombi', zemin: 'lav', parla: 1.5, yer: 'Yeraltı Diyarı', y: 'Lavda yürür. Siz yürüyemezsiniz.' },
-      { ad: 'Kül İskeleti', g: 'kuliskelet', zemin: 'lav', parla: 1.5, yer: 'Yeraltı Diyarı', y: 'Okunun ucu yanıyor. Süs değil.' },
-      { ad: 'Kül Örümceği', g: 'kulorumcek', zemin: 'obsidyen', parla: 1.5, yer: 'Yeraltı Diyarı', y: 'Gözleri kor gibidir. Kor zaten.' },
+      { ad: 'Lav Kertenkelesi', g: 'kertenkele', zemin: 'lav', parla: 1, yer: 'Yeraltı Diyarı', y: 'Buranın kimseye zararı olmayan tek sakini.' },
       { ad: 'Magma Sümüğü', g: 'magmasumuk', zemin: 'lav', parla: 1.6, yer: 'Yeraltı Diyarı', y: 'Soğumuş kabuğun altında lav akar.' },
       { ad: 'Kor Ruhu', g: 'korruhu', zemin: 'lav', parla: 1.8, ucar: .3, yer: 'Yeraltı Diyarı', y: 'Karanlıkta süzülen o ışık size yaklaşıyor.' },
+      { ad: 'Kül Örümceği', g: 'kulorumcek', zemin: 'obsidyen', parla: 1.5, yer: 'Yeraltı Diyarı', y: 'Gözleri kor gibidir. Kor zaten.' },
+      { ad: 'Kül Zombisi', g: 'kulzombi', zemin: 'lav', parla: 1.5, yer: 'Yeraltı Diyarı', y: 'Lavda yürür. Siz yürüyemezsiniz.' },
+      { ad: 'Kül İskeleti', g: 'kuliskelet', zemin: 'lav', parla: 1.5, yer: 'Yeraltı Diyarı', y: 'Okunun ucu yanıyor. Süs değil.' },
       { ad: 'Kor Şövalyesi', g: 'korsovalye', zemin: 'lav', parla: 1.5, yer: 'Yeraltı Diyarı', y: 'Lavın içinden biri yürüyerek geliyor.' },
-      { ad: 'Lav Kertenkelesi', g: 'kertenkele', zemin: 'lav', parla: 1, yer: 'Yeraltı Diyarı', y: 'Buranın kimseye zararı olmayan tek sakini.' },
     ],
   };
   const cB = $('.canlilar'), cV = new Vitrin($('.canlilar .figur'), { pay: .2, yaw: .6, isik: { fov: .38, gunes: [2.3, 2.05, 1.7], ust: [.66, .8, 1.02], alt: [.44, .42, .32] } }), izgara = $('.izgara');
@@ -176,7 +178,7 @@
   const gruplar = Object.keys(CANLILAR).map(ad => ({ ad, yeni: CANLILAR[ad].some(q => q.yeni) })), gD = dugmeler($('.gruplar'), gruplar, n => grupSec(gruplar[n].ad));
   // Modeller yalnız bölüme yaklaşılınca yüklenir
   const yaklasinca = (e, is) => { const g = new IntersectionObserver(l => { if (l[0].isIntersecting) { g.disconnect(); is(); } }, { rootMargin: '80%' }); g.observe(e); };
-  yaklasinca(cB, () => grupSec('Mağara')); yaklasinca(bosB, () => bossSec(0));
+  yaklasinca(cB, () => grupSec(gruplar[0].ad)); yaklasinca(bosB, () => bossSec(0));
 
   // ---------- Geçit: gün batımında yürüyen hayvanlar ----------
   const gTv = $('#gecit');
