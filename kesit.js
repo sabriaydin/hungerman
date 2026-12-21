@@ -35,7 +35,7 @@
     [428, 'Derinlik tahtı', 'Yolun sonu burası. Dip Hükümdarı da öyle düşünüyor.', 3],
   ];
   const bas = $('h2', kutu), yazi = $('.metin', kutu), metin = $('.ic', kutu), katlar = $$('.katman li', kutu);
-  let onceM = 12, yon = 1, adimA = 0, karo = [], hazir = false, acik = false, su = -1, m = 12, w = 0, h = 0, o = 1, son = 0;
+  let onceM = 12, yon = 1, adimA = 0, adimFi = 0, karo = [], hazir = false, acik = false, su = -1, m = 12, w = 0, h = 0, o = 1, son = 0;
   const resim = y => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => r(i); i.src = 'gorsel/kesit/' + y; });
   new IntersectionObserver((l, g) => { if (!l[0].isIntersecting) return; g.disconnect(); Promise.all([...[0, 1, 2, 3].map(n => resim(`kesit-${n}.webp`)), ...CANLI.map(q => resim(q.g + '.webp').then(i => { q.i = i; }))]).then(l => { karo = l.slice(0, 4); hazir = true; ciz(performance.now()); }); }, { rootMargin: '150%' }).observe(kutu);
 
@@ -67,15 +67,21 @@
     const g = c.createRadialGradient(mx, mm, B * 1.5, mx, mm, B * R); g.addColorStop(0, 'rgb(6 5 8 / 0)'); g.addColorStop(.45, `rgb(6 5 8 / ${koyu * .08})`); g.addColorStop(.75, `rgb(6 5 8 / ${koyu * .55})`); g.addColorStop(1, `rgb(6 5 8 / ${koyu})`); c.fillStyle = g; c.fillRect(0, 0, w, h);
     const f = c.createRadialGradient(mx, mm, 0, mx, mm, B * (9 + tit * 3)); f.addColorStop(0, `rgb(255 176 84 / ${.16 + koyu * .2})`); f.addColorStop(1, 'rgb(255 150 60 / 0)'); c.globalCompositeOperation = 'lighter'; c.fillStyle = f; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over';
     // Karakter elinde meşaleyle yürür (yan görünüş, piksel). Kaydırma durunca durur, geri kaydırınca döner.
-    const dm = m - onceM; onceM = m; if (Math.abs(dm) > .002) yon = dm > 0 ? 1 : -1; adimA = az ? 0 : adimA + ((Math.abs(dm) > .004 ? 1 : 0) - adimA) * .2;
-    const u = B / 11, al = az ? 0 : Math.floor(z / 110) % 3, fi = m * Math.PI * 2 / 1.5, sw = Math.sin(fi) * 1.6 * adimA, bob = Math.abs(Math.sin(fi)) * .5 * adimA;
-    const fx = mx - 5 * u, fy = mm + 18.7 * u, ty = mm - bob * u;
-    const P = (x, y, a, b, r) => { c.fillStyle = r; c.fillRect(fx + x * u, fy + y * u, a * u, b * u); }, U = (x, y, a, b, r) => P(x, y - bob, a, b, r);
+    // Yürüyüş: bacaklar kalçadan sallanır, öne giden bacağın dizi bükülür; yere basan ayak hep zeminde kalır (gövde ona göre iner kalkar).
+    const dm = m - onceM; onceM = m; if (Math.abs(dm) > .002) yon = dm > 0 ? 1 : -1;
+    adimA = az ? 0 : adimA + ((Math.abs(dm) > .003 ? 1 : 0) - adimA) * .15; adimFi += Math.min(Math.abs(dm), .07) * Math.PI * 2 / 1.5;
+    const u = B / 11, al = az ? 0 : Math.floor(z / 110) % 3, UY = 4.2, AY = 4;
+    const bacak = f => { const t = .46 * Math.sin(f) * adimA, d = t - .95 * Math.max(0, Math.cos(f)) * adimA; return [t, d, UY * Math.cos(t) + AY * Math.cos(d)]; };
+    const on = bacak(adimFi), ar = bacak(adimFi + Math.PI), H = Math.max(on[2], ar[2]), dus = UY + AY - H;
+    const fx = mx - 5 * u, fy = mm + 18.7 * u + .2 * u, kx = fx, ky = fy - H * u, ty = mm + dus * u;
+    const parca = (x, y, aci, boy, en, renk, ayak) => { c.save(); c.translate(x, y); c.rotate(-aci); c.fillStyle = renk; c.fillRect(-en / 2 * u, -.3 * u, en * u, (boy + .6) * u); if (ayak) { c.fillStyle = ayak; c.fillRect(-en / 2 * u, (boy - 1.3) * u, (en + 1.2) * u, 1.6 * u); } c.restore(); };
+    const ciz2 = ([t, d], renk, bot) => { parca(kx, ky, t, UY, 2.1, renk); parca(kx + Math.sin(t) * UY * u, ky + Math.cos(t) * UY * u, d, AY, 2, renk, bot); };
+    const U = (x, y, a, b, r) => { c.fillStyle = r; c.fillRect(fx + x * u, fy + (y + dus) * u, a * u, b * u); };
     const K = (x, y, a, b, r) => { c.fillStyle = r; c.fillRect(mx + x * u, ty + y * u, a * u, b * u); };
     c.save(); if (yon < 0) { c.translate(mx * 2, 0); c.scale(-1, 1); }
-    P(-1 - sw, -8, 2, 8, '#2a2d3b'); P(-1 - sw, -1.5, 3, 1.5, '#2e1f14');              // arka bacak
-    U(-1.6 - sw * .4, -14.5, 1.6, 5, '#3c522d');                                        // arka kol
-    P(-1 + sw, -8, 2, 8, '#3a3f54'); P(-1 + sw, -1.5, 3, 1.5, '#4a3020');              // ön bacak
+    ciz2(ar, '#2a2d3b', '#2e1f14');                                                       // arka bacak
+    parca(fx - .2 * u, fy + (-14.6 + dus) * u, .55 * Math.sin(adimFi) * adimA, 5.2, 1.6, '#3c522d', '#c4926a'); // arka kol, bacağın tersine sallanır
+    ciz2(on, '#3a3f54', '#4a3020');                                                       // ön bacak
     U(-2, -15.5, 4, 7.5, '#4f6b3a'); U(-2, -9, 4, 1, '#2b1d12'); U(1, -9, 1, 1, '#b08a3a'); // gövde, kemer
     U(-2, -20.5, 4.5, 5, '#d9a77a'); U(-2.2, -21, 4.7, 1.5, '#4a3020'); U(-2.2, -21, 1.8, 3.8, '#4a3020'); U(1.6, -18.6, .8, 1, '#1b1410'); // baş
     // Meşale: oyundaki gibi sap ve piksel alev
