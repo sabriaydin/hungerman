@@ -194,7 +194,8 @@
     }; boy(); addEventListener('resize', boy);
     const say = () => Math.min(ADLAR.length, Math.max(3, Math.round(s.en / 3.2)));
     const L = await Promise.all(ADLAR.slice(0, say()).map(q => s.canli(q[0]))), ara = () => (s.en + 8) / L.length;
-    L.forEach((c, i) => { c.kok.r[1] = Math.PI / 2; c.hiz = ADLAR[i][1]; c.kok.p[2] = [.4, -.5, 1.1][i % 3]; c.kok.p[0] = s.en / 2 + 1 - i * ara(); canli.push(c); }); s.liste = canli;
+    // Hepsi aynı hızla yürür: farklı hızda olanlar zamanla birbirine yetişip iç içe geçiyordu
+    L.forEach((c, i) => { c.kok.r[1] = Math.PI / 2; c.hiz = 1; c.kok.p[2] = [.4, -.5, 1.1][i % 3]; c.kok.p[0] = s.en / 2 + 1 - i * ara(); canli.push(c); }); s.liste = canli;
     let son = 0, acik = false, ilk = true;
     const kare = z => {
       const dt = Math.min(.05, (z - son) / 1000 || 0); son = z;

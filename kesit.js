@@ -11,6 +11,8 @@
 
   // Yolda karşılaşılanlar. b: blok olarak boy; yer(m): meşale m'deyken [s, y, aynalı]
   const tavandan = (s, ust) => m => { const d = sinir((m - s + 2.2) / 1.6); return [s, zemin(s) + ust * (1 - d * d), 0]; };
+  // ON: meşalenin önünde ekranda görünen blok sayısı (dar ekranda daha az; her karede yeniden hesaplanır)
+  let ON = 17;
   const CANLI = [
     { g: 'yarasa', b: .7, yer: (m, t) => [84 + Math.sin(t * .7) * 5, 68.3 + Math.sin(t * 2.3) * .5, Math.cos(t * .7) < 0] },
     { g: 'magarasicani', b: .45, yer: m => { const s = sinir(Math.max(100, m + 3), 100, 118); return [s, zemin(s), 0]; } },
@@ -18,21 +20,22 @@
     { g: 'sarkitavcisi', b: 1.2, yer: tavandan(246, 1.9) },
     { g: 'gazkesesi', b: 1.3, yer: (m, t) => [283 + Math.sin(t * .4) * 2, zemin(283) + 1 + Math.sin(t * 1.1) * .25, 0] },
     { g: 'magarabekci', b: 3.5, yer: () => [321, 24, 1] },
-    { g: 'izsuren', b: 2.4, yer: m => { const s = sinir(m + 8.5, 378, 428); return [s, zemin(s), 1, sinir((422 - m) / 5)]; } },
+    { g: 'izsuren', b: 2.4, yer: m => { const s = sinir(m + Math.min(8.5, ON - 1.8), 378, 428); return [s, zemin(s), 1, sinir((422 - m) / 5)]; } },
     { g: 'diphukumdari', b: 3.9, yer: () => [447, 9, 0] },
   ];
   // [başladığı yer, başlık, yazı, katman, günlüğe geçenler]
   const DURAK = [
-    [0, 'Yol bir mağara ağzında başlar', 'Bu, oyunun ürettiği bir dünyanın gerçek kesiti. Kaydırın, meşaleniz yüzeyden dibe yürüsün.', 0, ['g_agiz']],
+    [0, 'Yol bir mağara ağzında başlar', 'Bu, oyunun ürettiği bir dünyanın gerçek kesiti. Kaydırın, elinizde meşaleyle yüzeyden dibe yürüyün.', 0, ['g_agiz']],
     [74, 'İlk tüneller sakindir', 'Bir Mağara Sıçanı çantanızdaki ekmeği kapana kadar.', 1, ['c_magarasicani']],
     [134, 'Geçit çökmüş', 'Aşağı inen yollar kapalıdır. Kazmanızı çıkarın.', 1, ['g_moloz']],
     [196, 'Her taş taş değildir', 'Kaya Kabuklusu yerde, Sarkıt Avcısı tavanda bekler.', 2, ['c_kayakabuklu', 'c_sarkitavcisi']],
+    [266, 'Burnunuza bir koku geliyor', 'Gaz Kesesi ağır ağır süzülür. Elinizde alev görürse beklemez, yanınıza gelip patlar.', 2, ['c_gazkesesi']],
     [296, 'Bekçi salonu', 'Arkadaki geçidi bir mühür kapatır. Bekçi düşerse aşağının da yukarının da yolu açılır.', 2, ['g_muhur']],
     [352, 'Işığın kıyısında biri var', 'İz Süren siz yürüdükçe geri çekilir. Meşaleniz sönerse çekilmez.', 3, ['c_izsuren']],
     [428, 'Derinlik tahtı', 'Yolun sonu burası. Dip Hükümdarı da öyle düşünüyor.', 3],
   ];
   const bas = $('h2', kutu), yazi = $('.metin', kutu), metin = $('.ic', kutu), katlar = $$('.katman li', kutu);
-  let karo = [], hazir = false, acik = false, su = -1, m = 12, w = 0, h = 0, o = 1, son = 0;
+  let onceM = 12, yon = 1, adimA = 0, karo = [], hazir = false, acik = false, su = -1, m = 12, w = 0, h = 0, o = 1, son = 0;
   const resim = y => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => r(i); i.src = 'gorsel/kesit/' + y; });
   new IntersectionObserver((l, g) => { if (!l[0].isIntersecting) return; g.disconnect(); Promise.all([...[0, 1, 2, 3].map(n => resim(`kesit-${n}.webp`)), ...CANLI.map(q => resim(q.g + '.webp').then(i => { q.i = i; }))]).then(l => { karo = l.slice(0, 4); hazir = true; ciz(performance.now()); }); }, { rootMargin: '150%' }).observe(kutu);
 
@@ -44,12 +47,13 @@
   function boyut() { o = Math.min(2, devicePixelRatio || 1); w = tv.clientWidth; h = tv.clientHeight; tv.width = Math.round(w * o); tv.height = Math.round(h * o); }
   function ciz(z) {
     if (!hazir) return; if (tv.clientWidth !== w || tv.clientHeight !== h) boyut();
-    const r = kutu.getBoundingClientRect(), p = sinir(-r.top / (r.height - innerHeight)), hedef = 12 + p * (438 - 12);
+    const r = kutu.getBoundingClientRect(), p = sinir(-r.top / (r.height - innerHeight)), dar = w < 760, hedef = 12 + p * ((dar ? 442 : 438) - 12);
     m += (hedef - m) * (az || !son ? 1 : 1 - Math.exp(-Math.min(.5, (z - son) / 1000) * 9)); son = z; if (Math.abs(hedef - m) < .01) m = hedef;
     let n = 0; DURAK.forEach((d, i) => { if (m >= d[0]) n = i; }); durak(n); if (acik && r.top < innerHeight * .3 && DURAK[n][4]) gunlukIsle(...DURAK[n][4]);
-    const t = z / 1000, B = Math.max(h / (w < 760 ? 30 : 24), w / 62), dar = w < 760, my = yol(m) + 1.7, en = w / B, boy = h / B;
+    const t = z / 1000, B = Math.max(h / (dar ? 30 : 24), w / 62), my = yol(m) + 1.7, en = w / B, boy = h / B;
     // Bakış: meşale ekranın biraz sağında ve altında kalır; yazı üstte boş kayanın üzerine gelir
-    const x0 = sinir(m - en * (dar ? .5 : .56), 0, S - en), yUst = sinir(my + boy * (dar ? .6 : .56), ALT + boy, UST);
+    const x0 = sinir(m - en * (dar ? .38 : Math.min(.56, 1 - 11 / en)), 0, S - en), yUst = sinir(my + boy * (dar ? .6 : .56), ALT + boy, UST);
+    ON = x0 + en - m;
     const X = s => (s - x0) * B, Yk = y => (yUst - y) * B;
     c.setTransform(o, 0, 0, o, 0, 0); c.imageSmoothingEnabled = false; c.fillStyle = '#0b0a0d'; c.fillRect(0, 0, w, h);
     karo.forEach((i, k) => { const a = X(k * KARO / PX), g = i.width / PX * B; if (a < w && a + g > 0) c.drawImage(i, a, Yk(UST), g + .6, (UST - ALT) * B); });
@@ -62,9 +66,22 @@
     const salon = Math.max(0, 1 - Math.abs(m - 316) / 26, 1 - Math.abs(m - 446) / 24), koyu = sinir((m - 24) / 34) * .86, tit = az ? 0 : Math.sin(z / 90) * .12 + Math.sin(z / 37) * .08, R = 15 + salon * 9 + tit, mx = X(m), mm = Yk(my);
     const g = c.createRadialGradient(mx, mm, B * 1.5, mx, mm, B * R); g.addColorStop(0, 'rgb(6 5 8 / 0)'); g.addColorStop(.45, `rgb(6 5 8 / ${koyu * .08})`); g.addColorStop(.75, `rgb(6 5 8 / ${koyu * .55})`); g.addColorStop(1, `rgb(6 5 8 / ${koyu})`); c.fillStyle = g; c.fillRect(0, 0, w, h);
     const f = c.createRadialGradient(mx, mm, 0, mx, mm, B * (9 + tit * 3)); f.addColorStop(0, `rgb(255 176 84 / ${.16 + koyu * .2})`); f.addColorStop(1, 'rgb(255 150 60 / 0)'); c.globalCompositeOperation = 'lighter'; c.fillStyle = f; c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over';
+    // Karakter elinde meşaleyle yürür (yan görünüş, piksel). Kaydırma durunca durur, geri kaydırınca döner.
+    const dm = m - onceM; onceM = m; if (Math.abs(dm) > .002) yon = dm > 0 ? 1 : -1; adimA = az ? 0 : adimA + ((Math.abs(dm) > .004 ? 1 : 0) - adimA) * .2;
+    const u = B / 11, al = az ? 0 : Math.floor(z / 110) % 3, fi = m * Math.PI * 2 / 1.5, sw = Math.sin(fi) * 1.6 * adimA, bob = Math.abs(Math.sin(fi)) * .5 * adimA;
+    const fx = mx - 5 * u, fy = mm + 18.7 * u, ty = mm - bob * u;
+    const P = (x, y, a, b, r) => { c.fillStyle = r; c.fillRect(fx + x * u, fy + y * u, a * u, b * u); }, U = (x, y, a, b, r) => P(x, y - bob, a, b, r);
+    const K = (x, y, a, b, r) => { c.fillStyle = r; c.fillRect(mx + x * u, ty + y * u, a * u, b * u); };
+    c.save(); if (yon < 0) { c.translate(mx * 2, 0); c.scale(-1, 1); }
+    P(-1 - sw, -8, 2, 8, '#2a2d3b'); P(-1 - sw, -1.5, 3, 1.5, '#2e1f14');              // arka bacak
+    U(-1.6 - sw * .4, -14.5, 1.6, 5, '#3c522d');                                        // arka kol
+    P(-1 + sw, -8, 2, 8, '#3a3f54'); P(-1 + sw, -1.5, 3, 1.5, '#4a3020');              // ön bacak
+    U(-2, -15.5, 4, 7.5, '#4f6b3a'); U(-2, -9, 4, 1, '#2b1d12'); U(1, -9, 1, 1, '#b08a3a'); // gövde, kemer
+    U(-2, -20.5, 4.5, 5, '#d9a77a'); U(-2.2, -21, 4.7, 1.5, '#4a3020'); U(-2.2, -21, 1.8, 3.8, '#4a3020'); U(1.6, -18.6, .8, 1, '#1b1410'); // baş
     // Meşale: oyundaki gibi sap ve piksel alev
-    const u = B / 11, K = (x, y, a, b, r) => { c.fillStyle = r; c.fillRect(mx + x * u, mm + y * u, a * u, b * u); }, al = az ? 0 : Math.floor(z / 110) % 3;
     K(-1, 0, 2, 9, '#7a5230'); K(0, 0, 1, 9, '#5e3d22'); K(-2, -3, 4, 3, '#ff8a2a'); K(-1.5, -5 - (al === 1), 3, 3 + (al === 1), '#ffb43c'); K(-1 + (al === 2), -6 - al, 1, 3, '#ffd96a'); K(-1, -2, 2, 2, '#fff2c0');
+    U(-.5, -14.5, 4.4, 2, '#45602f'); U(3.8, -14.9, 2.6, 2.6, '#d9a77a');                // meşaleyi tutan ön kol
+    c.restore();
   }
   const don = z => { ciz(z); if (acik && !az) requestAnimationFrame(don); };
   new IntersectionObserver(l => { const e = acik; acik = l[0].isIntersecting; if (acik && !e) { son = 0; requestAnimationFrame(don); } }).observe(kutu);
