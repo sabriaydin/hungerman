@@ -55,7 +55,7 @@
     suzgec();
   }
   // Dar ekranda tablo satırları alt alta dizilir: sütun adı hücrenin önüne yazılır
-  $$('.govde table').forEach(t => { const ad = [...t.querySelectorAll('th')].map(h => h.textContent.replace('?', '')); t.querySelectorAll('tr').forEach(r => [...r.querySelectorAll('td')].forEach((d, i) => { if (i) d.dataset.b = ad[i]; })); });
+  $$('.govde table').forEach(t => { const ad = [...t.querySelectorAll('th')].map(h => h.textContent.replace('?', '')); t.querySelectorAll('tr').forEach(r => [...r.querySelectorAll('td')].forEach((d, i) => { if (i && ad[i]) d.dataset.b = ad[i]; })); });
 
   // İçindekiler: en son okunan bölüme dönüş
   const surdur = $('.surdur');
