@@ -1,6 +1,6 @@
 /* HungerMan web sitesi. Renkler ve yazı tipleri oyunun kendi arayüzünden alınmıştır. */
-@font-face { font-family: "Pixelify Sans"; src: url("yazi/PixelifySans.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: "Rubik"; src: url("yazi/Rubik.ttf") format("truetype"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Pixelify Sans"; src: url("yazi/PixelifySans.woff") format("woff"), url("yazi/PixelifySans.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("yazi/Rubik.woff") format("woff"), url("yazi/Rubik.ttf") format("truetype"); font-weight: 300 900; font-display: swap; }
 
 :root {
   --gece: #14110d;
@@ -159,7 +159,7 @@ a:where(:hover) { color: var(--krem); }
 .izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: .5rem; }
 .izgara button { padding: .35rem .25rem .5rem; font-size: .8rem; line-height: 1.2; display: grid; justify-items: center; align-content: start; gap: .2rem; }
 .izgara button { position: relative; }
-.yeni { font: 600 .72rem/1 "Rubik", sans-serif; color: #fff; background: #b3311f; padding: .25em .45em; margin-left: .5em; }
+.yeni { font: 600 .82rem/1 "Rubik", sans-serif; color: #fff; background: #b3311f; padding: .25em .45em; margin-left: .5em; }
 .izgara .yeni { position: absolute; top: 0; right: 0; margin: 0; }
 .izgara img { width: 3.6rem; height: 3.6rem; object-fit: contain; transition: translate .2s; }
 .izgara button:hover img { translate: 0 -4px; }
@@ -302,7 +302,7 @@ footer nav a:hover { color: var(--altin); }
   .surgu::after { background: linear-gradient(#050403, transparent 14%, transparent 48%, #050403 65%); }
   .surgu .yazi { bottom: 7vh; right: var(--kenar); }
   /* Dar ekranda başlıkların üstüne binmesin: bildirim alttan çıkar */
-  .islendi { top: auto; bottom: max(.9rem, env(safe-area-inset-bottom)); font-size: .9rem; translate: 0 1rem; }
+  .islendi { top: auto; bottom: calc(4vh + 4.4rem); font-size: .95rem; translate: 0 1rem; }
 }
 
 /* Rehber sayfası */
@@ -444,10 +444,10 @@ footer nav a:hover { color: var(--altin); }
 .govde strong { font-weight: 600; color: #fffaf0; }
 .adim { list-style: none; padding: 0; margin: 1rem 0; counter-reset: a; display: grid; gap: .8rem; }
 .adim li { counter-increment: a; display: block; position: relative; padding-left: 3.2rem; min-height: 2.2rem; }
-.adim li::before { content: counter(a); position: absolute; left: 0; top: -.1rem; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; font: 700 1.3rem/1 var(--piksel); color: #20160a; background: var(--kor); border: 3px solid #000; }
+.adim li::before { content: counter(a); position: absolute; left: 0; top: -.1rem; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; font: 700 1.15rem/1 "Rubik", sans-serif; color: #20160a; background: var(--kor); border: 3px solid #000; }
 
 /* Oyunun eşya simgeleri: 20 sütunluk tek resim */
-.s { --b: 64px; display: inline-block; flex: none; width: var(--b); height: var(--b); background: url("gorsel/simge.png?v=36") calc(var(--x) * var(--b) * -1) calc(var(--y) * var(--b) * -1) / calc(20 * var(--b)) auto no-repeat; image-rendering: pixelated; }
+.s { --b: 64px; display: inline-block; flex: none; width: var(--b); height: var(--b); background: url("gorsel/simge.png?v=37") calc(var(--x) * var(--b) * -1) calc(var(--y) * var(--b) * -1) / calc(20 * var(--b)) auto no-repeat; image-rendering: pixelated; }
 .s.k { --b: 32px; vertical-align: middle; }
 .esya { display: inline-flex; align-items: center; gap: .4rem; margin-right: .9rem; }
 .tarif { list-style: none; padding: .4rem 1.2rem; margin: 1.4rem 0; background: #f3ecd2; color: #2a2013; border: 4px solid #000; box-shadow: inset 0 -6px 0 #d3c69f; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); gap: 0 2rem; }
@@ -892,4 +892,21 @@ footer nav a:hover { color: var(--altin); }
   @view-transition { navigation: auto; }
   .ust { view-transition-name: ust; }
   ::view-transition-group(*) { animation-duration: .2s; }
+}
+
+/* Gün manzaraları sırası gelince görünür; gizli olan karesi yüklenmez */
+.js .kare:not(.hazir) { display: none; }
+
+/* Dar ekranda bölüm menüsü üst çubuğun altında kalır, liste metnin üstüne açılır */
+.nerede { display: none; }
+@media (max-width: 1000px) {
+  .govde { display: block; }
+  .bolumler { position: sticky; top: 4rem; z-index: 5; margin: 0 calc(-1 * var(--kenar)) 1.6rem; overflow: visible; border-width: 0 0 3px; }
+  .bolumler summary { display: flex; align-items: center; gap: .8rem; padding: .7rem var(--kenar); }
+  .bolumler summary::after { flex: none; margin: 0 0 0 auto; }
+  .bolumler summary:focus-visible { outline-offset: -3px; }
+  .nerede { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 400; color: var(--altin); }
+  .bolumler nav { position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - 7.6rem); overflow-y: auto; overscroll-behavior: contain; padding: .5rem calc(var(--kenar) - .7rem) 1rem; background: var(--toprak); border-bottom: 4px solid #000; box-shadow: 0 1rem 2rem rgb(0 0 0 / .5); }
+  .suz.ara { position: static; }
+  .govde :is(h2, h3, .tarif > li, .malzeme > li, .setler li, .sorular details, .grup), .kitap .govde :is(h2, h3, .tarif > li) { scroll-margin-top: 8rem; }
 }

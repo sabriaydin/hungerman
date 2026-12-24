@@ -23,7 +23,7 @@ function gunCiz() {
   const t = sinir(-r.top / yol) * (kareler.length - 1);
   // Her durakta kısa bekleme: geçiş iki durak arasının orta bölümünde olur
   const i = Math.min(kareler.length - 2, Math.floor(t)), g = sinir((t - i - .3) / .4), yum = g * g * (3 - 2 * g);
-  kareler.forEach((k, n) => { k.style.opacity = n <= i ? 1 : n === i + 1 ? yum : 0; });
+  kareler.forEach((k, n) => { if (n <= (t > 0 ? Math.round(t) + 1 : 0)) k.classList.add('hazir'); k.style.opacity = n <= i ? 1 : n === i + 1 ? yum : 0; });
   const d = Math.round(ara(SAATLER, t) * 60 / 5) * 5;
   saat.textContent = String(Math.floor(d / 60) % 24).padStart(2, '0') + ':' + String(d % 60).padStart(2, '0');
   const su = an = Math.round(t);

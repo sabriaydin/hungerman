@@ -11,8 +11,11 @@
     const dar = matchMedia('(max-width: 1000px)'), ayar = () => { bolumler.open = !dar.matches; }; ayar(); dar.addEventListener('change', ayar);
     const bag = new Map($$('.bolumler ul a, .canlilarim .bolumler a[href^="#"], .sorum .bolumler a[href^="#"]').map(a => [a.hash.slice(1), a])), bas = $$($('.kitap') ? '.grup h3[id], .canlilarim h2[id]' : '.govde h2[id]');
     bolumler.addEventListener('click', o => { if (dar.matches && o.target.closest('a')) bolumler.open = false; });
+    document.addEventListener('click', o => { if (dar.matches && !bolumler.contains(o.target)) bolumler.open = false; });
+    document.addEventListener('keydown', o => { if (o.key === 'Escape' && dar.matches && bolumler.open) { bolumler.open = false; $('.bolumler summary').focus(); } });
+    const nerede = document.createElement('span'); nerede.className = 'nerede'; $('.bolumler summary').append(nerede);
     if (/\/rehber-/.test(location.pathname)) try { localStorage.setItem('rehberSon', location.pathname.split('/').pop()); } catch { }
-    const bak = () => { let s = null; for (const h of bas) if (h.offsetParent && h.getBoundingClientRect().top < innerHeight * .35) s = h; bag.forEach((a, id) => { const su = !!s && id === s.id; if (su !== a.classList.contains('simdi')) a.classList.toggle('simdi', su); }); $$('.bolumler li.cilt').forEach(l => l.classList.toggle('acik', !!l.querySelector('.simdi'))); };
+    const bak = () => { let s = null; for (const h of bas) if (h.offsetParent && h.getBoundingClientRect().top < innerHeight * .35) s = h; const ad = s ? s.textContent : ''; if (nerede.textContent !== ad) nerede.textContent = ad; bag.forEach((a, id) => { const su = !!s && id === s.id; if (su !== a.classList.contains('simdi')) a.classList.toggle('simdi', su); }); $$('.bolumler li.cilt').forEach(l => l.classList.toggle('acik', !!l.querySelector('.simdi'))); };
     let bekler = false;
     addEventListener('scroll', () => { if (!bekler) { bekler = true; requestAnimationFrame(() => { bekler = false; bak(); }); } }, { passive: true }); bak();
   }
@@ -46,7 +49,7 @@
       $('.kac').textContent = q.length < 2 ? '' : n ? `${n} ${defter ? 'canlı' : 'ürün'} bulundu.` : YOK[yer];
       dispatchEvent(new Event('scroll'));
     };
-    const basa = () => { const f = $('.suz'), y = f.parentElement.getBoundingClientRect().top; if (y < 0) scrollTo({ top: scrollY + y - 50, behavior: 'instant' }); };
+    const basa = () => { const f = $('.suz'), y = f.parentElement.getBoundingClientRect().top; if (y < 0) scrollTo({ top: scrollY + y - (matchMedia('(max-width: 1000px)').matches ? 130 : 50), behavior: 'instant' }); };
     suz.oninput = () => { suzgec(); basa(); }; $$('[name=nerede]').forEach(r => { r.onchange = () => { suzgec(); basa(); }; });
     $('.suz').onsubmit = o => { o.preventDefault(); suz.blur(); };
     suz.onkeydown = o => { if (o.key === 'Escape') { suz.value = ''; suzgec(); } };
