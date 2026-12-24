@@ -117,7 +117,7 @@
       { ad: 'Penguen', g: 'penguen', zemin: 'buz', yer: 'Buzul kıyıları', y: 'Yalpalayan bir kalabalık. Balığınızı saklayın.' },
       { ad: 'Fok', g: 'fok', zemin: 'buz', yer: 'Karlı kıyılar', y: 'Karada ağırdır. Balık uzatırsanız yanınızdan ayrılmaz.' },
       { ad: 'Tavşan', g: 'tavsan', zemin: 'cimen', yer: 'Çayır, orman ve çöl', y: 'Küçük, hızlı ve hep tetikte. İlk gününüzün olası akşam yemeği.' },
-      { ad: 'Papağan', g: 'papagan', zemin: 'bambu', yer: 'Yağmur ve bambu ormanı', y: 'Ağaçtan ağaca uçar, yaklaşınca havalanır.' },
+      { ad: 'Papağan', g: 'papagan', zemin: 'bambu', yer: 'Yağmur ve bambu ormanı', y: 'Ağaçtan ağaca uçar. Elinizde tohum görürse yanınıza iner.' },
       { ad: 'Karga', g: 'karga', zemin: 'mezar', yer: 'Orman, kıyı ve mezarlık', y: 'Mezarlıktaki ağacın dalından sizi sayar.' },
       { ad: 'Baykuş', g: 'baykus', zemin: 'tayga', yer: 'Geceleri ormanlar', y: 'Geceleri sesini duyarsınız. Onun sizi gördüğü kesindir.' },
       { ad: 'Tilki', g: 'tilki', zemin: 'sonbahar', yer: 'Sonbahar ormanı', y: 'Elinizdeki tavuğun kokusunu aldı bile.' },

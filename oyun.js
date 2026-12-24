@@ -81,3 +81,20 @@ buyuk.addEventListener('keydown', o => { const y = { ArrowLeft: -1, ArrowRight: 
 
 // ---- Girişte fareyle kayan manzara ----
 if (!az) $('.giris').addEventListener('pointermove', o => { const i = $('img', giris); i.style.transform = `translate(${(.5 - o.clientX / innerWidth) * 26}px, ${(.5 - o.clientY / innerHeight) * 16}px)`; i.style.transition = 'transform .5s ease-out'; });
+
+// Dünya şeridi: ileri / geri düğmeleri ve kaçıncı karede olunduğu
+{
+  const serit = $('.serit'), ok = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h3v2h2v2h2V7h2V5h3v2h-2v2h-2v2H6V9H4V7H2z"/></svg>', kutu = document.createElement('div');
+  kutu.className = 'yonler';
+  kutu.innerHTML = `<button type="button" aria-label="Önceki yer">${ok}</button><span></span><button type="button" aria-label="Sonraki yer">${ok}</button>`;
+  $('#dunya .bas').append(kutu);
+  const [geri, ileri] = $$('button', kutu), say = $('span', kutu), adim = () => kartlar[1].offsetLeft - kartlar[0].offsetLeft;
+  const yenile = () => {
+    const son = serit.scrollLeft + serit.clientWidth >= serit.scrollWidth - 4;
+    say.textContent = `${son ? kartlar.length : Math.round(serit.scrollLeft / adim()) + 1} / ${kartlar.length}`;
+    geri.disabled = serit.scrollLeft < 4; ileri.disabled = son;
+  };
+  const git = y => serit.scrollBy({ left: y * adim(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  geri.onclick = () => git(-1); ileri.onclick = () => git(1);
+  serit.addEventListener('scroll', yenile, { passive: true }); addEventListener('resize', yenile); yenile();
+}
