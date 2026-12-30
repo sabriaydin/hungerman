@@ -46,6 +46,6 @@
 
 // Güncelleme notlarındaki önce/sonra karşılaştırması
 document.querySelectorAll('.kiyas').forEach(f => {
-  const c = f.querySelector('input'), ayar = () => f.style.setProperty('--k', c.value + '%');
+  const c = f.querySelector('input'), ayar = () => f.style.setProperty('--k', c.value / 100);
   c.addEventListener('input', ayar); ayar();
 });
