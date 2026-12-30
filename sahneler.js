@@ -70,7 +70,7 @@
     }
   }
 
-  const dugmeler = (kap, liste, sec, ic) => liste.map((b, n) => { const d = document.createElement('button'); d.type = 'button'; ic ? d.append(...ic(b)) : d.textContent = b.ad; if (b.yeni) { const y = document.createElement('em'); y.className = 'yeni'; y.textContent = 'Yeni'; d.append(y); } d.onclick = () => sec(n); kap.append(d); return d; });
+  const dugmeler = (kap, liste, sec, ic) => liste.map((b, n) => { const d = document.createElement('button'); d.type = 'button'; ic ? d.append(...ic(b)) : d.textContent = b.ad; if (b.yeni) { const y = document.createElement('em'); y.className = 'yeni'; y.textContent = b.yeni; d.append(y); } d.onclick = () => sec(n); kap.append(d); return d; });
   const SICAK = { gunes: [2.7, 2.2, 1.6], ust: [.5, .56, .74], alt: [.42, .32, .24] };
 
   // ---------- Bosslar ----------
@@ -80,9 +80,9 @@
     { ad: 'Buz Büyücüsü', g: 'buzbuyucu', yaw: -.5, yer: 'Buzul Kulesi', is: '#1d5577', zemin: 'kar', y: 'Donmuş ormanın ortasındaki kulenin sahibidir. Kuleye varmadan önce soğuğu yenmeniz gerekir.' },
     { ad: 'Haydut Reisi', g: 'reis', yaw: -.45, yer: 'Haydut Kampı', is: '#7c1f17', zemin: 'toprak', y: 'Çitlerle çevrili kampını adamlarıyla birlikte korur. Yalnız gelen yolcuyu sever.' },
     { ad: 'Taş Muhafız', g: 'muhafiz', yer: 'Bekçi salonu', is: '#12605a', zemin: 'tas', parla: 1.8, y: 'Sütunlu bir salonda hareketsiz bir heykel sanılır. Ta ki arkasındaki mühürlü geçide yürüyene dek.' },
-    { ad: 'Kül Devi', g: 'kuldev', yer: 'Lanetli Ada', is: '#8a3208', zemin: 'lav', parla: 1.8, y: 'Okyanusun ortasındaki kadim geçidin bekçisidir. Geçidin ardında Yeraltı Diyarı vardır.' },
+    { ad: 'Kül Devi', g: 'kuldev', yeni: 'Yenilendi', yer: 'Lanetli Ada', is: '#8a3208', zemin: 'lav', parla: 1.8, y: 'Okyanusun ortasındaki kadim geçidin bekçisidir. Geçidin ardında Yeraltı Diyarı vardır.' },
     { ad: 'Mağara Bekçisi', g: 'magarabekci', yer: 'Bekçi salonu', is: '#4a2478', zemin: 'derin', parla: 1.6, y: 'Derinliğe inen yolu tutar. Göğsünde bir şey atıyor. Onu alan geçer.' },
-    { ad: 'Dip Hükümdarı', g: 'diphukumdari', yeni: 1, yaw: -.45, yer: 'Derinlik tahtı', is: '#1d3f4a', zemin: 'obsidyen', parla: 1.4, y: 'En dipteki tahtın sahibidir. Gölgeye karışır, yanınızda belirir ve çığlığıyla tavanı başınıza indirir.' },
+    { ad: 'Dip Hükümdarı', g: 'diphukumdari', yaw: -.45, yer: 'Derinlik tahtı', is: '#1d3f4a', zemin: 'obsidyen', parla: 1.4, y: 'En dipteki tahtın sahibidir. Gölgeye karışır, yanınızda belirir ve çığlığıyla tavanı başınıza indirir.' },
   ];
   const bosB = $('.boss'), bV = new Vitrin($('.boss .figur'), { pay: .55, yaw: .5, isik: { ...SICAK, fov: .38 } });
   function bossSec(n) {
@@ -143,16 +143,16 @@
     ],
     Mağara: [
       { ad: 'Kristal Böceği', g: 'kristalbocek', zemin: 'derin', parla: .25, yer: 'Kristal cepleri', y: 'Sırtında ametist taşır ve bunu bildiğinden hep kaçar.' },
-      { ad: 'Mağara Sıçanı', g: 'magarasicani', yeni: 1, zemin: 'tas', yer: 'Sığ mağaralar', y: 'Sizinle işi yok, çantanızdaki ekmekle var. Kapar ve kaçar.' },
+      { ad: 'Mağara Sıçanı', g: 'magarasicani', zemin: 'tas', yer: 'Sığ mağaralar', y: 'Sizinle işi yok, çantanızdaki ekmekle var. Kapar ve kaçar.' },
       { ad: 'Yarasa', g: 'yarasa', zemin: 'tas', ucar: .9, yer: 'Mağaralar', y: 'Tek başına önemsizdir. Tek başına gezmez.' },
       { ad: 'Mantar Adam', g: 'mantaradam', zemin: 'derin', yer: 'Mantar odaları', y: 'Kendi hâlinde yaşar. Vurmadığınız sürece öyle kalır.' },
       { ad: 'Buz Balçığı', g: 'buzsumuk', zemin: 'buz', yer: 'Buz mağaraları', y: 'Tatlı bir yüzü var. Zıplayıp üstünüze düşene kadar.' },
-      { ad: 'Gaz Kesesi', g: 'gazkesesi', yeni: 1, zemin: 'derin', parla: .4, ucar: .7, yer: 'Gazlı odalar', y: 'Ağır ağır süzülür ve yanınıza gelince patlar. Elinizde meşale varsa beklemez.' },
-      { ad: 'Sarkıt Avcısı', g: 'sarkitavcisi', yeni: 1, zemin: 'tas', yer: 'Sarkıtlı tavanlar', y: 'Tavanda asılı bekler. Dökülen ince tozu fark ederseniz altından geçmezsiniz.' },
+      { ad: 'Gaz Kesesi', g: 'gazkesesi', zemin: 'derin', parla: .4, ucar: .7, yer: 'Gazlı odalar', y: 'Ağır ağır süzülür ve yanınıza gelince patlar. Elinizde meşale varsa beklemez.' },
+      { ad: 'Sarkıt Avcısı', g: 'sarkitavcisi', zemin: 'tas', yer: 'Sarkıtlı tavanlar', y: 'Tavanda asılı bekler. Dökülen ince tozu fark ederseniz altından geçmezsiniz.' },
       { ad: 'Kör Sürüngen', g: 'korsurungen', zemin: 'derin', yer: 'Derin mağara', y: 'Görmez ama duyar. Yanından geçerken yavaş yürüyün.' },
-      { ad: 'Kaya Kabuklusu', g: 'kayakabuklu', yeni: 1, zemin: 'tas', yer: 'Mağara tabanı', y: 'Kapalıyken sıradan bir kayadır. Yanından geçene kadar.' },
-      { ad: 'Magma Semenderi', g: 'magmasemender', yeni: 1, zemin: 'lav', parla: 1.6, yer: 'Lav gölleri', y: 'Lavda yüzer, kıyıda sizi bekler.' },
-      { ad: 'İz Süren', g: 'izsuren', yeni: 1, zemin: 'derin', yer: 'Derinlik', y: 'Işığınızın kıyısında durur ve sizi izler. Meşaleniz sönerse izlemeyi bırakır.' },
+      { ad: 'Kaya Kabuklusu', g: 'kayakabuklu', zemin: 'tas', yer: 'Mağara tabanı', y: 'Kapalıyken sıradan bir kayadır. Yanından geçene kadar.' },
+      { ad: 'Magma Semenderi', g: 'magmasemender', zemin: 'lav', parla: 1.6, yer: 'Lav gölleri', y: 'Lavda yüzer, kıyıda sizi bekler.' },
+      { ad: 'İz Süren', g: 'izsuren', zemin: 'derin', yer: 'Derinlik', y: 'Işığınızın kıyısında durur ve sizi izler. Meşaleniz sönerse izlemeyi bırakır.' },
     ],
     Diyar: [
       { ad: 'Lav Kertenkelesi', g: 'kertenkele', zemin: 'lav', parla: 1, yer: 'Yeraltı Diyarı', y: 'Buranın kimseye zararı olmayan tek sakini.' },
@@ -175,7 +175,7 @@
     cD = dugmeler(izgara, CANLILAR[ad], n => { canliSec(CANLILAR[ad][n], n); gunlukIsle('c_' + CANLILAR[ad][n].g); }, b => { const i = new Image(128, 128); i.src = `gorsel/canli/${b.g}-k.webp`; i.alt = ''; i.loading = 'lazy'; const s = document.createElement('span'); s.textContent = b.ad; return [i, s]; });
     canliSec(CANLILAR[ad][0], 0);
   }
-  const gruplar = Object.keys(CANLILAR).map(ad => ({ ad, yeni: CANLILAR[ad].some(q => q.yeni) })), gD = dugmeler($('.gruplar'), gruplar, n => grupSec(gruplar[n].ad));
+  const gruplar = Object.keys(CANLILAR).map(ad => ({ ad, yeni: CANLILAR[ad].some(q => q.yeni) && 'Yeni' })), gD = dugmeler($('.gruplar'), gruplar, n => grupSec(gruplar[n].ad));
   // Modeller yalnız bölüme yaklaşılınca yüklenir
   const yaklasinca = (e, is) => { const g = new IntersectionObserver(l => { if (l[0].isIntersecting) { g.disconnect(); is(); } }, { rootMargin: '80%' }); g.observe(e); };
   yaklasinca(cB, () => grupSec(gruplar[0].ad)); yaklasinca(bosB, () => bossSec(0));
