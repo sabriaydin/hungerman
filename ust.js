@@ -43,3 +43,9 @@
     addEventListener('scroll', () => { if (!bekler) { bekler = true; requestAnimationFrame(bak); } }, { passive: true }); bak();
   }
 })();
+
+// Güncelleme notlarındaki önce/sonra karşılaştırması
+document.querySelectorAll('.kiyas').forEach(f => {
+  const c = f.querySelector('input'), ayar = () => f.style.setProperty('--k', c.value + '%');
+  c.addEventListener('input', ayar); ayar();
+});
