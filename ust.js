@@ -30,18 +30,6 @@
     else if (rehber.classList.contains('acik')) { const ic = rehber.contains(document.activeElement); rehberAc(false); if (ic) ok.focus(); }
   });
 
-  // Ana sayfada bulunulan bölüm menüde işaretlenir
-  const yer = [...nav.querySelectorAll(':scope > a[href^="#"]')].map(a => [a, document.querySelector(a.hash)]).filter(x => x[1]);
-  if (yer.length) {
-    const son = document.querySelector('.son'); let bekler = false;
-    const bak = () => {
-      bekler = false; const y = innerHeight * .4; let s = null;
-      for (const [a, b] of yer) if (b.getBoundingClientRect().top < y) s = a;
-      if (son && son.getBoundingClientRect().top < y) s = null;
-      for (const [a] of yer) if (a === s) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-    };
-    addEventListener('scroll', () => { if (!bekler) { bekler = true; requestAnimationFrame(bak); } }, { passive: true }); bak();
-  }
 })();
 
 // Güncelleme notlarındaki önce/sonra karşılaştırması
