@@ -43,7 +43,7 @@ document.querySelectorAll('.film').forEach(f => {
   const v = [...f.querySelectorAll('video')], d = f.querySelector('button'); let istek = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const yaz = () => { d.textContent = istek ? 'Durdur' : 'Oynat'; };
   const oynat = () => Promise.all(v.map(e => e.play())).catch(h => { if (h.name === 'AbortError') return; v.forEach(e => e.pause()); istek = false; yaz(); });
-  v[0].addEventListener('timeupdate', () => { if (Math.abs(v[0].currentTime - v[1].currentTime) > .12 && !v[1].seeking) v[1].currentTime = v[0].currentTime; });
+  if (v[1]) v[0].addEventListener('timeupdate', () => { if (Math.abs(v[0].currentTime - v[1].currentTime) > .12 && !v[1].seeking) v[1].currentTime = v[0].currentTime; });
   d.onclick = () => { istek = !istek; yaz(); if (istek) oynat(); else v.forEach(e => e.pause()); };
   new IntersectionObserver(l => { if (l[l.length - 1].isIntersecting) { if (istek) oynat(); } else v.forEach(e => e.pause()); }, { threshold: .25 }).observe(f); yaz();
 });
