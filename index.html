@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%232a251e'/%3E%3Cpath d='M3 3h3v4h4V3h3v10h-3V9H6v4H3z' fill='%23e8a33d'/%3E%3C/svg%3E">
 <link rel="preload" as="font" type="font/woff" href="yazi/PixelifySans.woff" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"HungerMan","url":"https://sabriaydin.github.io/hungerman/","image":"https://sabriaydin.github.io/hungerman/gorsel/paylasim.jpg","description":"Bloklardan kurulu açık bir dünyada hayatta kalma oyunu.","inLanguage":"tr","genre":"Hayatta kalma","playMode":["SinglePlayer","CoOp"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4}}</script>
-<link rel="stylesheet" href="stil.css?v=71">
+<link rel="stylesheet" href="stil.css?v=73">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -40,7 +40,7 @@
 
 <main>
 <section class="giris" id="bas">
-  <div class="fon"><img src="gorsel/liman-aksam.webp" srcset="gorsel/liman-aksam-k.webp 1280w, gorsel/liman-aksam.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Gün batımında surlarla çevrili liman kasabası, deniz feneri ve demirli yelkenli" fetchpriority="high"></div>
+  <div class="fon"><img src="gorsel/liman-aksam.webp" srcset="gorsel/liman-aksam-k.webp 1280w, gorsel/liman-aksam.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Gün batımında renkli evleri, iskelesi ve kalesiyle liman kasabası" fetchpriority="high"></div>
   <canvas id="korlar" aria-hidden="true"></canvas>
   <div class="ic">
     <h1 class="logo" aria-label="HungerMan"><i style="--n:0">H</i><i style="--n:1">U</i><i style="--n:2">N</i><i style="--n:3">G</i><i style="--n:4">E</i><i style="--n:5">R</i><i class="m" style="--n:6">M</i><i class="m" style="--n:7">A</i><i class="m" style="--n:8">N</i></h1>
@@ -51,7 +51,7 @@
 
 <section class="gun" id="gun" aria-label="Oyunda bir gün">
   <div class="sahne">
-    <img class="kare" src="gorsel/gun-sabah.webp" srcset="gorsel/gun-sabah-k.webp 1280w, gorsel/gun-sabah.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Dağ eteğindeki köyde sabah" loading="lazy">
+    <img class="kare" src="gorsel/gun-sabah.webp" srcset="gorsel/gun-sabah-k.webp 1280w, gorsel/gun-sabah.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Göl kıyısındaki köyde sabah, tezgâhların başında köylüler" loading="lazy">
     <img class="kare" src="gorsel/gun-ogle.webp" srcset="gorsel/gun-ogle-k.webp 1280w, gorsel/gun-ogle.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köyde öğle" loading="lazy">
     <img class="kare" src="gorsel/gun-aksam.webp" srcset="gorsel/gun-aksam-k.webp 1280w, gorsel/gun-aksam.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köyde gün batımı" loading="lazy">
     <img class="kare" src="gorsel/gun-gece.webp" srcset="gorsel/gun-gece-k.webp 1280w, gorsel/gun-gece.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Aynı köyde yıldızlı gece" loading="lazy">
@@ -81,23 +81,23 @@
     <p>Bir ucundan öbür ucuna 32.000 blok. Haritanız boş başlar ve her dünya sırlarını başka bir yere saklar. Bu karelerin hepsi oyunun içinden. Gerisini siz bulacaksınız.</p>
   </div>
   <ul class="serit" tabindex="0" aria-label="Dünyadan kareler, yana kaydırılabilir">
-    <li><img src="gorsel/kiraz-k.webp" srcset="gorsel/kiraz-k.webp 1280w, gorsel/kiraz.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/kiraz.webp" alt="Göl kıyısındaki yamaçta pembe kiraz ağaçları ve taş bir tepe" loading="lazy"><div><h3>Kiraz Yaylası</h3><p>Manzaraya dalıp geceye kalan çok oldu.</p></div></li>
-    <li><img src="gorsel/kule-k.webp" srcset="gorsel/kule-k.webp 1280w, gorsel/kule.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/kule.webp" alt="Karlı çam ormanının ortasında yükselen mavi buz kulesi, arkada turuncu gökyüzü" loading="lazy"><div><h3>Buzul Kulesi</h3><p>En üst katta biri oturuyor ve misafir sevmiyor.</p></div></li>
-    <li><img src="gorsel/mantar-k.webp" srcset="gorsel/mantar-k.webp 1280w, gorsel/mantar.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/mantar.webp" alt="Kırmızı benekli dev mantarlar, bambu korusu ve kıvrılan nehir" loading="lazy"><div><h3>Dev Mantar Ormanı</h3><p>O şapkaların üstünde yürünür mü? Deneyin.</p></div></li>
-    <li><img src="gorsel/tapinak-k.webp" srcset="gorsel/tapinak-k.webp 1280w, gorsel/tapinak.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/tapinak.webp" alt="Kum tepelerinin üstünde mavi ve kırmızı sütunlu tapınak" loading="lazy"><div><h3>Çöl Tapınağı</h3><p>Girmek kolay. Çıkışı Firavun bilir.</p></div></li>
-    <li><img src="gorsel/kamp-k.webp" srcset="gorsel/kamp-k.webp 1280w, gorsel/kamp.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/kamp.webp" alt="Göl kıyısında kazık çitle çevrili, gözcü kuleli haydut kampı" loading="lazy"><div><h3>Haydut Kampı</h3><p>Siz kampı fark ettiğinizde gözcüler sizi çoktan görmüştür.</p></div></li>
-    <li><img src="gorsel/buzul-k.webp" srcset="gorsel/buzul-k.webp 1280w, gorsel/buzul.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/buzul.webp" alt="Mavi buzlarla kaplı yamaç ve karlı çam ormanı" loading="lazy"><div><h3>Buzul</h3><p>Nefesinizi görüyorsanız oyalanmayın.</p></div></li>
+    <li><img src="gorsel/kiraz-k.webp" srcset="gorsel/kiraz-k.webp 1280w, gorsel/kiraz.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/kiraz.webp" alt="Göle inen yamaçta pembe kiraz ağaçları ve sivri bir taş tepe" loading="lazy"><div><h3>Kiraz Yaylası</h3><p>Manzaraya dalıp geceye kalan çok oldu.</p></div></li>
+    <li><img src="gorsel/kule-k.webp" srcset="gorsel/kule-k.webp 1280w, gorsel/kule.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/kule.webp" alt="Karlı çam ormanının ortasında yükselen mavi buz kulesi, arkada karlı dağ" loading="lazy"><div><h3>Buzul Kulesi</h3><p>En üst katta biri oturuyor ve misafir sevmiyor.</p></div></li>
+    <li><img src="gorsel/mantar-k.webp" srcset="gorsel/mantar-k.webp 1280w, gorsel/mantar.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/mantar.webp" alt="Kırmızı benekli dev mantarlar, arkada başı karlı bir dağ" loading="lazy"><div><h3>Dev Mantar Ormanı</h3><p>O şapkaların üstünde yürünür mü? Deneyin.</p></div></li>
+    <li><img src="gorsel/tapinak-k.webp" srcset="gorsel/tapinak-k.webp 1280w, gorsel/tapinak.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/tapinak.webp" alt="Çölde altın tepeli, mavi ve turuncu kuşaklı tapınak" loading="lazy"><div><h3>Çöl Tapınağı</h3><p>Girmek kolay. Çıkışı Firavun bilir.</p></div></li>
+    <li><img src="gorsel/kamp-k.webp" srcset="gorsel/kamp-k.webp 1280w, gorsel/kamp.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/kamp.webp" alt="Yeşil vadide kazık çitle çevrili, gözcü kuleli haydut kampı" loading="lazy"><div><h3>Haydut Kampı</h3><p>Siz kampı fark ettiğinizde gözcüler sizi çoktan görmüştür.</p></div></li>
+    <li><img src="gorsel/buzul-k.webp" srcset="gorsel/buzul-k.webp 1280w, gorsel/buzul.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/buzul.webp" alt="Mavi buzlarla kaplı kar düzlüğü, arkada karlı bir dağ" loading="lazy"><div><h3>Buzul</h3><p>Nefesinizi görüyorsanız oyalanmayın.</p></div></li>
     <li><img src="gorsel/ada-k.webp" srcset="gorsel/ada-k.webp 1280w, gorsel/ada.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/ada.webp" alt="Gün batımında mor denizin ortasında lavlı, dikenli kara ada" loading="lazy"><div><h3>Lanetli Ada</h3><p>Haritanın ucundaki kara leke. Kül Devi uzun zamandır ziyaretçi bekliyor.</p></div></li>
-    <li><img src="gorsel/liman-meydan-k.webp" srcset="gorsel/liman-meydan-k.webp 1280w, gorsel/liman-meydan.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/liman-meydan.webp" alt="Çeşmeli meydan, saat kulesi ve tepedeki kale" loading="lazy"><div><h3>Liman Meydanı</h3><p>Bankta oturanların hepsinin bir dedikodusu vardır.</p></div></li>
+    <li><img src="gorsel/liman-meydan-k.webp" srcset="gorsel/liman-meydan-k.webp 1280w, gorsel/liman-meydan.webp 2560w" sizes="min(82vw, 60rem)" data-tam="gorsel/liman-meydan.webp" alt="Çeşmeli meydan, renkli evler ve saat kulesi" loading="lazy"><div><h3>Liman Meydanı</h3><p>Bankta oturanların hepsinin bir dedikodusu vardır.</p></div></li>
   </ul>
 </section>
 
 <section class="bolum sonnotlar" id="ugras">
   <h2>Sabaha çıktınız. Şimdi ne yapacaksınız?</h2>
   <ul>
-    <li><a href="rehber-barinak.html"><img src="gorsel/not/ev-ic-k.webp" srcset="gorsel/not/ev-ic-k.webp 800w, gorsel/not/ev-ic.webp 1600w" sizes="(max-width: 760px) 100vw, 28rem" width="1600" height="900" alt="Döşenmiş bir evin içi: yanan şömine, kitaplıklar, koltuklar ve kırmızı halı" loading="lazy"><b>Kendi evinizi kurun</b><span>Toprak bir kulübeyle başlayın, şöminesi yanan, döşenmiş bir evde bitirin.</span></a></li>
+    <li><a href="rehber-barinak.html"><img src="gorsel/not/ev-ic-k.webp" srcset="gorsel/not/ev-ic-k.webp 800w, gorsel/not/ev-ic.webp 2560w" sizes="(max-width: 760px) 100vw, 28rem" width="2560" height="1256" alt="Döşenmiş bir evin içi: yanan şömine, kitaplıklar, koltuklar ve kırmızı halı" loading="lazy"><b>Kendi evinizi kurun</b><span>Toprak bir kulübeyle başlayın, şöminesi yanan, döşenmiş bir evde bitirin.</span></a></li>
     <li><a href="rehber-tarim.html"><img src="gorsel/not/atlar-k.webp" srcset="gorsel/not/atlar-k.webp 800w, gorsel/not/atlar.webp 1600w" sizes="(max-width: 760px) 100vw, 28rem" width="1600" height="900" alt="Yeşil yamaçta otlayan atlar" loading="lazy"><b>Ekin ve sürü yetiştirin</b><span>Tarlanız sofranızı doldurur, atınız yolu kısaltır, köpeğiniz kapıyı bekler.</span></a></li>
-    <li><a href="rehber-koyler.html"><img src="gorsel/not/koy-mese-k.webp" srcset="gorsel/not/koy-mese-k.webp 800w, gorsel/not/koy-mese.webp 1130w" sizes="(max-width: 760px) 100vw, 28rem" width="1600" height="900" alt="Sonbahar ormanının kıyısında kırmızı çatılı köy" loading="lazy"><b>Köylülerle tanışın</b><span>Takas yapın, görev alın, söylentilere kulak verin. Kimi doğru çıkar.</span></a></li>
+    <li><a href="rehber-koyler.html"><img src="gorsel/not/koy-genel-k.webp" srcset="gorsel/not/koy-genel-k.webp 800w, gorsel/not/koy-genel.webp 2560w" sizes="(max-width: 760px) 100vw, 28rem" width="2560" height="1256" alt="Yeşil yamaçta kırmızı çatılı evler, tezgâhlar ve köylüler" loading="lazy"><b>Köylülerle tanışın</b><span>Takas yapın, görev alın, söylentilere kulak verin. Kimi doğru çıkar.</span></a></li>
     <li><a href="rehber-elektrik.html"><img src="gorsel/not/batarya-k.webp" srcset="gorsel/not/batarya-k.webp 800w, gorsel/not/batarya.webp 1600w" sizes="(max-width: 760px) 100vw, 28rem" width="1600" height="900" alt="Yan yana duran üç boy batarya" loading="lazy"><b>Elektriği evinize getirin</b><span>Güneşi, rüzgârı ve suyu kabloya bağlayın. Makineler çalışsın, taretler beklesin.</span></a></li>
     <li><a href="rehber-yetenekler.html"><img src="gorsel/not/yetenek-k.webp" srcset="gorsel/not/yetenek-k.webp 800w, gorsel/not/yetenek.webp 1434w" sizes="(max-width: 760px) 100vw, 28rem" width="1600" height="900" alt="Oyundaki yetenek ağacı ekranı" loading="lazy"><b>Yolunuzu seçin</b><span>Dokuz dal, 117 yetenek. Avcı mı olacaksınız, aşçı mı, madenci mi?</span></a></li>
     <li><a href="rehber-bosslar.html#yeralti-diyari"><img src="gorsel/not/gecit-diyar-max-k.webp" srcset="gorsel/not/gecit-diyar-max-k.webp 800w, gorsel/not/gecit-diyar-max.webp 2560w" sizes="(max-width: 760px) 100vw, 28rem" width="1600" height="900" alt="Lavlı Yeraltı Diyarı'nda açık duran kadim geçit" loading="lazy"><b>Yeraltı Diyarı'na geçin</b><span>Kadim geçidin ardında lav denizleri var. Dönüş anahtarınızı unutmayın.</span></a></li>
@@ -154,35 +154,35 @@
     <p class="rehbere"><a href="rehber-magaralar.html">İniş çantanızda ne olmalı?</a></p>
   </div>
   <div class="kat" data-gunluk="y_zindan">
-    <img class="los" src="gorsel/zindan.webp" srcset="gorsel/zindan-k.webp 1280w, gorsel/zindan.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/zindan.webp" srcset="gorsel/zindan-k.webp 1280w, gorsel/zindan.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Yosunlu taş duvarlı zindan, ortada canavar kafesi ve önde sandık" loading="lazy">
+    <img class="los" src="gorsel/zindan.webp" srcset="gorsel/zindan-k.webp 1280w, gorsel/zindan.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/zindan.webp" srcset="gorsel/zindan-k.webp 1280w, gorsel/zindan.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Yosunlu taş duvarlı zindan, ortada canavar kafesi, iki yanında sandıklar" loading="lazy">
     <div class="yazi"><p class="derin">Sığ mağara</p><h3>Zindan</h3><p>Sandık size doğru bakıyor. Kafes de öyle.</p></div>
   </div>
   <div class="kat" data-gunluk="o3">
-    <img class="los" src="gorsel/mantarlik.webp" srcset="gorsel/mantarlik-k.webp 1280w, gorsel/mantarlik.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/mantarlik.webp" srcset="gorsel/mantarlik-k.webp 1280w, gorsel/mantarlik.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Işıldayan mavi mantarlar ve mor kristallerle dolu mağara odası" loading="lazy">
+    <img class="los" src="gorsel/mantarlik.webp" srcset="gorsel/mantarlik-k.webp 1280w, gorsel/mantarlik.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/mantarlik.webp" srcset="gorsel/mantarlik-k.webp 1280w, gorsel/mantarlik.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Işıldayan dev mavi mantar, çevresinde küçük mantarlar ve sporlu toprak" loading="lazy">
     <div class="yazi"><p class="derin">Sığ mağara</p><h3>Mantar bahçesi</h3><p>Burayı eken biri var. Işığınızı görünce saklandı.</p></div>
   </div>
   <div class="kat" data-gunluk="y_maden">
-    <img class="los" src="gorsel/maden.webp" srcset="gorsel/maden-k.webp 1280w, gorsel/maden.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/maden.webp" srcset="gorsel/maden-k.webp 1280w, gorsel/maden.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Örümcek ağlarıyla kaplı terk edilmiş maden, raylar ve ahşap destekler" loading="lazy">
+    <img class="los" src="gorsel/maden.webp" srcset="gorsel/maden-k.webp 1280w, gorsel/maden.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/maden.webp" srcset="gorsel/maden-k.webp 1280w, gorsel/maden.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Terk edilmiş maden tüneli: ahşap destekler, raylar, örümcek ağı ve sandık" loading="lazy">
     <div class="yazi"><p class="derin">Orta katman</p><h3>Terk edilmiş maden</h3><p>Raylar hâlâ yerinde. Ağları örenler de.</p></div>
   </div>
-  <div class="kat" data-gunluk="o7">
-    <img class="los" src="gorsel/kemiklik.webp" srcset="gorsel/kemiklik-k.webp 1280w, gorsel/kemiklik.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/kemiklik.webp" srcset="gorsel/kemiklik-k.webp 1280w, gorsel/kemiklik.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Kemik yığınlarının arasında duran sandık, karanlık taş oda" loading="lazy">
+  <div class="kat" data-gunluk="o7" data-odak=".5 .6">
+    <img class="los" src="gorsel/kemiklik.webp" srcset="gorsel/kemiklik-k.webp 1280w, gorsel/kemiklik.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/kemiklik.webp" srcset="gorsel/kemiklik-k.webp 1280w, gorsel/kemiklik.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Kemik blokları ve kızgın magmanın arasında duran sandık, karanlık taş oda" loading="lazy">
     <div class="yazi"><p class="derin">Orta katman</p><h3>Kemiklik</h3><p>Sandık ortada, kemikler çevresinde. Saydınız mı? Bir daha sayın.</p></div>
   </div>
-  <div class="kat" data-gunluk="y_bekci">
-    <img class="los" src="gorsel/bekci.webp" srcset="gorsel/bekci-k.webp 1280w, gorsel/bekci.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/bekci.webp" srcset="gorsel/bekci-k.webp 1280w, gorsel/bekci.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Ametist işlemeli taş dev, mor parıltılı salonda sandığın önünde duruyor" loading="lazy">
+  <div class="kat" data-gunluk="y_bekci" data-odak=".67 .46" style="--ox:69%">
+    <img class="los" src="gorsel/bekci.webp" srcset="gorsel/bekci-k.webp 1280w, gorsel/bekci.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/bekci.webp" srcset="gorsel/bekci-k.webp 1280w, gorsel/bekci.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Ametist boynuzlu taş dev, mor parıltılı salonun ortasında duruyor, arkada sandık" loading="lazy">
     <div class="yazi"><p class="derin">Orta katman</p><h3>Bekçi salonu</h3><p>Heykel sandınız. O da sizi yemek sandı.</p></div>
   </div>
   <div class="surgu">
-    <div class="oda"><img src="gorsel/surgu.webp" srcset="gorsel/surgu-k.webp 1280w, gorsel/surgu.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="İki meşalenin aydınlattığı taş geçit ve yukarı çıkan raylar" loading="lazy"><div class="bosluk"><img src="gorsel/surgu-kanat.webp" alt="Üç demir sürgülü taş kapı" loading="lazy"></div><img src="gorsel/surgu-mesale.webp" alt="" loading="lazy"></div>
+    <div class="oda"><img src="gorsel/surgu.webp" srcset="gorsel/surgu-k.webp 1280w, gorsel/surgu.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="İki meşalenin aydınlattığı taş geçit ve yukarı çıkan raylar" loading="lazy"><div class="bosluk"><img src="gorsel/surgu-kanat.webp" alt="Üç demir sürgülü taş kapı" loading="lazy"></div></div>
     <div class="yazi"><p class="derin">Bekçi salonunun arkası</p><div aria-live="polite"><h3>Sürgü bu tarafta</h3><p class="soz">Bekçi yenildi, salon sessiz. Yukarı dönmenin kısa bir yolu olmalı.</p></div><button class="dugme" type="button">Sürgüyü çekin</button></div>
   </div>
-  <div class="kat" data-gunluk="o8">
+  <div class="kat" data-gunluk="o8" data-odak=".32 .48" style="--ox:30%">
     <img class="los" src="gorsel/kristal.webp" srcset="gorsel/kristal-k.webp 1280w, gorsel/kristal.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/kristal.webp" srcset="gorsel/kristal-k.webp 1280w, gorsel/kristal.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Kara kayalı derin mağara odasında mor ve mavi ametist kristalleri, yeşil gaz ve kızgın magma" loading="lazy">
     <div class="yazi"><p class="derin">Derinlik</p><h3>Kristal cebi</h3><p>Karanlıkta mor bir parıltı. Burnunuza bir koku geliyorsa meşaleyi geri çekin.</p></div>
   </div>
-  <div class="kat" data-gunluk="y_taht">
-    <img class="los" src="gorsel/taht.webp" srcset="gorsel/taht-k.webp 1280w, gorsel/taht.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/taht.webp" srcset="gorsel/taht-k.webp 1280w, gorsel/taht.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Kemik taçlı Dip Hükümdarı, meşalelerle aydınlanan taht salonunda kollarını açmış" loading="lazy">
+  <div class="kat" data-gunluk="y_taht" data-odak=".66 .46" style="--ox:69%">
+    <img class="los" src="gorsel/taht.webp" srcset="gorsel/taht-k.webp 1280w, gorsel/taht.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="" loading="lazy"><img class="isikli" src="gorsel/taht.webp" srcset="gorsel/taht-k.webp 1280w, gorsel/taht.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Taçlı Dip Hükümdarı meşalelerle aydınlanan taht salonunda, arkasında sandığı ve kara geçit" loading="lazy">
     <div class="yazi"><p class="derin">En dip</p><h3>Derinlik tahtı</h3><p>Buraya kadar inen oldu. Çıkanı soran olmadı.</p></div>
   </div>
 </section>
@@ -199,7 +199,7 @@
   </div>
 </section>
 <section class="liman" id="liman">
-  <div class="fon"><img src="gorsel/liman-gece.webp" srcset="gorsel/liman-gece-k.webp 1280w, gorsel/liman-gece.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Gece fenerlerle aydınlanan liman meydanı, çeşme, saat kulesi ve dolaşan kasabalılar" loading="lazy"></div>
+  <div class="fon"><img src="gorsel/liman-gece.webp" srcset="gorsel/liman-gece-k.webp 1280w, gorsel/liman-gece.webp 2560w" sizes="(max-aspect-ratio: 1/1) 200vh, 100vw" alt="Yıldızlı gecede fenerlerle aydınlanan liman meydanı, çeşme ve saat kulesi" loading="lazy"></div>
   <div class="ic">
     <h2 class="gel">Surların içinde gece güvenli</h2>
     <p class="gel">Fenerler yandı, muhafızlar nöbette, meydan fısıldaşıyor. Kulak kabartın.</p>
@@ -212,9 +212,9 @@
 <section class="bolum sonnotlar" id="guncellemeler">
   <h2>Oyunda neler değişti?</h2>
   <ul>
+    <li><a href="guncellemeler.html#guncelleme-27"><img src="gorsel/not/fisek-gece.webp" srcset="gorsel/not/fisek-gece-k.webp 800w, gorsel/not/fisek-gece.webp 2560w" sizes="(max-width: 760px) 100vw, 28rem" width="2560" height="1256" alt="" loading="lazy"><b>Güncelleme 27</b><span>Fitili ateşleyin: dinamit geldi, gece göğü havai fişeklerle doldu!</span></a></li>
     <li><a href="guncellemeler.html#guncelleme-26"><img src="gorsel/not/uyku-safak.webp" srcset="gorsel/not/uyku-safak-k.webp 800w, gorsel/not/uyku-safak.webp 1280w" sizes="(max-width: 760px) 100vw, 28rem" width="1280" height="628" alt="" loading="lazy"><b>Güncelleme 26</b><span>Gece bulutlarla akıyor, çöl dikenleniyor, uzun yolculuklar kesintisiz sürüyor!</span></a></li>
     <li><a href="guncellemeler.html#guncelleme-25"><img src="gorsel/not/huzme-sonra.webp" srcset="gorsel/not/huzme-sonra-k.webp 800w, gorsel/not/huzme-sonra.webp 1600w" sizes="(max-width: 760px) 100vw, 28rem" width="1600" height="900" alt="" loading="lazy"><b>Güncelleme 25</b><span>Işık havada göründü: güneş huzmeleri ve kendi renginde yanan geceler!</span></a></li>
-    <li><a href="guncellemeler.html#guncelleme-24"><img src="gorsel/not/vadi-sonra.webp" srcset="gorsel/not/vadi-sonra-k.webp 800w, gorsel/not/vadi-sonra.webp 1600w" sizes="(max-width: 760px) 100vw, 28rem" width="1600" height="900" alt="" loading="lazy"><b>Güncelleme 24</b><span>Işık baştan ele alındı: dünya hiç bu kadar canlı görünmemişti!</span></a></li>
   </ul>
   <p class="rehbere"><a href="guncellemeler.html">Bütün güncelleme notları</a></p>
 </section>
@@ -232,14 +232,14 @@
 
 <footer><div class="altust"><div class="marka"><a class="ad" href="#bas" aria-label="HungerMan ana sayfa">HUNGER<span>MAN</span></a><span>Bloklardan bir dünyada hayatta kalma oyunu.</span></div><nav aria-label="Sayfa sonu bağlantıları"><div><b>Oyun</b><a href="#dunya">Dünya</a><a href="#canlilar">Canlılar</a><a href="#bosslar">Bosslar</a><a href="#magaralar">Mağaralar</a><a href="#liman">Liman</a><a href="guncellemeler.html">Güncelleme notları</a></div><div><b>Rehber</b><a href="rehber-ilk-gun.html">İlk gün ve ilk gece</a><a href="rehber-hayatta-kalma.html">Hayatta kalma</a><a href="rehber-savas.html">Savaş ve zırh</a><a href="rehber-yetenekler.html">Yetenek ağacı</a><a href="rehber.html">Bütün bölümler</a></div><div><b>Hızlı bakış</b><a href="tarif-kitabi.html">Tarif Kitabı</a><a href="canlilar.html">Bütün canlılar</a><a href="sorular.html">Neden olmuyor?</a><a href="rehber-koyler.html#liman-haritasi">Liman haritası</a><a href="rehber-birlikte.html#tuslar">Tuşlar</a></div></nav></div><p>HungerMan geliştirme aşamasındadır. Görüntüler oyunun güncel sürümünden alınmıştır.</p></footer>
 <dialog class="buyuk" aria-label="Büyütülmüş kare"><img alt=""><p></p><button class="geri" type="button" aria-label="Önceki kare">&#8249;</button><button class="ileri" type="button" aria-label="Sonraki kare">&#8250;</button><button class="kapat" type="button">Kapat</button></dialog>
-<script src="ust.js?v=71"></script>
-<script src="kor.js?v=71"></script>
-<script src="arama.js?v=71"></script>
-<script src="oyun.js?v=71"></script>
-<script src="gunluk.js?v=71"></script>
-<script src="kesit.js?v=71"></script>
-<script src="cizici.js?v=71"></script>
-<script src="hareket.js?v=71"></script>
-<script src="sahneler.js?v=71"></script>
+<script src="ust.js?v=73"></script>
+<script src="kor.js?v=73"></script>
+<script src="arama.js?v=73"></script>
+<script src="oyun.js?v=73"></script>
+<script src="gunluk.js?v=73"></script>
+<script src="kesit.js?v=73"></script>
+<script src="cizici.js?v=73"></script>
+<script src="hareket.js?v=73"></script>
+<script src="sahneler.js?v=73"></script>
 </body>
 </html>

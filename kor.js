@@ -20,9 +20,9 @@ function korSal(tv, renkler, { adet = 70, hiz = 1, boy = 3, yon = () => 1 } = {}
   new IntersectionObserver(l => { const o = acik; acik = l[0].isIntersecting; if (acik && !o) { son = performance.now(); requestAnimationFrame(ciz); } }).observe(tv);
 }
 
-// Işık imleci izler, imleç yokken kendiliğinden gezinir
+// Işık imleci izler, imleç yokken kendiliğinden gezinir. data-odak="x y": karenin asıl konusu; ışık onun çevresinde kalır (dikey ekranda kadraj --ox ile konuya kayar)
 function mesaleTut(katlar, durgun) {
-  const l = katlar.map(e => ({ e, x: .53, y: .46, hx: .53, hy: .46, elle: 0, gorunur: false }));
+  const l = katlar.map(e => { const o = e.dataset.odak, [ox, oy] = (o || '.53 .46').split(' ').map(Number); return { e, o, ox, oy, x: ox, y: oy, hx: ox, hy: oy, elle: 0, gorunur: false }; });
   if (durgun) { l.forEach(k => k.e.style.setProperty('--cap', '60vmax')); return; }
   l.forEach(k => {
     new IntersectionObserver(q => { k.gorunur = q[0].isIntersecting; }).observe(k.e);
@@ -31,7 +31,7 @@ function mesaleTut(katlar, durgun) {
   const don = z => {
     for (const k of l) {
       if (!k.gorunur) continue;
-      if (!k.elle || z - k.elle > 4000) { k.hx = .53 + Math.sin(z / 2300) * .2; k.hy = .46 + Math.sin(z / 1500 + 1) * .16; }
+      if (!k.elle || z - k.elle > 4000) { k.hx = (k.o && innerWidth <= innerHeight ? .5 : k.ox) + Math.sin(z / 2300) * (k.o ? .1 : .2); k.hy = k.oy + Math.sin(z / 1500 + 1) * (k.o ? .1 : .16); }
       k.x += (k.hx - k.x) * .12; k.y += (k.hy - k.y) * .12;
       const tit = 24 + Math.sin(z / 90) * .5 + Math.sin(z / 37) * .35;   // alevin titremesi
       k.e.style.setProperty('--x', (k.x * 100).toFixed(2) + '%'); k.e.style.setProperty('--y', (k.y * 100).toFixed(2) + '%'); k.e.style.setProperty('--cap', tit.toFixed(2) + 'vmax');
